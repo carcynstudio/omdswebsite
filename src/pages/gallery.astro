@@ -1,0 +1,155 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import PageHero from "../components/PageHero.astro";
+import QuoteCTA from "../components/QuoteCTA.astro";
+import Lightbox from "../components/Lightbox.astro";
+import { img, photos } from "../lib/images";
+
+const filters = ["All", "Desserts", "Snacks", "Weddings & Events", "Booths"] as const;
+
+const items = [
+  // Desserts
+  { image: photos.dessertMiniChurros, alt: "Mini churros served warm with cinnamon sugar and toppings", category: "Desserts" },
+  { image: photos.dessertGelatoSorbet, alt: "Gelato and sorbet scooped and served in cones and cups", category: "Desserts" },
+  { image: photos.dessertRolledIceCream, alt: "Rolled ice cream prepared live and finished with toppings", category: "Desserts" },
+  { image: photos.dessertMiniPancakes, alt: "Mini pancakes served with fruit and toppings", category: "Desserts" },
+  { image: photos.dessertMiniWaffles, alt: "Mini waffles elegantly plated with fresh fruit", category: "Desserts" },
+  { image: photos.dessertMiniDonuts, alt: "Mini donuts finished with chocolate glaze and toppings", category: "Desserts" },
+  { image: photos.dessertCannoli, alt: "Freshly stuffed cannoli arranged on a dessert plate", category: "Desserts" },
+  { image: photos.dessertPopsicles, alt: "Colorful Mexican fruit paletas served over ice", category: "Desserts" },
+  { image: photos.dessertConchas, alt: "Fresh Mexican conchas presented as an elevated dessert", category: "Desserts" },
+  { image: photos.dessertSmores, alt: "S'mores bar with chocolate, marshmallows and graham crackers", category: "Desserts" },
+  { image: photos.dessertChocolateFountain, alt: "Chocolate fountain surrounded by fruit and pastries for dipping", category: "Desserts" },
+  { image: photos.dessertCard, alt: "Live dessert station featuring churros, gelato, cannoli and waffles", category: "Desserts" },
+
+  // Snacks
+  { image: photos.regionalEsquites, alt: "Esquites served with premium event presentation", category: "Snacks" },
+  { image: photos.menuFreshPopcorn, alt: "Fresh popcorn served warm at an event", category: "Snacks" },
+  { image: photos.menuPremiumRamen, alt: "Premium ramen served as a late-night snack experience", category: "Snacks" },
+  { image: photos.menuMarquesitas, alt: "Yucatán-style marquesita with queso de bola and chocolate", category: "Snacks" },
+  { image: photos.snackCard, alt: "Live snack station with freshly prepared snacks", category: "Snacks" },
+
+  // Weddings & Events
+  { image: photos.weddingFeature, alt: "Newlyweds at a beautifully styled wedding dessert station", category: "Weddings & Events" },
+  { image: photos.heroWeddingExperience, alt: "Live dessert and snack catering set up for a wedding", category: "Weddings & Events" },
+  { image: photos.audienceWeddings, alt: "Wedding dessert station styled in black for an evening reception", category: "Weddings & Events" },
+  { image: photos.audienceCelebrations, alt: "Wood booth styled for a quinceañera celebration at a hacienda", category: "Weddings & Events" },
+  { image: photos.audienceCorporate, alt: "Live gelato cart for a corporate and hospitality event", category: "Weddings & Events" },
+  { image: photos.regionalFeature, alt: "Elegant dessert experience surrounded by tropical greenery", category: "Weddings & Events" },
+  { image: photos.processExperience, alt: "Oh! My Desserts & Snacks live experience at an elegant event", category: "Weddings & Events" },
+
+  // Booths
+  { image: photos.boothWhite, alt: "White booth collection styled for a classic, romantic event", category: "Booths" },
+  { image: photos.boothBlack, alt: "Black booth collection styled for a modern, sophisticated event", category: "Booths" },
+  { image: photos.boothWood, alt: "Wood booth collection styled for a boho, organic event", category: "Booths" },
+];
+---
+
+<BaseLayout
+  image={photos.dessertCard}
+  alternateHref="/es/galeria"
+  title="Gallery — Oh! My Desserts & Snacks | Cancún & Riviera Maya"
+  description="Browse our gallery of live dessert and snack experiences — desserts, snacks, weddings, events and booth styling from Oh! My Desserts & Snacks in Cancún & the Riviera Maya."
+>
+  <Header />
+
+  <main id="main">
+    <PageHero
+      eyebrow="Gallery"
+      title="A taste of what we create."
+      copy="Freshly made favorites, beautifully presented — a look at our desserts, snacks, booth styling and past events."
+      image={photos.dessertCard}
+      imageAlt="A selection of live dessert and snack experiences beautifully presented"
+    />
+
+    <section class="bg-ivory">
+      <div class="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-20">
+        <div class="flex flex-wrap justify-center gap-3" role="group" aria-label="Filter gallery by category">
+          {
+            filters.map((f, i) => (
+              <button
+                type="button"
+                class={`rounded-full border px-5 py-2 text-sm font-medium tracking-wide transition-colors duration-200 ${
+                  i === 0
+                    ? "border-espresso bg-espresso text-ivory"
+                    : "border-taupe/40 text-espresso/70 hover:border-gold hover:text-gold"
+                }`}
+                data-gallery-filter={f}
+                aria-pressed={i === 0}
+              >
+                {f}
+              </button>
+            ))
+          }
+        </div>
+
+        <div class="mt-12 grid grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-5 lg:grid-cols-4">
+          {
+            items.map((item, index) => (
+              <button
+                type="button"
+                class="group aspect-[4/3] overflow-hidden rounded-xl text-left"
+                data-gallery-item
+                data-category={item.category}
+                aria-label={`View photo: ${item.alt}`}
+              >
+                <img
+                  src={img(item.image, 700)}
+                  data-full={img(item.image, 1600)}
+                  alt={item.alt}
+                  class="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                  loading={index < 4 ? "eager" : "lazy"}
+                  width="700"
+                  height="525"
+                />
+              </button>
+            ))
+          }
+        </div>
+
+        <p class="mt-10 text-center text-sm text-espresso/50" data-gallery-empty hidden>
+          No photos in this category yet — check back soon.
+        </p>
+      </div>
+    </section>
+
+    <QuoteCTA />
+  </main>
+
+  <Footer />
+</BaseLayout>
+
+<Lightbox />
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>("[data-gallery-filter]");
+  const items = document.querySelectorAll<HTMLElement>("[data-gallery-item]");
+  const empty = document.querySelector<HTMLElement>("[data-gallery-empty]");
+
+  buttons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const filter = btn.dataset.galleryFilter;
+
+      buttons.forEach((b) => {
+        const active = b === btn;
+        b.setAttribute("aria-pressed", String(active));
+        b.classList.toggle("bg-espresso", active);
+        b.classList.toggle("text-ivory", active);
+        b.classList.toggle("border-espresso", active);
+        b.classList.toggle("text-espresso/70", !active);
+        b.classList.toggle("border-taupe/40", !active);
+      });
+
+      let visibleCount = 0;
+      items.forEach((item) => {
+        const show = filter === "All" || item.dataset.category === filter;
+        item.classList.toggle("hidden", !show);
+        if (show) visibleCount++;
+      });
+
+      empty?.toggleAttribute("hidden", visibleCount !== 0);
+    });
+  });
+</script>

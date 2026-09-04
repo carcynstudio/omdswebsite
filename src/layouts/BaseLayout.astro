@@ -1,0 +1,126 @@
+---
+import "../styles/global.css";
+import { socialLinks, type Locale } from "../lib/i18n";
+import { img, photos } from "../lib/images";
+import WhatsAppButton from "../components/WhatsAppButton.astro";
+
+interface Props {
+  title: string;
+  description: string;
+  lang?: Locale;
+  alternateHref?: string;
+  image?: string;
+}
+
+const { title, description, lang = "en", alternateHref, image = photos.dessertCard } = Astro.props;
+
+const skipLabel = lang === "es" ? "Saltar al contenido principal" : "Skip to main content";
+const siteUrl = Astro.site ?? new URL(Astro.url.origin);
+const canonicalUrl = new URL(Astro.url.pathname, siteUrl);
+const altUrl = alternateHref ? new URL(alternateHref, siteUrl) : undefined;
+const ogImageUrl = new URL(img(image, 1200), siteUrl).toString();
+const ogLocale = lang === "es" ? "es_MX" : "en_US";
+
+const businessSchema = {
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "@id": `${siteUrl}#business`,
+  name: "Oh! My Desserts & Snacks",
+  description:
+    lang === "es"
+      ? "Catering de postres y snacks en vivo para bodas, celebraciones y eventos corporativos en Cancún y la Riviera Maya."
+      : "Live dessert and snack catering for weddings, celebrations and corporate events in Cancún and the Riviera Maya.",
+  url: siteUrl.toString(),
+  telephone: "+52-998-221-7621",
+  email: "info@ohmydessertsmx.com",
+  image: new URL("/images/logo/omds-logo-gold.png", siteUrl).toString(),
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "Privada Palmilla, Gran Santa Fe III, SMZ 324, MZ 2, Lote 30",
+    addressLocality: "Cancún",
+    addressRegion: "Quintana Roo",
+    addressCountry: "MX",
+  },
+  areaServed: ["Cancún", "Riviera Maya", "Quintana Roo"],
+  sameAs: [socialLinks.instagram, socialLinks.facebook],
+};
+---
+
+<!doctype html>
+<html lang={lang} class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://www.googletagmanager.com" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#382A20" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:site_name" content="Oh! My Desserts & Snacks" />
+    <meta property="og:locale" content={ogLocale} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+    <link rel="canonical" href={canonicalUrl} />
+    {altUrl && <link rel="alternate" hreflang={lang === "en" ? "es" : "en"} href={altUrl} />}
+    {altUrl && <link rel="alternate" hreflang="x-default" href={lang === "en" ? canonicalUrl : altUrl} />}
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(businessSchema).replace(/</g, "\\u003c")} />
+    <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-203ED8Q5NH"></script>
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () {
+        window.dataLayer.push(arguments);
+      };
+      window.gtag("js", new Date());
+      window.gtag("config", "G-203ED8Q5NH");
+    </script>
+  </head>
+  <body class="bg-ivory text-espresso font-body antialiased">
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded focus:bg-espresso focus:px-4 focus:py-2 focus:text-ivory"
+    >
+      {skipLabel}
+    </a>
+    <slot />
+    <WhatsAppButton lang={lang} />
+    <script>
+      import { trackEvent } from "../lib/analytics";
+
+      document.addEventListener("click", (e) => {
+        const link = (e.target as HTMLElement)?.closest("a");
+        if (!link) return;
+        if (link.hasAttribute("data-track-quote")) {
+          trackEvent("quote_cta_click", {
+            link_url: link.getAttribute("href") ?? "",
+            link_text: link.textContent?.trim() ?? "",
+            page_path: window.location.pathname,
+          });
+        } else if (link.hasAttribute("data-track-lang")) {
+          trackEvent("language_switch", {
+            target_lang: link.getAttribute("data-track-lang") ?? "",
+            page_path: window.location.pathname,
+          });
+        } else if (link.hasAttribute("data-track-social")) {
+          trackEvent("social_click", {
+            network: link.getAttribute("data-track-social") ?? "",
+            page_path: window.location.pathname,
+          });
+        }
+      });
+    </script>
+  </body>
+</html>

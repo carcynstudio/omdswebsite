@@ -1,0 +1,115 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import PageHero from "../components/PageHero.astro";
+import MenuItemSection from "../components/MenuItemSection.astro";
+import PlaceholderImage from "../components/PlaceholderImage.astro";
+import QuoteCTA from "../components/QuoteCTA.astro";
+import { photos } from "../lib/images";
+
+const booths = [
+  {
+    name: "White",
+    tagline: "Classic · Romantic",
+    copy: "A warm ivory booth with a natural or light wood counter, finished with a soft fringe umbrella and gold branding — built for classic, romantic celebrations.",
+    cues: ["Warm ivory booth", "Light wood counter", "Soft fringe umbrella", "Gold branding"],
+    image: photos.boothWhite,
+    imageAlt: "White booth collection styled for a classic, romantic event",
+  },
+  {
+    name: "Black",
+    tagline: "Modern · Sophisticated",
+    copy: "A matte black booth with warm wood details and gold branding — designed for modern, sophisticated evening events.",
+    cues: ["Matte black booth", "Warm wood details", "Gold branding", "Evening & dusk events"],
+    image: photos.boothBlack,
+    imageAlt: "Black booth collection styled for a modern, sophisticated evening event",
+  },
+  {
+    name: "Wood",
+    tagline: "Boho · Organic",
+    copy: "Natural warm wood with a textured fringe umbrella and botanical styling — beautifully suited to boho and organic celebrations.",
+    cues: ["Natural warm wood", "Textured fringe umbrella", "Botanical styling", "Warm neutral surroundings"],
+    image: photos.boothWood,
+    imageAlt: "Wood booth collection styled for a boho, organic event",
+  },
+];
+
+const umbrellas = [
+  { name: "Ivory", image: photos.umbrellaIvory },
+  { name: "Sand", image: photos.umbrellaSand },
+  { name: "Dusty Rose", image: photos.umbrellaDustyRose },
+  { name: "Terracotta", image: photos.umbrellaTerracotta },
+  { name: "Sage", image: photos.umbrellaSage },
+  { name: "Navy", image: photos.umbrellaNavy },
+  { name: "Black", image: photos.umbrellaBlack },
+];
+---
+
+<BaseLayout
+  image={photos.boothBlack}
+  alternateHref="/es/barras"
+  title="Booth Collections — Oh! My Desserts & Snacks | Cancún & Riviera Maya"
+  description="White, Black and Wood booth collections, with a full umbrella color collection to match your event palette — Oh! My Desserts & Snacks in Cancún & the Riviera Maya."
+>
+  <Header />
+
+  <main id="main">
+    <PageHero
+      eyebrow="Booth Collections"
+      title="White · Black · Wood"
+      copy="The same identity, three environments. Choose the styling that fits your event, then make it yours with an umbrella color from our collection."
+      image={photos.boothBlack}
+      imageAlt="Oh! My Desserts & Snacks booth styled for an evening event"
+    />
+
+    <!-- BOOTHS -->
+    <section class="bg-ivory">
+      <div class="mx-auto max-w-6xl divide-y divide-taupe/20 px-5 sm:px-8">
+        {
+          booths.map((booth, index) => (
+            <div class="py-16 sm:py-20">
+              <MenuItemSection {...booth} index={index} />
+            </div>
+          ))
+        }
+      </div>
+    </section>
+
+    <!-- UMBRELLA COLLECTION -->
+    <section class="bg-sand/40">
+      <div class="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-28">
+        <div class="mx-auto max-w-2xl text-center">
+          <span class="text-sm font-semibold tracking-[0.25em] text-gold uppercase">
+            Umbrella Collection
+          </span>
+          <h2 class="mt-4 font-display text-4xl font-medium text-espresso sm:text-5xl">
+            Mix, match &amp; make it yours.
+          </h2>
+          <p class="mt-5 text-base leading-relaxed text-espresso/70 sm:text-lg">
+            Complete any booth with an umbrella color that matches your event palette.
+          </p>
+        </div>
+
+        <div class="mt-14 grid grid-cols-2 gap-6 sm:grid-cols-4 lg:grid-cols-7">
+          {
+            umbrellas.map((u) => (
+              <div class="text-center">
+                <PlaceholderImage
+                  src={u.image}
+                  alt={`${u.name} umbrella from the Oh! My Desserts & Snacks umbrella collection`}
+                  class="aspect-square rounded-2xl"
+                />
+                <p class="mt-3 text-sm font-medium tracking-wide text-espresso/80">{u.name}</p>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <QuoteCTA />
+  </main>
+
+  <Footer />
+</BaseLayout>

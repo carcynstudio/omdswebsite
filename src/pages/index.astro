@@ -1,0 +1,42 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import Hero from "../components/Hero.astro";
+import ExperienceIntro from "../components/ExperienceIntro.astro";
+import ExperienceGrid from "../components/ExperienceGrid.astro";
+import AudienceFeature from "../components/AudienceFeature.astro";
+import AudienceCards from "../components/AudienceCards.astro";
+import BoothCollections from "../components/BoothCollections.astro";
+import ProcessGallery from "../components/ProcessGallery.astro";
+import RegionalFeature from "../components/RegionalFeature.astro";
+import GalleryPreview from "../components/GalleryPreview.astro";
+import ProcessSteps from "../components/ProcessSteps.astro";
+import TestimonialSlider from "../components/TestimonialSlider.astro";
+import FAQ from "../components/FAQ.astro";
+import QuoteCTA from "../components/QuoteCTA.astro";
+---
+
+<BaseLayout
+  alternateHref="/es/"
+  title="Oh! My Desserts & Snacks — Live Dessert & Snack Experiences | Cancún & Riviera Maya"
+  description="Premium live dessert and snack experiences for weddings, celebrations and corporate events in Cancún and the Riviera Maya. Made Live. Served Fresh."
+>
+  <Header />
+  <main id="main">
+    <Hero />
+    <ExperienceIntro />
+    <ExperienceGrid />
+    <AudienceFeature />
+    <AudienceCards />
+    <BoothCollections />
+    <ProcessGallery />
+    <RegionalFeature />
+    <GalleryPreview />
+    <ProcessSteps />
+    <TestimonialSlider />
+    <FAQ />
+    <QuoteCTA />
+  </main>
+  <Footer />
+</BaseLayout>

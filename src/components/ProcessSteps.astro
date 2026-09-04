@@ -1,0 +1,98 @@
+---
+import type { Locale } from "../lib/i18n";
+
+interface Props {
+  lang?: Locale;
+}
+
+const { lang = "en" } = Astro.props;
+
+const copy = {
+  en: {
+    eyebrow: "How It Works",
+    heading: "From first message to the final bite.",
+    steps: [
+      { title: "Tell Us", copy: "Share your event date, guest count and vision — we'll take it from there." },
+      { title: "Choose Experiences", copy: "Pick from desserts, snacks, or a mix tailored to your celebration." },
+      { title: "Choose Booth & Style", copy: "White, Black or Wood — styled to match the mood of your event." },
+      { title: "We Bring It to Life", copy: "Our team arrives, sets up, and serves everything freshly made on-site." },
+    ],
+  },
+  es: {
+    eyebrow: "Cómo Funciona",
+    heading: "Desde el primer mensaje hasta el último bocado.",
+    steps: [
+      { title: "Cuéntanos", copy: "Comparte la fecha de tu evento, número de invitados y tu visión — nosotros nos encargamos del resto." },
+      { title: "Elige tus Experiencias", copy: "Elige entre postres, snacks, o una combinación a la medida de tu celebración." },
+      { title: "Elige tu Barra y Estilo", copy: "Blanca, Negra o Madera — con el estilo que combine con el ambiente de tu evento." },
+      { title: "Lo Hacemos Realidad", copy: "Nuestro equipo llega, monta la barra y sirve todo recién hecho en el lugar." },
+    ],
+  },
+};
+
+const t = copy[lang];
+
+const howToSchema = {
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  name: t.heading,
+  step: t.steps.map((step) => ({
+    "@type": "HowToStep",
+    name: step.title,
+    text: step.copy,
+  })),
+};
+---
+
+<section id="process" class="bg-espresso text-ivory">
+  <div class="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-28">
+
+    <!-- Section Header -->
+    <div class="mx-auto max-w-3xl text-center">
+      <span class="text-sm font-semibold tracking-[0.25em] text-gold uppercase">
+        {t.eyebrow}
+      </span>
+
+      <h2 class="mt-4 font-display text-4xl font-medium text-ivory sm:text-5xl">
+        {t.heading}
+      </h2>
+    </div>
+
+    <!-- Steps -->
+    <ol class="relative mt-16 grid grid-cols-1 gap-12 sm:grid-cols-2 sm:gap-x-10 sm:gap-y-14 lg:grid-cols-4 lg:gap-8">
+
+      <!-- Connecting Line -->
+      <div
+        class="absolute top-6 right-0 left-0 hidden h-px bg-gold/25 lg:block"
+        aria-hidden="true"
+      ></div>
+
+      {
+        t.steps.map((step, i) => (
+          <li class="relative">
+
+            <!-- Number -->
+            <div class="relative z-10 flex h-12 w-12 items-center justify-center rounded-full bg-gold font-display text-lg font-semibold text-espresso">
+              {i + 1}
+            </div>
+
+            <!-- Content -->
+            <div class="mt-5 max-w-xs">
+              <h3 class="font-display text-xl font-medium text-ivory sm:text-2xl">
+                {step.title}
+              </h3>
+
+              <p class="mt-3 text-sm leading-relaxed text-ivory/70 sm:text-base">
+                {step.copy}
+              </p>
+            </div>
+
+          </li>
+        ))
+      }
+
+    </ol>
+  </div>
+</section>
+
+<script is:inline type="application/ld+json" set:html={JSON.stringify(howToSchema).replace(/</g, "\\u003c")} />

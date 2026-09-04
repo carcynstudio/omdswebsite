@@ -1,0 +1,187 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Header from "../../components/Header.astro";
+import Footer from "../../components/Footer.astro";
+import PageHero from "../../components/PageHero.astro";
+import ExperienceIntro from "../../components/ExperienceIntro.astro";
+import BoothCollections from "../../components/BoothCollections.astro";
+import ProcessSteps from "../../components/ProcessSteps.astro";
+import TestimonialSlider from "../../components/TestimonialSlider.astro";
+import FAQ from "../../components/FAQ.astro";
+import QuoteCTA from "../../components/QuoteCTA.astro";
+import { img, photos } from "../../lib/images";
+
+const weddingPillars = [
+  {
+    title: "Hecho en Vivo",
+    copy: "Una experiencia en vivo se convierte en el entretenimiento de la hora del cóctel — no solo una línea más de catering.",
+    icon: "sparkle" as const,
+  },
+  {
+    title: "Bellamente Presentado",
+    copy: "Blanca, Negra o Madera — elegida para combinar con la estética de tu ceremonia y recepción.",
+    icon: "arch" as const,
+  },
+  {
+    title: "Fácil de Agregar",
+    copy: "Un solo punto de contacto, coordinado directamente con tu wedding planner o el lugar del evento — sin estrés adicional en tu día.",
+    icon: "heart" as const,
+  },
+  {
+    title: "Verdaderamente Inolvidable",
+    copy: "El momento del que tus invitados seguirán hablando meses después — hecho para una boda de destino en Cancún o la Riviera Maya.",
+    icon: "star" as const,
+  },
+];
+
+const galleryStrip = [
+  { image: photos.galleryChurros, alt: "Mini churros servidos frescos con toppings" },
+  { image: photos.galleryRolledIceCream, alt: "Rolled ice cream preparado en vivo y servido con toppings" },
+  { image: photos.galleryGelato, alt: "Gelato servido en un cono elegante" },
+  { image: photos.galleryCannolis, alt: "Cannolis recién rellenos" },
+  { image: photos.galleryMarquesitas, alt: "Marquesita al estilo yucateco" },
+  { image: photos.audienceWeddings, alt: "Barra de postres de boda con estilo para la recepción" },
+];
+
+const weddingFaqs = [
+  {
+    q: "¿Con cuánta anticipación debemos reservar la fecha de nuestra boda?",
+    a: "Tan pronto como confirmes tu fecha y lugar. La temporada alta en Cancún y la Riviera Maya se llena rápido, y las fechas y estilos de barra más populares se reservan primero.",
+  },
+  {
+    q: "¿Coordinan directamente con nuestro wedding planner o el lugar del evento?",
+    a: "Sí — con gusto coordinamos horarios, logística de entrada y montaje directamente con tu planner o coordinador del lugar, para que sea una cosa menos de la que tengas que preocuparte.",
+  },
+  {
+    q: "¿Podemos tener una barra de postres y una barra de snacks de medianoche?",
+    a: "Claro que sí. Una combinación común es una barra de postres durante la hora del cóctel o la recepción, seguida de una barra de snacks salados como nuestra Barra de Ramen Premium para el servicio de medianoche.",
+  },
+  {
+    q: "¿Qué estilo de barra combina con la estética de nuestra boda?",
+    a: "Blanca es ideal para bodas clásicas y románticas, Negra combina con eventos nocturnos modernos y sofisticados, y Madera luce hermosa en estilos boho y orgánicos. Con gusto te ayudamos a elegir según tu lugar y colores.",
+  },
+  {
+    q: "¿Viajan hasta nuestro lugar del evento?",
+    a: "Nuestra base está en Cancún y la Riviera Maya. Comparte la ubicación de tu evento al solicitar tu cotización y confirmaremos disponibilidad y detalles de traslado.",
+  },
+];
+---
+
+<BaseLayout
+  image={photos.weddingFeature}
+  lang="es"
+  alternateHref="/weddings"
+  title="Bodas de Destino — Oh! My Desserts & Snacks | Cancún y Riviera Maya"
+  description="Experiencias de postres y snacks en vivo para bodas de destino en Cancún y la Riviera Maya — hechas frescas, con estilo, y diseñadas para volverse parte de tu celebración."
+>
+  <Header lang="es" />
+
+  <main id="main">
+    <PageHero
+      eyebrow="Bodas de Destino"
+      title="Tu boda, inolvidable en cada bocado."
+      copy="Experiencias de postres y snacks en vivo para bodas de destino en Cancún y la Riviera Maya — hechas frescas, con estilo, y diseñadas para volverse parte de la celebración misma."
+      image={photos.weddingFeature}
+      imageAlt="Recién casados en una barra de postres de boda bellamente decorada"
+    />
+
+    <!-- INTRO -->
+    <section class="bg-ivory">
+      <div class="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-5 py-20 sm:px-8 sm:py-28 lg:grid-cols-2 lg:gap-16">
+        <div class="relative">
+          <div class="aspect-[4/5] overflow-hidden rounded-2xl">
+            <img
+              src={img(photos.weddingFeature, 1000)}
+              alt="Experiencia de postres en vivo con estilo para una recepción de boda de destino"
+              class="h-full w-full object-cover"
+              loading="lazy"
+              width="1000"
+              height="1250"
+            />
+          </div>
+          <div class="absolute -right-6 -bottom-6 hidden max-w-[13rem] rounded-2xl bg-espresso p-6 text-ivory shadow-xl sm:block">
+            <p class="font-display text-3xl text-gold italic">&ldquo;Oh! My&rdquo;</p>
+            <p class="mt-2 text-sm text-ivory/80">es más que un postre. Es toda una experiencia.</p>
+          </div>
+        </div>
+
+        <div>
+          <span class="text-sm font-semibold tracking-[0.25em] text-gold uppercase">
+            Más que un Postre
+          </span>
+          <h2 class="mt-4 font-display text-4xl font-medium text-espresso sm:text-5xl">
+            Se vuelve parte de la celebración.
+          </h2>
+          <p class="mt-6 max-w-xl text-lg leading-relaxed text-espresso/75">
+            Desde detalles de bienvenida durante la hora del cóctel hasta un último bocado antes
+            de la despedida, diseñamos experiencias de postres y snacks en vivo para bodas en
+            Cancún y la Riviera Maya — preparadas, presentadas y servidas justo en tu lugar, para
+            que se convierta en un momento que tus invitados recuerden, no solo una línea más del
+            menú de catering.
+          </p>
+          <a
+            href="#quote"
+            class="mt-8 inline-flex items-center gap-2 rounded-full bg-espresso px-8 py-4 text-sm font-semibold tracking-wide text-ivory transition-colors duration-200 hover:bg-gold"
+          >
+            Comienza a Planear tu Boda
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <ExperienceIntro
+      sectionId="why-weddings"
+      eyebrow="Por Qué las Parejas Eligen Oh! My"
+      heading="Diseñado alrededor del día de tu boda."
+      pillars={weddingPillars}
+    />
+
+    <BoothCollections lang="es" />
+
+    <ProcessSteps lang="es" />
+
+    <!-- WEDDING MOMENTS -->
+    <section class="bg-ivory">
+      <div class="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-28">
+        <div class="mx-auto max-w-2xl text-center">
+          <span class="text-sm font-semibold tracking-[0.25em] text-gold uppercase">
+            Momentos de Boda
+          </span>
+          <h2 class="mt-4 font-display text-4xl font-medium text-espresso sm:text-5xl">
+            Un vistazo a la celebración.
+          </h2>
+        </div>
+
+        <div class="mt-14 grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-3">
+          {
+            galleryStrip.map((item) => (
+              <div class="group aspect-[4/3] overflow-hidden rounded-2xl">
+                <img
+                  src={img(item.image, 700)}
+                  alt={item.alt}
+                  class="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                  loading="lazy"
+                  width="700"
+                  height="525"
+                />
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <TestimonialSlider lang="es" />
+
+    <FAQ
+      id="faq-bodas"
+      eyebrow="Preguntas Frecuentes de Bodas"
+      heading="Planeando tu barra de boda."
+      faqs={weddingFaqs}
+    />
+
+    <QuoteCTA lang="es" />
+  </main>
+
+  <Footer lang="es" />
+</BaseLayout>

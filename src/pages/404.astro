@@ -1,0 +1,91 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import { img, photos } from "../lib/images";
+---
+
+<BaseLayout
+  title="Page Not Found — Oh! My Desserts & Snacks"
+  description="The page you're looking for doesn't exist."
+>
+  <Header />
+
+  <main id="main">
+    <section class="relative isolate flex min-h-[75vh] items-center overflow-hidden bg-matte-black">
+      <img
+        src={img(photos.dessertCard, 2000, 70)}
+        alt=""
+        aria-hidden="true"
+        class="absolute inset-0 h-full w-full object-cover opacity-30"
+        width="2000"
+        height="1333"
+      />
+      <div class="absolute inset-0 bg-gradient-to-t from-matte-black via-matte-black/70 to-matte-black/50"></div>
+
+      <div class="relative mx-auto max-w-2xl px-5 py-24 text-center sm:px-8">
+        <span class="text-sm font-semibold tracking-[0.25em] text-gold uppercase" data-i18n="eyebrow">
+          404
+        </span>
+        <h1 class="mt-5 font-display text-4xl font-medium text-ivory sm:text-5xl" data-i18n="title">
+          This page isn't on the menu.
+        </h1>
+        <p class="mt-5 text-lg leading-relaxed text-ivory/80" data-i18n="copy">
+          The page you're looking for doesn't exist or may have moved. Let's get you back to
+          something delicious.
+        </p>
+        <div class="mt-10 flex flex-col justify-center gap-4 sm:flex-row">
+          <a
+            href="/"
+            data-i18n-href="home"
+            class="inline-flex items-center justify-center rounded-full bg-gold px-8 py-4 text-sm font-semibold tracking-wide text-ivory transition-all duration-200 hover:bg-ivory hover:text-espresso"
+            data-i18n="homeCta"
+          >
+            Back to Home
+          </a>
+          <a
+            href="/contact"
+            data-i18n-href="contact"
+            class="inline-flex items-center justify-center rounded-full border border-ivory/40 px-8 py-4 text-sm font-semibold tracking-wide text-ivory transition-all duration-200 hover:border-ivory hover:bg-ivory/10"
+            data-i18n="contactCta"
+          >
+            Get a Quote
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</BaseLayout>
+
+<script>
+  // Static 404s have no server-side routing, so a broken /es/* link would
+  // otherwise show English copy. Detect the locale from the URL client-side
+  // and swap just the message + CTA hrefs — nav/footer chrome stays English
+  // since this is the single global fallback page for the whole (static) site.
+  const isSpanish = window.location.pathname.startsWith("/es/");
+
+  if (isSpanish) {
+    const copy: Record<string, string> = {
+      eyebrow: "404",
+      title: "Esta página no está en el menú.",
+      copy: "La página que buscas no existe o pudo haberse movido. Volvamos a algo delicioso.",
+      homeCta: "Volver al Inicio",
+      contactCta: "Cotiza tu Evento",
+    };
+
+    document.querySelectorAll<HTMLElement>("[data-i18n]").forEach((el) => {
+      const key = el.dataset.i18n;
+      if (key && copy[key]) el.textContent = copy[key];
+    });
+
+    const hrefs: Record<string, string> = { home: "/es/", contact: "/es/contacto" };
+    document.querySelectorAll<HTMLAnchorElement>("[data-i18n-href]").forEach((el) => {
+      const key = el.dataset.i18nHref;
+      if (key && hrefs[key]) el.href = hrefs[key];
+    });
+
+    document.documentElement.lang = "es";
+  }
+</script>

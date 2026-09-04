@@ -1,0 +1,141 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Header from "../../components/Header.astro";
+import Footer from "../../components/Footer.astro";
+import PageHero from "../../components/PageHero.astro";
+import FAQ from "../../components/FAQ.astro";
+import QuoteCTA from "../../components/QuoteCTA.astro";
+import { photos } from "../../lib/images";
+
+const categories = [
+  {
+    id: "faq-general",
+    eyebrow: "General",
+    heading: "Sobre Oh! My Desserts & Snacks.",
+    faqs: [
+      {
+        q: "¿Qué es Oh! My Desserts & Snacks?",
+        a: "Creamos experiencias de postres y snacks en vivo para bodas, celebraciones y eventos corporativos en Cancún y la Riviera Maya. Todo se prepara, presenta y sirve fresco, justo en tu evento — no se monta detrás de una mesa.",
+      },
+      {
+        q: "¿Dónde están ubicados, y viajan hasta nuestro lugar del evento?",
+        a: "Estamos ubicados en Cancún y atendemos eventos en todo Cancún y la Riviera Maya. Comparte la ubicación de tu evento al solicitar tu cotización y confirmaremos disponibilidad y detalles de traslado.",
+      },
+      {
+        q: "¿En qué se diferencia esto del catering tradicional?",
+        a: "Cada experiencia se prepara en vivo frente a tus invitados — desde rolled ice cream hasta churros frescos — así que se convierte en parte del entretenimiento, no solo una línea más del menú de catering.",
+      },
+    ],
+  },
+  {
+    id: "faq-reservas",
+    eyebrow: "Reservas y Planeación",
+    heading: "Planeando tu experiencia.",
+    faqs: [
+      {
+        q: "¿Con cuánta anticipación debemos reservar?",
+        a: "Recomendamos reservar tan pronto como confirmes tu fecha y lugar — especialmente durante la temporada alta de bodas en Cancún y la Riviera Maya, cuando las fechas y estilos de barra más populares se reservan primero.",
+      },
+      {
+        q: "¿Cómo obtenemos una cotización formal?",
+        a: "Llena el formulario de cotización más abajo (o en cualquier página de experiencias) con la fecha de tu evento, número de invitados y las experiencias que te interesan, y nuestro equipo te contactará con precios y disponibilidad.",
+      },
+      {
+        q: "¿Podemos personalizar el menú para nuestro evento?",
+        a: "Sí — la mayoría de los eventos combinan elementos de nuestros menús de postres y snacks. Cuéntanos qué te llama la atención al solicitar tu cotización y te ayudaremos a armar la combinación perfecta.",
+      },
+      {
+        q: "¿Coordinan directamente con nuestro wedding planner o el lugar del evento?",
+        a: "Sí — con gusto coordinamos horarios, logística de entrada y montaje directamente con tu planner o coordinador del lugar, para que sea una cosa menos de la que tengas que preocuparte.",
+      },
+    ],
+  },
+  {
+    id: "faq-menu",
+    eyebrow: "Menú y Barras",
+    heading: "Postres, snacks y estilo.",
+    faqs: [
+      {
+        q: "¿Podemos tener una barra de postres y una barra de snacks?",
+        a: "Claro que sí. Una combinación común es una experiencia de postres durante la hora del cóctel o la recepción, seguida de una experiencia de snacks salados — como nuestra Barra de Ramen Premium — para el servicio de medianoche.",
+      },
+      {
+        q: "¿Qué estilo de barra debemos elegir?",
+        a: "Blanca es ideal para eventos clásicos y románticos, Negra combina con noches modernas y sofisticadas, y Madera luce hermosa en estilos boho y orgánicos. Con gusto te ayudamos a elegir según tu lugar y colores.",
+      },
+      {
+        q: "¿Toman en cuenta preferencias alimenticias o alergias?",
+        a: "Cuéntanos sobre cualquier preferencia alimenticia o alergia al solicitar tu cotización, y trabajaremos contigo para ver qué es posible en tu menú.",
+      },
+    ],
+  },
+  {
+    id: "faq-logistica",
+    eyebrow: "Logística",
+    heading: "Montaje y el día del evento.",
+    faqs: [
+      {
+        q: "¿Qué necesitan de nuestro lugar del evento?",
+        a: "Coordinamos los requisitos de espacio, electricidad y horarios directamente contigo o con tu lugar del evento antes del evento, para que todo esté listo antes de que lleguen tus invitados.",
+      },
+      {
+        q: "¿Cuánto tiempo toma el montaje?",
+        a: "El tiempo de montaje depende de la experiencia y estilo de barra que elijas. Confirmaremos los horarios contigo y con tu lugar del evento como parte de la planeación, para que encaje sin problemas en el itinerario de tu evento.",
+      },
+      {
+        q: "¿Dan servicio en eventos de medianoche?",
+        a: "Sí — nuestra Barra de Ramen Premium y varias experiencias de postres son muy populares para el servicio de medianoche, manteniendo a los invitados con energía hasta bien entrada la celebración.",
+      },
+    ],
+  },
+];
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: categories.flatMap((cat) =>
+    cat.faqs.map((faq) => ({
+      "@type": "Question",
+      name: faq.q,
+      acceptedAnswer: { "@type": "Answer", text: faq.a },
+    })),
+  ),
+};
+---
+
+<BaseLayout
+  image={photos.dessertCard}
+  lang="es"
+  alternateHref="/faq"
+  title="Preguntas Frecuentes — Oh! My Desserts & Snacks | Cancún y Riviera Maya"
+  description="Respuestas a preguntas comunes sobre reservas, menús, estilos de barra y logística para las experiencias de postres y snacks en vivo de Oh! My Desserts & Snacks en Cancún y la Riviera Maya."
+>
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(faqSchema).replace(/</g, "\\u003c")} />
+  <Header lang="es" />
+
+  <main id="main">
+    <PageHero
+      eyebrow="Preguntas Frecuentes"
+      title="Resolvemos tus dudas."
+      copy="Todo lo que necesitas saber sobre reservas, menús, estilos de barra y qué esperar el día del evento — y si no está aquí, solo pregúntanos."
+      image={photos.dessertCard}
+      imageAlt="Una selección de experiencias de postres y snacks en vivo, bellamente presentadas"
+    />
+
+    {
+      categories.map((cat, i) => (
+        <FAQ
+          id={cat.id}
+          eyebrow={cat.eyebrow}
+          heading={cat.heading}
+          faqs={cat.faqs}
+          bgClass={i % 2 === 0 ? "bg-ivory" : "bg-sand/40"}
+          emitSchema={false}
+        />
+      ))
+    }
+
+    <QuoteCTA lang="es" />
+  </main>
+
+  <Footer lang="es" />
+</BaseLayout>

@@ -1,0 +1,75 @@
+---
+import { img, photos } from "../lib/images";
+import { localizedHref, type Locale } from "../lib/i18n";
+
+interface Props {
+  lang?: Locale;
+}
+
+const { lang = "en" } = Astro.props;
+
+const copy = {
+  en: {
+    eyebrow: "Destination Weddings",
+    heading: "Your wedding, made unforgettable in every bite.",
+    body: "From welcome treats to late-night bites, we design live dessert and snack experiences that become part of the celebration itself — freshly made, beautifully styled, and tailored to your day in Cancún or the Riviera Maya.",
+    cta: "Plan Your Wedding Experience",
+    quoteLine1: "“Oh! My”",
+    quoteLine2: "is more than dessert. It’s an experience.",
+    imageAlt: "Newlyweds overlooking a beautifully styled wedding dessert station at sunset",
+  },
+  es: {
+    eyebrow: "Bodas de Destino",
+    heading: "Tu boda, inolvidable en cada bocado.",
+    body: "Desde detalles de bienvenida hasta bocados de medianoche, diseñamos experiencias de postres y snacks en vivo que se vuelven parte de la celebración misma — hechas frescas, con estilo, y a la medida de tu día en Cancún o la Riviera Maya.",
+    cta: "Planea tu Experiencia de Boda",
+    quoteLine1: "“Oh! My”",
+    quoteLine2: "es más que un postre. Es toda una experiencia.",
+    imageAlt: "Recién casados frente a una barra de postres de boda bellamente decorada al atardecer",
+  },
+};
+
+const t = copy[lang];
+const weddingsHref = localizedHref("weddings", lang);
+---
+
+<section id="weddings" class="bg-ivory">
+  <div class="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-5 py-20 sm:px-8 sm:py-28 lg:grid-cols-2 lg:gap-16">
+    <div class="relative order-2 lg:order-1">
+      <div class="aspect-[4/5] overflow-hidden rounded-2xl">
+        <img
+          src={img(photos.weddingFeature, 1000)}
+          alt={t.imageAlt}
+          class="h-full w-full object-cover"
+          loading="lazy"
+          width="1000"
+          height="1250"
+        />
+      </div>
+      <div
+        class="absolute -bottom-6 -right-6 hidden max-w-[13rem] rounded-2xl bg-espresso p-6 text-ivory shadow-xl sm:block"
+      >
+        <p class="font-display text-3xl italic text-gold">{t.quoteLine1}</p>
+        <p class="mt-2 text-sm text-ivory/80">{t.quoteLine2}</p>
+      </div>
+    </div>
+
+    <div class="order-1 lg:order-2">
+      <span class="text-sm font-semibold tracking-[0.25em] text-gold uppercase">
+        {t.eyebrow}
+      </span>
+      <h2 class="mt-4 font-display text-4xl font-medium text-espresso sm:text-5xl">
+        {t.heading}
+      </h2>
+      <p class="mt-6 max-w-xl text-lg leading-relaxed text-espresso/75">
+        {t.body}
+      </p>
+      <a
+        href={weddingsHref}
+        class="mt-8 inline-flex items-center gap-2 rounded-full bg-espresso px-8 py-4 text-sm font-semibold tracking-wide text-ivory transition-colors duration-200 hover:bg-gold"
+      >
+        {t.cta}
+      </a>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,109 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Header from "../../components/Header.astro";
+import Footer from "../../components/Footer.astro";
+import PageHero from "../../components/PageHero.astro";
+import MenuItemSection from "../../components/MenuItemSection.astro";
+import QuoteCTA from "../../components/QuoteCTA.astro";
+import { photos } from "../../lib/images";
+
+const snacks = [
+  {
+    name: "Fresh Popcorn",
+    tagline: "Recién reventadas e imposibles de resistir.",
+    copy: "Palomitas calientes y frescas, reventadas en el lugar — un snack simple que encanta a todos y hace que los invitados regresen por más.",
+    cues: ["Reventadas en el lugar", "Servidas calientes", "Favorito de todos"],
+    image: photos.menuFreshPopcorn,
+    imageAlt: "Palomitas frescas servidas calientes desde un carrito clásico en un evento en Cancún",
+  },
+  {
+    name: "Esquites",
+    tagline: "Sabor de la calle mexicana, vestido para la ocasión.",
+    copy: "Un favorito mexicano querido por todos, elevado con una presentación premium — elote caliente servido fresco con toppings y sazonadores clásicos para que cada invitado lo personalice.",
+    cues: ["Elote caliente", "Toppings frescos", "Clásico mexicano"],
+    image: photos.regionalEsquites,
+    imageAlt: "Esquites servidos en vasos transparentes con toppings y sazonadores mexicanos en un evento",
+  },
+  {
+    name: "Premium Ramen Bar",
+    tagline: "Comodidad de medianoche, elevada.",
+    copy: "Una experiencia de ramen salada y elevada, preparada para el servicio de medianoche, con fideos frescos, caldos llenos de sabor y una selección de toppings premium.",
+    cues: ["Fideos frescos", "Servicio de medianoche", "Toppings premium"],
+    image: photos.menuPremiumRamen,
+    imageAlt: "Ramen premium servido como experiencia de snack de medianoche en un evento",
+  },
+  {
+    name: "Marquesitas",
+    tagline: "Un antojo al estilo yucateco.",
+    copy: "Un crepe crujiente y enrollado al estilo yucateco, preparado al momento y relleno de queso de bola, chocolate y el topping que elijas.",
+    cues: ["Estilo yucateco", "Queso de bola", "Chocolate y toppings"],
+    image: photos.menuMarquesitas,
+    imageAlt: "Marquesita fresca al estilo yucateco con queso de bola, chocolate y toppings",
+  },
+];
+---
+
+<BaseLayout
+  image={photos.snackHero}
+  lang="es"
+  alternateHref="/snacks"
+  title="Experiencias de Snacks — Oh! My Desserts & Snacks | Cancún y Riviera Maya"
+  description="Palomitas frescas, esquites, ramen premium y marquesitas al estilo yucateco — experiencias de snacks en vivo, hechas frescas y bellamente servidas para bodas y eventos en Cancún y la Riviera Maya."
+>
+  <Header lang="es" />
+
+  <main id="main">
+
+    <!-- SNACK HERO -->
+    <PageHero
+      eyebrow="Experiencias de Snacks"
+      title="Snacks, hechos en vivo."
+      copy="Desde palomitas frescas hasta una barra de ramen de medianoche, cada snack se prepara y sirve fresco — justo cuando tus invitados más lo desean."
+      image={photos.snackHero}
+      imageAlt="Experiencia premium de snacks en vivo con snacks recién preparados en un evento"
+      textPosition="right"
+    />
+
+    <!-- SNACK EXPERIENCES -->
+    <section class="bg-ivory">
+      <div class="mx-auto max-w-6xl divide-y divide-taupe/20 px-5 sm:px-8">
+        {
+          snacks.map((item, index) => (
+            <div class="py-16 sm:py-20">
+              <MenuItemSection {...item} index={index} />
+            </div>
+          ))
+        }
+      </div>
+    </section>
+
+    <!-- DESSERT CTA -->
+    <section class="bg-espresso text-ivory">
+      <div class="mx-auto max-w-7xl px-5 py-16 text-center sm:px-8">
+        <span
+          class="text-sm font-semibold tracking-[0.25em] text-gold uppercase"
+        >
+          ¿Se te antoja algo dulce?
+        </span>
+
+        <h2
+          class="mt-4 font-display text-3xl font-medium text-ivory sm:text-4xl"
+        >
+          Explora nuestras experiencias de postres.
+        </h2>
+
+        <a
+          href="/es/postres"
+          class="mt-8 inline-flex items-center gap-2 rounded-full bg-gold px-8 py-4 text-sm font-semibold tracking-wide text-ivory transition-colors duration-200 hover:bg-ivory hover:text-espresso"
+        >
+          Explorar Postres
+        </a>
+      </div>
+    </section>
+
+    <QuoteCTA lang="es" />
+
+  </main>
+
+  <Footer lang="es" />
+</BaseLayout>

@@ -1,0 +1,141 @@
+---
+// DRAFT — Terms & Conditions supplied directly by the client from their
+// client-portal contract template, pending final legal approval. Published
+// verbatim per the client's request; replace with the approved version once
+// legal signs off. Spanish is authoritative here (source language); this
+// English page is a courtesy translation.
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+
+const lastUpdated = "September 4, 2026";
+
+const sections = [
+  {
+    title: "1. Provider Identification & Legal Compliance",
+    items: [
+      "These terms and conditions govern the live dessert and snack catering services provided by Oh! My Desserts & Snacks (DBA), legally operated by Carlos Alejandro Denaro, under the tax regimen of Personas Físicas con Actividades Empresariales y Profesionales.",
+      "RFC: DECA810302F65",
+      "Business Address: Privada Palmilla, Gran Santa Fe III, SMZ 324, MZ 2, Lote 30, Cancún, Quintana Roo, México",
+      "Contact: info@ohmydessertsmx.com | +52 (998) 221-7621",
+      "Our commercial practices strictly comply with the Federal Consumer Protection Law (Ley Federal de Protección al Consumidor) regulated by PROFECO.",
+    ],
+  },
+  {
+    title: "2. Parties & Services",
+    items: [
+      "By booking our services through our platform, you (“the Client”) agree to retain Oh! My Desserts & Snacks for the event date, time, and location specified in your approved quote and portal summary.",
+    ],
+  },
+  {
+    title: "3. Pricing & Currency Logic",
+    items: [
+      "All package prices are quoted primarily in Mexican Pesos (MXN), with US Dollar (USD) reference values shown for convenience only.",
+      "Digital invoice payments processed through the client portal use the official FIX exchange rate published by Banco de México on the exact calendar date of the transaction. Due to market fluctuations, the final USD equivalent may vary.",
+      "SAT Invoicing (Factura): If a tax invoice (factura electrónica) is required, the Client must request it within the same calendar month the payment is executed and provide a valid Constancia de Situación Fiscal, in accordance with SAT guidelines.",
+    ],
+  },
+  {
+    title: "4. Advance Payment (Anticipo) & Payment Schedules",
+    items: [
+      "Advance Payment: An initial partial payment toward the total price (hereinafter the “Advance Payment”) of forty percent (40%) is required immediately upon contract execution to secure your event date.",
+      "Payment Tracks: You may choose to pay in full within 3 days of booking or use the Two-Payment Track (40% advance payment upfront, with the remaining 60% balance due automatically 15 days prior to the event). Bookings made within 15 days of the event require 100% payment immediately.",
+    ],
+  },
+  {
+    title: "5. Guest Count & Adjustments",
+    items: [
+      "Final guest counts must be locked in via the portal no later than fifteen (15) days before the event. If missed, the original estimated count applies, and you assume liability for any food shortages.",
+      "Guest count reductions cannot exceed ten percent (10%) of the original estimate. Any unregistered attendees consuming catering on-site will be billed post-event at $100.00 MXN per person.",
+    ],
+  },
+  {
+    title: "6. Cancellations, Date Changes, & Contractual Penalty (Pena Convencional)",
+    items: [
+      "Client Cancellations & Penalty: In the event of cancellation by the Client, both parties agree that retained portions of the Advance Payment or partial payments shall act as a contractual penalty (pena convencional) for breach:",
+      "Cancellation over 30 days prior: Only the 40% Advance Payment is forfeited; remaining funds are refunded.",
+      "Cancellation between 15 and 30 days prior: 70% of the total price is forfeited.",
+      "Cancellation under 15 days prior: 100% of the total price is forfeited due to perishable food procurement.",
+      "Date Changes: Rescheduling requests are subject to our operational availability and seasonal pricing adjustments. If we cannot accommodate the new date, it is treated as a client cancellation.",
+    ],
+  },
+  {
+    title: "7. Event Logistics, Leftovers, & Overtime",
+    items: [
+      "Leftovers: We reserve the right to safely discard, donate, or retain any leftover food remaining after the contracted service conclusion time due to local food safety regulations.",
+      "Overtime: If the event runs past the agreed end time due to client delays, overtime is billed at $1,000.00 MXN per hour in 15-minute increments.",
+    ],
+  },
+  {
+    title: "8. Force Majeure & Limitation of Liability",
+    items: [
+      "We are not liable for service failures caused by acts of God, force majeure, extreme weather events (including Quintana Roo hurricanes, tropical storms, or flash flooding), power failures, or government-ordered closures. In verified force majeure events, rescheduling or appropriate refunds will be managed in accordance with applicable consumer laws.",
+      "Outside of Force Majeure, our maximum liability is strictly limited to total monetary amounts successfully paid by the Client through the platform.",
+    ],
+  },
+  {
+    title: "9. Platform Scope & Access Domains",
+    items: [
+      "These terms apply to the public website, the Client Portal (portal.ohmydessertsmx.com), and the CRM platform (webapp.ohmydessertsmx.com). Users are strictly responsible for protecting their account login credentials and preventing unauthorized use.",
+    ],
+  },
+  {
+    title: "10. Governing Law & Electronic Signatures",
+    items: [
+      "These terms are governed by the laws of the State of Quintana Roo and federal laws of Mexico, under the exclusive jurisdiction of competent local courts and PROFECO mediation.",
+      "Per Article 89 bis of the Mexican Commercial Code (Código de Comercio), clicking “I Accept” or executing a digital signature via our portal constitutes a legally binding electronic signature with the same validity as a handwritten signature.",
+    ],
+  },
+];
+---
+
+<BaseLayout
+  alternateHref="/es/terminos-y-condiciones"
+  title="Terms & Conditions — Oh! My Desserts & Snacks"
+  description="Terms and conditions governing bookings and events with Oh! My Desserts & Snacks (OMDS)."
+>
+  <Header />
+
+  <main id="main">
+    <section class="bg-ivory">
+      <div class="mx-auto max-w-3xl px-5 py-20 sm:px-8 sm:py-28">
+        <span class="text-sm font-semibold tracking-[0.25em] text-gold uppercase">
+          Legal
+        </span>
+        <h1 class="mt-4 font-display text-4xl font-medium text-espresso sm:text-5xl">
+          Terms &amp; Conditions
+        </h1>
+        <p class="mt-4 text-sm text-espresso/60">Last updated: {lastUpdated}</p>
+        <p class="mt-2 text-sm text-espresso/60 italic">
+          This is a courtesy translation. The{" "}
+          <a href="/es/terminos-y-condiciones" class="text-gold underline">Spanish version</a>
+          {" "}is authoritative (source language).
+        </p>
+
+        <div class="mt-10 rounded-xl border border-taupe/30 bg-sand/30 p-5 text-sm text-espresso/80">
+          These are the terms currently used within the OMDS Client Portal booking contract,
+          published here for transparency ahead of a final legal review. They govern any Event
+          booked through OMDS. If anything here is unclear, contact us before booking at{" "}
+          <a href="mailto:info@ohmydessertsmx.com" class="text-gold underline">
+            info@ohmydessertsmx.com
+          </a>.
+        </div>
+
+        <div class="mt-10 space-y-10 text-base leading-relaxed text-espresso/85">
+          {
+            sections.map((section) => (
+              <div>
+                <h2 class="font-display text-2xl font-medium text-espresso">{section.title}</h2>
+                <ol class="mt-3 list-decimal space-y-2 pl-6">
+                  {section.items.map((item) => <li>{item}</li>)}
+                </ol>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</BaseLayout>

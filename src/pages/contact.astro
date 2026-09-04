@@ -1,0 +1,66 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import PageHero from "../components/PageHero.astro";
+import QuoteCTA from "../components/QuoteCTA.astro";
+import { photos } from "../lib/images";
+
+const steps = [
+  {
+    title: "Send your request",
+    copy: "Share your event date, guest count and the experiences you're interested in.",
+  },
+  {
+    title: "We follow up",
+    copy: "Our team reaches out with pricing, availability and any questions.",
+  },
+  {
+    title: "We bring it to life",
+    copy: "Once confirmed, we handle setup and service — freshly made, right at your event.",
+  },
+];
+---
+
+<BaseLayout
+  image={photos.processExperience}
+  alternateHref="/es/contacto"
+  title="Get a Quote — Oh! My Desserts & Snacks | Cancún & Riviera Maya"
+  description="Request a quote for live dessert and snack experiences in Cancún and the Riviera Maya. Tell us about your event and we'll follow up with pricing and availability."
+>
+  <Header />
+
+  <main id="main">
+    <PageHero
+      eyebrow="Get a Quote"
+      title="Let's start planning your event."
+      copy="Tell us about your celebration and we'll follow up with pricing, availability and next steps — no obligation, just a starting point."
+      image={photos.processExperience}
+      imageAlt="Oh! My Desserts & Snacks live experience at an elegant event"
+    />
+
+    <section class="bg-ivory">
+      <div class="mx-auto max-w-5xl px-5 py-16 sm:px-8 sm:py-20">
+        <div class="grid grid-cols-1 gap-10 sm:grid-cols-3">
+          {
+            steps.map((step, i) => (
+              <div class="text-center">
+                <span class="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-gold font-display text-lg font-semibold text-espresso">
+                  {i + 1}
+                </span>
+                <h3 class="mt-5 font-display text-xl font-semibold text-espresso">{step.title}</h3>
+                <p class="mx-auto mt-2 max-w-xs text-sm leading-relaxed text-espresso/70">
+                  {step.copy}
+                </p>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <QuoteCTA />
+  </main>
+
+  <Footer />
+</BaseLayout>

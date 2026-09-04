@@ -1,0 +1,298 @@
+---
+import { localizedHref, type Locale } from "../lib/i18n";
+
+interface Props {
+  lang?: Locale;
+}
+
+const { lang = "en" } = Astro.props;
+const privacyHref = localizedHref("privacy", lang);
+
+const copy = {
+  en: {
+    eyebrow: "Request a Quote",
+    heading: "Let’s make it delicious.",
+    intro: "Tell us about your event and we’ll follow up with pricing, availability and next steps.",
+    name: "Name",
+    email: "Email",
+    phone: "WhatsApp / Phone",
+    eventDate: "Event Date",
+    venue: "Venue / Location",
+    guestCount: "Guest Count",
+    eventType: "Event Type",
+    interest: "Interest",
+    boothPreference: "Booth Preference",
+    notes: "Additional Notes",
+    eventTypes: ["Wedding", "Celebration", "Corporate & Hospitality", "Other"],
+    interests: ["Desserts", "Snacks", "Both"],
+    booths: ["White", "Black", "Wood", "Not sure"],
+    successMessage:
+      "Thank you! Your request has been received — our team will follow up shortly with pricing and availability.",
+    submit: "Request My Quote",
+    sending: "Sending…",
+    disclaimer:
+      "Submissions aren’t sent yet — this form is a working draft pending the studio’s CRM integration.",
+    privacyNote: "By submitting this form, you agree to our",
+    privacyLink: "Privacy Notice",
+  },
+  es: {
+    eyebrow: "Solicita tu Cotización",
+    heading: "Hagámoslo delicioso.",
+    intro: "Cuéntanos sobre tu evento y te contactaremos con precios, disponibilidad y los siguientes pasos.",
+    name: "Nombre",
+    email: "Correo electrónico",
+    phone: "WhatsApp / Teléfono",
+    eventDate: "Fecha del Evento",
+    venue: "Lugar / Ubicación",
+    guestCount: "Número de Invitados",
+    eventType: "Tipo de Evento",
+    interest: "Interés",
+    boothPreference: "Preferencia de Barra",
+    notes: "Notas Adicionales",
+    eventTypes: ["Boda", "Celebración", "Corporativo y Hospitalidad", "Otro"],
+    interests: ["Postres", "Snacks", "Ambos"],
+    booths: ["Blanca", "Negra", "Madera", "No estoy seguro/a"],
+    successMessage:
+      "¡Gracias! Hemos recibido tu solicitud — nuestro equipo te contactará pronto con precios y disponibilidad.",
+    submit: "Solicitar mi Cotización",
+    sending: "Enviando…",
+    disclaimer:
+      "Las solicitudes aún no se envían — este formulario está en desarrollo mientras se integra el CRM del estudio.",
+    privacyNote: "Al enviar este formulario, aceptas nuestro",
+    privacyLink: "Aviso de Privacidad",
+  },
+};
+
+const t = copy[lang];
+---
+
+<section id="quote" class="bg-matte-black text-ivory">
+  <div class="mx-auto max-w-5xl px-5 py-20 sm:px-8 sm:py-28">
+    <div class="mx-auto max-w-2xl text-center">
+      <span class="text-sm font-semibold tracking-[0.25em] text-gold uppercase">
+        {t.eyebrow}
+      </span>
+      <h2 class="mt-4 font-display text-4xl font-medium text-ivory sm:text-5xl">
+        {t.heading}
+      </h2>
+      <p class="mt-4 text-ivory/70">
+        {t.intro}
+      </p>
+    </div>
+
+    <form
+      class="mt-14 grid grid-cols-1 gap-6 rounded-2xl border border-ivory/10 bg-ivory/5 p-6 sm:grid-cols-2 sm:p-10"
+      data-quote-form
+      novalidate
+    >
+      <div class="sm:col-span-1">
+        <label for="name" class="block text-sm font-medium text-ivory/80">
+          {t.name} <span class="text-gold" aria-hidden="true">*</span>
+        </label>
+        <input
+          id="name"
+          name="name"
+          type="text"
+          required
+          autocomplete="name"
+          class="mt-2 w-full rounded-lg border border-ivory/20 bg-transparent px-4 py-3 text-ivory placeholder:text-ivory/40 focus-visible:border-gold"
+        />
+      </div>
+
+      <div class="sm:col-span-1">
+        <label for="email" class="block text-sm font-medium text-ivory/80">
+          {t.email} <span class="text-gold" aria-hidden="true">*</span>
+        </label>
+        <input
+          id="email"
+          name="email"
+          type="email"
+          required
+          autocomplete="email"
+          class="mt-2 w-full rounded-lg border border-ivory/20 bg-transparent px-4 py-3 text-ivory placeholder:text-ivory/40 focus-visible:border-gold"
+        />
+      </div>
+
+      <div class="sm:col-span-1">
+        <label for="phone" class="block text-sm font-medium text-ivory/80">
+          {t.phone}
+        </label>
+        <input
+          id="phone"
+          name="phone"
+          type="tel"
+          autocomplete="tel"
+          class="mt-2 w-full rounded-lg border border-ivory/20 bg-transparent px-4 py-3 text-ivory placeholder:text-ivory/40 focus-visible:border-gold"
+        />
+      </div>
+
+      <div class="sm:col-span-1">
+        <label for="event-date" class="block text-sm font-medium text-ivory/80">
+          {t.eventDate}
+        </label>
+        <input
+          id="event-date"
+          name="eventDate"
+          type="date"
+          class="mt-2 w-full rounded-lg border border-ivory/20 bg-transparent px-4 py-3 text-ivory [color-scheme:dark] focus-visible:border-gold"
+        />
+      </div>
+
+      <div class="sm:col-span-1">
+        <label for="venue" class="block text-sm font-medium text-ivory/80">
+          {t.venue}
+        </label>
+        <input
+          id="venue"
+          name="venue"
+          type="text"
+          class="mt-2 w-full rounded-lg border border-ivory/20 bg-transparent px-4 py-3 text-ivory placeholder:text-ivory/40 focus-visible:border-gold"
+        />
+      </div>
+
+      <div class="sm:col-span-1">
+        <label for="guest-count" class="block text-sm font-medium text-ivory/80">
+          {t.guestCount}
+        </label>
+        <input
+          id="guest-count"
+          name="guestCount"
+          type="number"
+          min="1"
+          inputmode="numeric"
+          class="mt-2 w-full rounded-lg border border-ivory/20 bg-transparent px-4 py-3 text-ivory placeholder:text-ivory/40 focus-visible:border-gold"
+        />
+      </div>
+
+      <div class="sm:col-span-1">
+        <label for="event-type" class="block text-sm font-medium text-ivory/80">
+          {t.eventType}
+        </label>
+        <select
+          id="event-type"
+          name="eventType"
+          class="mt-2 w-full rounded-lg border border-ivory/20 bg-matte-black px-4 py-3 text-ivory focus-visible:border-gold"
+        >
+          {t.eventTypes.map((opt) => <option value={opt}>{opt}</option>)}
+        </select>
+      </div>
+
+      <div class="sm:col-span-1">
+        <label for="interest" class="block text-sm font-medium text-ivory/80">
+          {t.interest}
+        </label>
+        <select
+          id="interest"
+          name="interest"
+          class="mt-2 w-full rounded-lg border border-ivory/20 bg-matte-black px-4 py-3 text-ivory focus-visible:border-gold"
+        >
+          {t.interests.map((opt) => <option value={opt}>{opt}</option>)}
+        </select>
+      </div>
+
+      <fieldset class="sm:col-span-2">
+        <legend class="text-sm font-medium text-ivory/80">{t.boothPreference}</legend>
+        <div class="mt-3 flex flex-wrap gap-3">
+          {
+            t.booths.map((b, i) => (
+              <label class="flex cursor-pointer items-center gap-2 rounded-full border border-ivory/20 px-4 py-2 text-sm has-[:checked]:border-gold has-[:checked]:text-gold">
+                <input
+                  type="radio"
+                  name="booth"
+                  value={b}
+                  class="h-3.5 w-3.5 accent-[#A36F01]"
+                  checked={i === 3}
+                />
+                {b}
+              </label>
+            ))
+          }
+        </div>
+      </fieldset>
+
+      <div class="sm:col-span-2">
+        <label for="notes" class="block text-sm font-medium text-ivory/80">
+          {t.notes}
+        </label>
+        <textarea
+          id="notes"
+          name="notes"
+          rows="4"
+          class="mt-2 w-full rounded-lg border border-ivory/20 bg-transparent px-4 py-3 text-ivory placeholder:text-ivory/40 focus-visible:border-gold"
+        ></textarea>
+      </div>
+
+      <div class="sm:col-span-2" data-quote-success hidden>
+        <div class="rounded-lg border border-gold/40 bg-gold/10 px-5 py-4 text-sm text-ivory" role="status">
+          {t.successMessage}
+        </div>
+      </div>
+
+      <div class="sm:col-span-2">
+        <button
+          type="submit"
+          class="inline-flex w-full items-center justify-center rounded-full bg-gold px-8 py-4 text-sm font-semibold tracking-wide text-ivory transition-colors duration-200 hover:bg-ivory hover:text-espresso sm:w-auto"
+          data-quote-submit
+          data-label-submit={t.submit}
+          data-label-sending={t.sending}
+        >
+          {t.submit}
+        </button>
+        <p class="mt-3 text-xs text-ivory/50">
+          {t.privacyNote}{" "}
+          <a href={privacyHref} class="underline hover:text-ivory">{t.privacyLink}</a>.
+        </p>
+        <p class="mt-1 text-xs text-ivory/40">
+          {t.disclaimer}
+        </p>
+      </div>
+    </form>
+  </div>
+</section>
+
+<script>
+  // TODO: wire to the studio's CRM endpoint once available. For now, this
+  // validates and shows a confirmation state without sending data anywhere.
+  import { trackEvent } from "../lib/analytics";
+
+  const form = document.querySelector<HTMLFormElement>("[data-quote-form]");
+  const success = document.querySelector<HTMLElement>("[data-quote-success]");
+  const submitBtn = document.querySelector<HTMLButtonElement>("[data-quote-submit]");
+  const labelSubmit = submitBtn?.dataset.labelSubmit ?? "Request My Quote";
+  const labelSending = submitBtn?.dataset.labelSending ?? "Sending…";
+
+  let formStarted = false;
+  form?.addEventListener(
+    "focusin",
+    () => {
+      if (formStarted) return;
+      formStarted = true;
+      trackEvent("form_start", { form_name: "quote_request" });
+    },
+    { once: true },
+  );
+
+  form?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    if (!form.checkValidity()) {
+      form.reportValidity();
+      return;
+    }
+    submitBtn?.setAttribute("disabled", "true");
+    if (submitBtn) submitBtn.textContent = labelSending;
+
+    window.setTimeout(() => {
+      success?.removeAttribute("hidden");
+      trackEvent("form_submit", {
+        form_name: "quote_request",
+        event_type: new FormData(form).get("eventType"),
+        interest: new FormData(form).get("interest"),
+      });
+      form.reset();
+      if (submitBtn) {
+        submitBtn.textContent = labelSubmit;
+        submitBtn.removeAttribute("disabled");
+      }
+    }, 600);
+  });
+</script>

@@ -1,0 +1,187 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import PageHero from "../components/PageHero.astro";
+import StoryChapter from "../components/StoryChapter.astro";
+import PlaceholderImage from "../components/PlaceholderImage.astro";
+import QuoteCTA from "../components/QuoteCTA.astro";
+import { photos } from "../lib/images";
+
+const chapters = [
+  {
+    year: "2016",
+    label: "Chapter One",
+    title: "Where it all began.",
+    paragraphs: [
+      "Doña Emy and Don Javi started Churros & Waffles, a small street-vending cart serving fresh churros and waffles around Cancún. It was a humble beginning, built one customer at a time — and many of those customers became part of our story.",
+      "For years, Churros & Waffles was part of the local Cancún community. Our regulars knew us, came back often, and became familiar faces behind the cart.",
+    ],
+    image: photos.aboutFoundersCart2016,
+    imageAlt: "Doña Emy and Don Javi at their original Churros & Waffles street cart in Cancún, 2016",
+    isRealPhoto: false,
+  },
+  {
+    year: "2020",
+    label: "Chapter Two",
+    title: "One wedding changed everything.",
+    paragraphs: [
+      "When the COVID-19 pandemic brought street vending to a stop, we had to step away from the streets and rethink what came next.",
+      "One of our longtime customers happened to be a wedding planner at a resort in the Cancún area. She had a couple who insisted on one thing: fresh churros at their wedding. She remembered our cart and reached out.",
+      "We had never imagined taking our churros to a wedding, but we said yes. We made a few changes to the cart, gave it a more polished look, and brought our first wedding experience to life at a resort. The response was incredible.",
+    ],
+    image: photos.aboutFirstWedding,
+    imageAlt: "The first Oh! My Churros wedding station, freshly styled for a resort wedding",
+    isRealPhoto: false,
+  },
+  {
+    year: "2021–2024",
+    label: "Chapter Three",
+    title: "More than churros.",
+    paragraphs: [
+      "Soon, one wedding became another, and another. We realized that what we were serving wasn't just dessert — it was an experience guests could watch, enjoy and remember. That was the beginning of Oh! My Churros.",
+      "As the weddings continued, so did the requests. Guests and couples began asking, “What else can you make?” So we listened. Mini waffles came next. Then mini pancakes. Then rolled ice cream, gelato, cannolis and more.",
+      "Our menu kept growing, and eventually the name Oh! My Churros no longer represented everything we had become. We rebranded as Oh! My Desserts — a name broad enough to grow with us. And it did.",
+    ],
+    image: photos.aboutMenuExpansion,
+    imageAlt: "The growing Oh! My Desserts menu, from churros to gelato to cannoli",
+    isRealPhoto: false,
+  },
+  {
+    year: "2025–2026",
+    label: "Chapter Four",
+    title: "From desserts to experiences.",
+    paragraphs: [
+      "By 2025, our clients were asking for something beyond sweets: savory, late-night snacks. So we added four new experiences to the menu — fresh popcorn, esquites, premium ramen and marquesitas.",
+      "Today, in 2026, we begin our next chapter as Oh! My Desserts & Snacks. We've come a long way from our stainless-steel street carts. Our experiences are now presented from premium, custom-crafted booths, designed to complement the weddings and events we serve.",
+    ],
+    image: photos.boothBlack,
+    imageAlt: "A premium, custom-crafted Oh! My Desserts & Snacks booth",
+    isRealPhoto: true,
+  },
+];
+---
+
+<BaseLayout
+  image={photos.dessertMiniChurros}
+  alternateHref="/es/nosotros"
+  title="Our Story — Oh! My Desserts & Snacks | Cancún & Riviera Maya"
+  description="From a street cart in Cancún to live dessert and snack experiences for weddings across the Riviera Maya — the story of Oh! My Desserts & Snacks."
+>
+  <Header />
+
+  <main id="main">
+    <PageHero
+      eyebrow="Our Story"
+      title="From a street cart to an experience worth celebrating."
+      copy="What began with a simple cart, a family recipe, and a love for making people smile has grown into something we never could have imagined."
+      image={photos.dessertMiniChurros}
+      imageAlt="Fresh mini churros, the original recipe that started it all"
+    />
+
+    <!-- STORY CHAPTERS -->
+    <section class="bg-ivory">
+      <div class="mx-auto max-w-6xl divide-y divide-taupe/20 px-5 sm:px-8">
+        <div class="py-16 sm:py-20">
+          <StoryChapter {...chapters[0]} index={0} />
+        </div>
+
+        <!-- Turning point callout -->
+        <div class="py-14 text-center sm:py-16">
+          <p class="mx-auto max-w-2xl font-display text-2xl text-espresso italic sm:text-3xl">
+            Then, in 2020, everything changed.
+          </p>
+        </div>
+
+        {
+          chapters.slice(1).map((chapter, i) => (
+            <div class="py-16 sm:py-20">
+              <StoryChapter {...chapter} index={i + 1} />
+            </div>
+          ))
+        }
+      </div>
+    </section>
+
+    <!-- PHILOSOPHY -->
+    <section class="bg-espresso text-ivory">
+      <div class="mx-auto max-w-4xl px-5 py-20 text-center sm:px-8 sm:py-28">
+        <span class="text-sm font-semibold tracking-[0.25em] text-gold uppercase">
+          What Started It All
+        </span>
+        <p class="mt-6 font-display text-3xl leading-tight font-medium text-ivory sm:text-5xl">
+          Make it fresh. Make it beautiful. <span class="text-gold italic">Make it memorable.</span>
+        </p>
+        <p class="mx-auto mt-8 max-w-xl text-ivory/75">
+          Today, our menu features 11 desserts and 4 savory snacks, all prepared with the same
+          philosophy that started it all.
+        </p>
+      </div>
+    </section>
+
+    <!-- STATS -->
+    <section class="bg-sand/40">
+      <div class="mx-auto grid max-w-5xl grid-cols-1 gap-10 px-5 py-16 text-center sm:grid-cols-3 sm:px-8">
+        <div>
+          <p class="font-display text-4xl font-medium text-gold sm:text-5xl">2016</p>
+          <p class="mt-2 text-sm tracking-wide text-espresso/70 uppercase">Founded as a street cart</p>
+        </div>
+        <div>
+          <p class="font-display text-4xl font-medium text-gold sm:text-5xl">11 + 4</p>
+          <p class="mt-2 text-sm tracking-wide text-espresso/70 uppercase">Desserts &amp; savory snacks</p>
+        </div>
+        <div>
+          <p class="font-display text-4xl font-medium text-gold sm:text-5xl">100%</p>
+          <p class="mt-2 text-sm tracking-wide text-espresso/70 uppercase">Family-run, Cancún &amp; Riviera Maya</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAMILY -->
+    <section id="about" class="bg-ivory">
+      <div class="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-28">
+        <div class="mx-auto max-w-2xl text-center">
+          <span class="text-sm font-semibold tracking-[0.25em] text-gold uppercase">
+            At the Heart of It All
+          </span>
+          <h2 class="mt-4 font-display text-4xl font-medium text-espresso sm:text-5xl">Family.</h2>
+          <p class="mt-5 text-base leading-relaxed text-espresso/70 sm:text-lg">
+            From a small street cart in Cancún to weddings across the Riviera Maya, our story has
+            always been about one thing: following where our customers take us — and making every
+            experience a little more &ldquo;Oh! My.&rdquo;
+          </p>
+        </div>
+
+        <div class="mt-14 grid grid-cols-1 gap-8 sm:grid-cols-2 sm:max-w-3xl sm:mx-auto">
+          <div class="text-center">
+            <PlaceholderImage
+              src={photos.aboutFoundersPortrait}
+              alt="Doña Emy and Don Javi, founders of Oh! My Desserts & Snacks"
+              class="mx-auto aspect-square w-48 rounded-full sm:w-56"
+            />
+            <h3 class="mt-5 font-display text-xl font-semibold text-espresso">
+              Doña Emy &amp; Don Javi
+            </h3>
+            <p class="mt-1 text-sm text-espresso/70">Founders</p>
+          </div>
+
+          <div class="text-center">
+            <PlaceholderImage
+              src={photos.aboutCynthiaPortrait}
+              alt="Cynthia, who now leads Oh! My Desserts & Snacks"
+              class="mx-auto aspect-square w-48 rounded-full sm:w-56"
+            />
+            <h3 class="mt-5 font-display text-xl font-semibold text-espresso">Cynthia</h3>
+            <p class="mt-1 text-sm text-espresso/70">
+              Doña Emy &amp; Don Javi&rsquo;s daughter — carrying the story forward
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <QuoteCTA />
+  </main>
+
+  <Footer />
+</BaseLayout>

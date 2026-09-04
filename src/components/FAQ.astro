@@ -1,0 +1,236 @@
+---
+interface FaqItem {
+  q: string;
+  a: string;
+}
+
+interface Props {
+  id?: string;
+  eyebrow?: string;
+  heading?: string;
+  faqs?: FaqItem[];
+  bgClass?: string;
+  emitSchema?: boolean;
+}
+
+const defaultFaqs: FaqItem[] = [
+  {
+    q: "How far in advance should we book?",
+    a: "We recommend booking your live dessert or snack experiences as soon as your date and venue are confirmed, especially for weddings during peak season in Cancún and the Riviera Maya.",
+  },
+  {
+    q: "Can we mix desserts and snacks in one event?",
+    a: "Yes — most events combine a dessert experience with a savory snack experience, like mini churros alongside a premium ramen bar for late-night service.",
+  },
+  {
+    q: "Do you travel outside of Cancún and the Riviera Maya?",
+    a: "Our home base is Cancún and the Riviera Maya. Reach out with your venue location and we'll confirm availability and travel options.",
+  },
+  {
+    q: "Which booth style should we choose?",
+    a: "White suits classic and romantic weddings, Black fits modern and sophisticated events, and Wood works beautifully for boho and organic styling. We're happy to help you choose the style that best fits your celebration.",
+  },
+  {
+    q: "How do I get a formal quote?",
+    a: "Fill out the quote form below with your event date, guest count and the experiences you're interested in, and our team will follow up with pricing and availability.",
+  },
+];
+
+const {
+  id = "faq",
+  eyebrow = "FAQ",
+  heading = "Questions, answered.",
+  faqs = defaultFaqs,
+  bgClass = "bg-ivory",
+  emitSchema = true,
+} = Astro.props;
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs.map((faq) => ({
+    "@type": "Question",
+    name: faq.q,
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: faq.a,
+    },
+  })),
+};
+---
+
+<section id={id} class={`${bgClass} border-t border-taupe/15 first:border-t-0`}>
+  <div class="mx-auto max-w-3xl px-5 py-20 sm:px-8 sm:py-28">
+
+    <!-- Section Header -->
+    <div class="text-center">
+      <span class="text-sm font-semibold tracking-[0.25em] text-gold uppercase">
+        {eyebrow}
+      </span>
+
+      <h2 class="mt-4 font-display text-4xl font-medium text-espresso sm:text-5xl">
+        {heading}
+      </h2>
+    </div>
+
+    <!-- FAQ Accordion -->
+    <div class="mt-14 divide-y divide-taupe/25 border-t border-b border-taupe/25">
+      {
+        faqs.map((faq, i) => (
+          <div>
+
+            <!-- Question -->
+            <h3>
+              <button
+                type="button"
+                class="group flex w-full items-center justify-between gap-6 py-6 text-left transition-colors duration-200 hover:text-gold focus:outline-none focus-visible:ring-2 focus-visible:ring-gold/40"
+                aria-expanded="false"
+                aria-controls={`${id}-panel-${i}`}
+                id={`${id}-trigger-${i}`}
+                data-faq-trigger
+              >
+                <span class="font-display text-lg font-medium text-espresso transition-colors duration-200 group-hover:text-gold sm:text-xl">
+                  {faq.q}
+                </span>
+
+                <span
+                  class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-taupe/30 transition-all duration-300 group-hover:border-gold"
+                  data-faq-icon-wrapper
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.75"
+                    class="h-4 w-4 text-gold transition-transform duration-300"
+                    data-faq-icon
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M6 9l6 6 6-6"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </span>
+              </button>
+            </h3>
+
+            <!-- Answer -->
+            <div
+              id={`${id}-panel-${i}`}
+              role="region"
+              aria-labelledby={`${id}-trigger-${i}`}
+              class="grid grid-rows-[0fr] transition-[grid-template-rows] duration-300 ease-out"
+              data-faq-panel
+            >
+              <div class="overflow-hidden">
+                <div class="pb-6 pr-12">
+                  <p class="text-sm leading-relaxed text-espresso/70 sm:text-base">
+                    {faq.a}
+                  </p>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        ))
+      }
+    </div>
+
+  </div>
+</section>
+
+{
+  emitSchema && (
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(faqSchema).replace(/</g, "\\u003c")} />
+  )
+}
+
+<script>
+  const triggers =
+    document.querySelectorAll<HTMLButtonElement>("[data-faq-trigger]");
+
+  triggers.forEach((trigger) => {
+    trigger.addEventListener("click", () => {
+      const isExpanded =
+        trigger.getAttribute("aria-expanded") === "true";
+
+      const panelId = trigger.getAttribute("aria-controls");
+      const panel = panelId
+        ? document.getElementById(panelId)
+        : null;
+
+      const icon = trigger.querySelector<SVGElement>(
+        "[data-faq-icon]"
+      );
+
+      const iconWrapper = trigger.querySelector<HTMLElement>(
+        "[data-faq-icon-wrapper]"
+      );
+
+      // Close other FAQ items within the same accordion group only, so
+      // multiple FAQ instances on one page (e.g. category sections) don't
+      // collapse each other.
+      const group = trigger.closest("section");
+      const groupTriggers = group
+        ? group.querySelectorAll<HTMLButtonElement>("[data-faq-trigger]")
+        : triggers;
+
+      groupTriggers.forEach((otherTrigger) => {
+        if (otherTrigger !== trigger) {
+          const otherPanelId =
+            otherTrigger.getAttribute("aria-controls");
+
+          const otherPanel = otherPanelId
+            ? document.getElementById(otherPanelId)
+            : null;
+
+          const otherIcon =
+            otherTrigger.querySelector<SVGElement>(
+              "[data-faq-icon]"
+            );
+
+          const otherIconWrapper =
+            otherTrigger.querySelector<HTMLElement>(
+              "[data-faq-icon-wrapper]"
+            );
+
+          otherTrigger.setAttribute("aria-expanded", "false");
+
+          if (otherPanel) {
+            otherPanel.style.gridTemplateRows = "0fr";
+          }
+
+          otherIcon?.classList.remove("rotate-180");
+          otherIconWrapper?.classList.remove("border-gold");
+        }
+      });
+
+      // Toggle current item
+      const nextExpanded = !isExpanded;
+
+      trigger.setAttribute(
+        "aria-expanded",
+        String(nextExpanded)
+      );
+
+      if (panel) {
+        panel.style.gridTemplateRows = nextExpanded
+          ? "1fr"
+          : "0fr";
+      }
+
+      icon?.classList.toggle(
+        "rotate-180",
+        nextExpanded
+      );
+
+      iconWrapper?.classList.toggle(
+        "border-gold",
+        nextExpanded
+      );
+    });
+  });
+</script>

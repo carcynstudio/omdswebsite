@@ -1,0 +1,161 @@
+---
+// Reusable photo lightbox. Wire it up by rendering <Lightbox /> once on a
+// page and marking each clickable thumbnail with `data-gallery-item`,
+// containing an <img> whose `data-full` attribute points to the full-size
+// source. The lightbox only ever cycles through currently visible
+// (non `.hidden`) triggers, so it stays in sync with any category filters.
+import type { Locale } from "../lib/i18n";
+
+interface Props {
+  lang?: Locale;
+}
+
+const { lang = "en" } = Astro.props;
+
+const copy = {
+  en: {
+    close: "Close photo viewer",
+    prev: "Previous photo",
+    next: "Next photo",
+    label: "Photo viewer",
+  },
+  es: {
+    close: "Cerrar visor de fotos",
+    prev: "Foto anterior",
+    next: "Foto siguiente",
+    label: "Visor de fotos",
+  },
+};
+
+const t = copy[lang];
+---
+
+<div
+  class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/90 p-4"
+  data-lightbox
+  role="dialog"
+  aria-modal="true"
+  aria-label={t.label}
+>
+  <button
+    type="button"
+    data-lightbox-close
+    aria-label={t.close}
+    class="absolute top-4 right-4 flex h-11 w-11 items-center justify-center rounded-full text-ivory/80 transition-colors hover:text-ivory sm:top-6 sm:right-6"
+  >
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" class="h-6 w-6" aria-hidden="true">
+      <line x1="18" y1="6" x2="6" y2="18" stroke-linecap="round" />
+      <line x1="6" y1="6" x2="18" y2="18" stroke-linecap="round" />
+    </svg>
+  </button>
+
+  <button
+    type="button"
+    data-lightbox-prev
+    aria-label={t.prev}
+    class="absolute left-2 flex h-11 w-11 items-center justify-center rounded-full text-ivory/70 transition-colors hover:text-ivory sm:left-6"
+  >
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" class="h-7 w-7" aria-hidden="true">
+      <path d="M15 6l-6 6 6 6" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+  </button>
+
+  <figure class="mx-auto flex max-h-[85vh] max-w-[88vw] flex-col items-center">
+    <img data-lightbox-image src="" alt="" class="max-h-[80vh] max-w-[88vw] rounded-lg object-contain shadow-2xl" />
+  </figure>
+
+  <button
+    type="button"
+    data-lightbox-next
+    aria-label={t.next}
+    class="absolute right-2 flex h-11 w-11 items-center justify-center rounded-full text-ivory/70 transition-colors hover:text-ivory sm:right-6"
+  >
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" class="h-7 w-7" aria-hidden="true">
+      <path d="M9 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+  </button>
+
+  <p class="absolute bottom-5 left-1/2 -translate-x-1/2 text-sm text-ivory/60" data-lightbox-counter></p>
+</div>
+
+<script>
+  const root = document.querySelector<HTMLElement>("[data-lightbox]");
+  const imageEl = root?.querySelector<HTMLImageElement>("[data-lightbox-image]");
+  const counterEl = root?.querySelector<HTMLElement>("[data-lightbox-counter]");
+  const closeBtn = root?.querySelector<HTMLButtonElement>("[data-lightbox-close]");
+  const prevBtn = root?.querySelector<HTMLButtonElement>("[data-lightbox-prev]");
+  const nextBtn = root?.querySelector<HTMLButtonElement>("[data-lightbox-next]");
+
+  let triggers: HTMLElement[] = [];
+  let currentIndex = 0;
+  let lastFocused: HTMLElement | null = null;
+
+  function getVisibleTriggers(): HTMLElement[] {
+    return Array.from(document.querySelectorAll<HTMLElement>("[data-gallery-item]")).filter(
+      (el) => !el.classList.contains("hidden"),
+    );
+  }
+
+  function render() {
+    const trigger = triggers[currentIndex];
+    const img = trigger?.querySelector<HTMLImageElement>("img");
+    if (!img || !imageEl) return;
+    imageEl.src = img.dataset.full || img.src;
+    imageEl.alt = img.alt;
+    if (counterEl) counterEl.textContent = `${currentIndex + 1} / ${triggers.length}`;
+  }
+
+  function open(index: number) {
+    triggers = getVisibleTriggers();
+    if (triggers.length === 0) return;
+    currentIndex = index;
+    lastFocused = document.activeElement as HTMLElement;
+    render();
+    root?.classList.remove("hidden");
+    root?.classList.add("flex");
+    document.body.style.overflow = "hidden";
+    closeBtn?.focus();
+  }
+
+  function close() {
+    root?.classList.add("hidden");
+    root?.classList.remove("flex");
+    document.body.style.overflow = "";
+    lastFocused?.focus();
+  }
+
+  function showPrev() {
+    if (triggers.length === 0) return;
+    currentIndex = (currentIndex - 1 + triggers.length) % triggers.length;
+    render();
+  }
+
+  function showNext() {
+    if (triggers.length === 0) return;
+    currentIndex = (currentIndex + 1) % triggers.length;
+    render();
+  }
+
+  document.querySelectorAll<HTMLElement>("[data-gallery-item]").forEach((el) => {
+    el.addEventListener("click", () => {
+      const visible = getVisibleTriggers();
+      const idx = visible.indexOf(el);
+      if (idx !== -1) open(idx);
+    });
+  });
+
+  closeBtn?.addEventListener("click", close);
+  prevBtn?.addEventListener("click", showPrev);
+  nextBtn?.addEventListener("click", showNext);
+
+  root?.addEventListener("click", (e) => {
+    if (e.target === root) close();
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (!root || root.classList.contains("hidden")) return;
+    if (e.key === "Escape") close();
+    if (e.key === "ArrowLeft") showPrev();
+    if (e.key === "ArrowRight") showNext();
+  });
+</script>

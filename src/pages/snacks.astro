@@ -1,0 +1,115 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import PageHero from "../components/PageHero.astro";
+import MenuItemSection from "../components/MenuItemSection.astro";
+import QuoteCTA from "../components/QuoteCTA.astro";
+import { photos } from "../lib/images";
+
+const snacks = [
+  {
+    name: "Fresh Popcorn",
+    tagline: "Freshly popped and impossible to resist.",
+    copy: "Warm, fresh popcorn popped on-site — a simple, crowd-pleasing snack that keeps guests coming back for more.",
+    cues: ["Popped on-site", "Served warm", "Crowd favorite"],
+    image: photos.menuFreshPopcorn,
+    imageAlt:
+      "Fresh popcorn served warm from a classic popcorn cart at a Cancun event",
+  },
+
+  {
+    name: "Esquites",
+    tagline: "Mexican street-food flavor, dressed for the occasion.",
+    copy: "A beloved Mexican favorite, elevated with premium event presentation — warm corn served fresh with classic toppings and seasonings for guests to customize.",
+    cues: ["Warm corn", "Fresh toppings", "Mexican classic"],
+    image: photos.regionalEsquites,
+    imageAlt:
+      "Esquites served in clear cups with Mexican toppings and seasonings at an event",
+  },
+
+  {
+    name: "Premium Ramen Bar",
+    tagline: "Late-night comfort, elevated.",
+    copy: "A savory, elevated ramen experience prepared for late-night service, with fresh noodles, flavorful broths and a selection of premium toppings.",
+    cues: ["Fresh noodles", "Late-night service", "Premium toppings"],
+    image: photos.menuPremiumRamen,
+    imageAlt:
+      "Premium ramen served as a late-night snack experience at an event",
+  },
+
+  {
+    name: "Marquesitas",
+    tagline: "A Yucatán-style treat.",
+    copy: "A crisp, rolled Yucatán-style crepe prepared fresh and filled with queso de bola, chocolate and your choice of toppings.",
+    cues: ["Yucatán-style", "Queso de bola", "Chocolate & toppings"],
+    image: photos.menuMarquesitas,
+    imageAlt:
+      "Fresh Yucatán-style marquesita with queso de bola, chocolate and toppings",
+  },
+];
+---
+
+<BaseLayout
+  image={photos.snackHero}
+  alternateHref="/es/snacks"
+  title="Snack Experiences — Oh! My Desserts & Snacks | Cancún & Riviera Maya"
+  description="Fresh popcorn, esquites, premium ramen and Yucatán-style marquesitas — live snack experiences made fresh and beautifully served for weddings and events in Cancún & the Riviera Maya."
+>
+  <Header />
+
+  <main id="main">
+
+    <!-- SNACK HERO -->
+    <PageHero
+      eyebrow="Snack Experiences"
+      title="Snacks, made live."
+      copy="From fresh popcorn to a late-night ramen bar, every snack is prepared and served fresh — right when your guests want it most."
+      image={photos.snackHero}
+      imageAlt="Premium live snack experience featuring freshly prepared snacks at an event"
+      textPosition="right"
+    />
+
+    <!-- SNACK EXPERIENCES -->
+    <section class="bg-ivory">
+      <div class="mx-auto max-w-6xl divide-y divide-taupe/20 px-5 sm:px-8">
+        {
+          snacks.map((item, index) => (
+            <div class="py-16 sm:py-20">
+              <MenuItemSection {...item} index={index} />
+            </div>
+          ))
+        }
+      </div>
+    </section>
+
+    <!-- DESSERT CTA -->
+    <section class="bg-espresso text-ivory">
+      <div class="mx-auto max-w-7xl px-5 py-16 text-center sm:px-8">
+        <span
+          class="text-sm font-semibold tracking-[0.25em] text-gold uppercase"
+        >
+          Have a Sweet Tooth?
+        </span>
+
+        <h2
+          class="mt-4 font-display text-3xl font-medium text-ivory sm:text-4xl"
+        >
+          Explore our dessert experiences.
+        </h2>
+
+        <a
+          href="/desserts"
+          class="mt-8 inline-flex items-center gap-2 rounded-full bg-gold px-8 py-4 text-sm font-semibold tracking-wide text-ivory transition-colors duration-200 hover:bg-ivory hover:text-espresso"
+        >
+          Explore Desserts
+        </a>
+      </div>
+    </section>
+
+    <QuoteCTA />
+
+  </main>
+
+  <Footer />
+</BaseLayout>

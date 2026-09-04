@@ -1,0 +1,121 @@
+---
+import { img, photos } from "../lib/images";
+import { localizedHref, type Locale } from "../lib/i18n";
+
+interface Props {
+  lang?: Locale;
+}
+
+const { lang = "en" } = Astro.props;
+
+const copy = {
+  en: {
+    eyebrow: "Cancún · Riviera Maya · Mexico",
+    headlineLead: "Made Live. ",
+    headlineEm: "Served Fresh.",
+    body: "Premium live dessert & snack experiences for weddings, celebrations and events — freshly prepared, beautifully served and enjoyed right at your celebration.",
+    ctaPrimary: "Request a Quote",
+    ctaSecondary: "Explore Experiences",
+    microcopy: "Destination Weddings · Celebrations · Events",
+    scroll: "Scroll",
+    scrollAria: "Scroll to explore experiences",
+  },
+  es: {
+    eyebrow: "Cancún · Riviera Maya · México",
+    headlineLead: "Hecho al Momento. ",
+    headlineEm: "Servido Fresco.",
+    body: "Experiencias premium de postres y snacks en vivo para bodas, celebraciones y eventos — preparadas frescas, servidas con estilo y disfrutadas en el momento de tu celebración.",
+    ctaPrimary: "Solicita tu Cotización",
+    ctaSecondary: "Explora las Experiencias",
+    microcopy: "Bodas de Destino · Celebraciones · Eventos",
+    scroll: "Desliza",
+    scrollAria: "Desliza para explorar las experiencias",
+  },
+};
+
+const t = copy[lang];
+const experiencesHref = lang === "es" ? "/es/#experiences" : "#experiences";
+const quoteHref = localizedHref("contact", lang);
+---
+
+<section class="relative isolate flex min-h-[92vh] items-center overflow-hidden bg-matte-black">
+  <!-- Hero image -->
+  <img
+    src={img(photos.heroWeddingExperience, 2000, 80)}
+    alt="Live dessert and snack catering for weddings in Cancún and Riviera Maya"
+    class="absolute inset-0 h-full w-full object-cover opacity-70"
+    loading="eager"
+    fetchpriority="high"
+    width="2000"
+    height="1333"
+  />
+
+  <!-- Image overlays -->
+  <div
+    class="absolute inset-0 bg-gradient-to-t from-matte-black via-matte-black/60 to-matte-black/20"
+  ></div>
+
+  <div
+    class="absolute inset-0 bg-gradient-to-r from-matte-black/75 via-matte-black/30 to-transparent"
+  ></div>
+
+  <!-- Hero content -->
+  <div class="relative mx-auto w-full max-w-7xl px-5 py-32 sm:px-8">
+    <div class="max-w-2xl animate-fade-up">
+
+      <!-- Eyebrow -->
+      <span
+        class="text-sm font-semibold tracking-[0.25em] text-gold uppercase"
+      >
+        {t.eyebrow}
+      </span>
+
+      <!-- Headline -->
+      <h1
+        class="mt-5 font-display text-5xl leading-[1.05] font-medium text-ivory sm:text-6xl lg:text-7xl"
+      >
+        {t.headlineLead}
+        <span class="italic text-gold">{t.headlineEm}</span>
+      </h1>
+
+      <!-- Supporting copy -->
+      <p class="mt-6 max-w-lg text-lg leading-relaxed text-ivory/85">
+        {t.body}
+      </p>
+
+      <!-- CTAs -->
+      <div class="mt-10 flex flex-col gap-4 sm:flex-row">
+        <a
+          href={quoteHref}
+          class="inline-flex items-center justify-center rounded-full bg-gold px-8 py-4 text-sm font-semibold tracking-wide text-ivory transition-all duration-200 hover:bg-ivory hover:text-espresso"
+        >
+          {t.ctaPrimary}
+        </a>
+
+        <a
+          href={experiencesHref}
+          class="inline-flex items-center justify-center rounded-full border border-ivory/40 px-8 py-4 text-sm font-semibold tracking-wide text-ivory transition-all duration-200 hover:border-ivory hover:bg-ivory/10"
+        >
+          {t.ctaSecondary}
+        </a>
+      </div>
+
+      <!-- Audience / location microcopy -->
+      <p
+        class="mt-7 text-xs font-medium tracking-[0.2em] text-ivory/60 uppercase"
+      >
+        {t.microcopy}
+      </p>
+    </div>
+  </div>
+
+  <!-- Scroll indicator -->
+  <a
+    href={experiencesHref}
+    aria-label={t.scrollAria}
+    class="absolute bottom-8 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 text-ivory/70 transition-colors hover:text-ivory sm:flex"
+  >
+    <span class="text-xs tracking-widest uppercase">{t.scroll}</span>
+    <span class="h-8 w-px animate-pulse bg-ivory/50"></span>
+  </a>
+</section>

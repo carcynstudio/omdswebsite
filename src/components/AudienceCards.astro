@@ -1,0 +1,109 @@
+---
+import { img, photos } from "../lib/images";
+import { localizedHref, type Locale } from "../lib/i18n";
+
+interface Props {
+  lang?: Locale;
+}
+
+const { lang = "en" } = Astro.props;
+
+const copy = {
+  en: {
+    eyebrow: "Who We Serve",
+    heading: "Every occasion, made live.",
+    learnMore: "Learn more",
+    audiences: [
+      {
+        name: "Weddings",
+        copy: "Elegant live experiences designed around your ceremony, reception and celebration.",
+        image: photos.audienceWeddings,
+        key: "weddings" as const,
+      },
+      {
+        name: "Celebrations",
+        copy: "Birthdays, anniversaries and special gatherings made memorable with a beautifully styled live experience.",
+        image: photos.audienceCelebrations,
+        key: "celebrations" as const,
+      },
+      {
+        name: "Corporate & Hospitality",
+        copy: "Elevated live dessert and snack experiences for resorts, brands, corporate events and private gatherings.",
+        image: photos.audienceCorporate,
+        key: "corporate" as const,
+      },
+    ],
+  },
+  es: {
+    eyebrow: "A Quién Servimos",
+    heading: "Cada ocasión, en vivo.",
+    learnMore: "Ver más",
+    audiences: [
+      {
+        name: "Bodas",
+        copy: "Experiencias en vivo elegantes, diseñadas alrededor de tu ceremonia, recepción y celebración.",
+        image: photos.audienceWeddings,
+        key: "weddings" as const,
+      },
+      {
+        name: "Celebraciones",
+        copy: "Cumpleaños, aniversarios y reuniones especiales hechas memorables con una experiencia en vivo bellamente presentada.",
+        image: photos.audienceCelebrations,
+        key: "celebrations" as const,
+      },
+      {
+        name: "Corporativo y Hospitalidad",
+        copy: "Experiencias de postres y snacks en vivo, elevadas para resorts, marcas, eventos corporativos y reuniones privadas.",
+        image: photos.audienceCorporate,
+        key: "corporate" as const,
+      },
+    ],
+  },
+};
+
+const t = copy[lang];
+const audiences = t.audiences.map((a) => ({ ...a, href: localizedHref(a.key, lang) }));
+---
+
+<section id="audiences" class="bg-sand/40">
+  <div class="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-28">
+    <div class="mx-auto max-w-2xl text-center">
+      <span class="text-sm font-semibold tracking-[0.25em] text-gold uppercase">
+        {t.eyebrow}
+      </span>
+      <h2 class="mt-4 font-display text-4xl font-medium text-espresso sm:text-5xl">
+        {t.heading}
+      </h2>
+    </div>
+
+    <div class="mt-14 grid grid-cols-1 gap-8 sm:grid-cols-3">
+      {
+        audiences.map((a) => (
+          <a
+            href={a.href}
+            class="group block overflow-hidden rounded-2xl bg-ivory shadow-sm ring-1 ring-taupe/20 transition-shadow duration-200 hover:shadow-md"
+          >
+            <div class="aspect-[4/3] overflow-hidden">
+              <img
+                src={img(a.image, 800)}
+                alt=""
+                aria-hidden="true"
+                class="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                loading="lazy"
+                width="800"
+                height="600"
+              />
+            </div>
+            <div class="p-6">
+              <h3 class="font-display text-xl font-semibold text-espresso">{a.name}</h3>
+              <p class="mt-2 text-sm leading-relaxed text-espresso/70">{a.copy}</p>
+              <span class="mt-3 inline-flex items-center gap-1 text-xs font-semibold tracking-wide text-gold uppercase">
+                {t.learnMore}
+              </span>
+            </div>
+          </a>
+        ))
+      }
+    </div>
+  </div>
+</section>

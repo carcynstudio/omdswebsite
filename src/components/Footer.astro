@@ -1,0 +1,179 @@
+---
+import { localizedHref, socialLinks, type Locale } from "../lib/i18n";
+
+interface Props {
+  lang?: Locale;
+}
+
+const { lang = "en" } = Astro.props;
+
+const copy = {
+  en: {
+    tagline: "Made Live. Served Fresh.",
+    location: "Cancún · Riviera Maya",
+    experiences: "Experiences",
+    occasions: "Occasions",
+    studio: "Studio",
+    desserts: "Desserts",
+    snacks: "Snacks",
+    booths: "Booth Collections",
+    gallery: "Gallery",
+    weddings: "Destination Weddings",
+    celebrations: "Celebrations",
+    corporate: "Corporate & Hospitality",
+    about: "About",
+    faq: "FAQ",
+    quote: "Get a Quote",
+    privacy: "Privacy Notice",
+    terms: "Terms & Conditions",
+    rights: "All rights reserved.",
+    closing: "More than dessert. It’s an experience.",
+    instagram: "Instagram",
+    facebook: "Facebook",
+  },
+  es: {
+    tagline: "Hecho al Momento. Servido Fresco.",
+    location: "Cancún · Riviera Maya",
+    experiences: "Experiencias",
+    occasions: "Ocasiones",
+    studio: "Compañía",
+    desserts: "Postres",
+    snacks: "Snacks",
+    booths: "Colección de Barras",
+    gallery: "Galería",
+    weddings: "Bodas de Destino",
+    celebrations: "Celebraciones",
+    corporate: "Corporativo y Hospitalidad",
+    about: "Nosotros",
+    faq: "Preguntas Frecuentes",
+    quote: "Cotiza tu Evento",
+    privacy: "Aviso de Privacidad",
+    terms: "Términos y Condiciones",
+    rights: "Todos los derechos reservados.",
+    closing: "Más que un postre. Es toda una experiencia.",
+    instagram: "Instagram",
+    facebook: "Facebook",
+  },
+};
+
+const t = copy[lang];
+const homeHref = lang === "es" ? "/es/" : "/";
+const privacyHref = localizedHref("privacy", lang);
+const termsHref = localizedHref("terms", lang);
+
+const columns = [
+  {
+    title: t.experiences,
+    links: [
+      { label: t.desserts, href: localizedHref("desserts", lang) },
+      { label: t.snacks, href: localizedHref("snacks", lang) },
+      { label: t.booths, href: localizedHref("booths", lang) },
+      { label: t.gallery, href: localizedHref("gallery", lang) },
+    ],
+  },
+  {
+    title: t.occasions,
+    links: [
+      { label: t.weddings, href: localizedHref("weddings", lang) },
+      { label: t.celebrations, href: localizedHref("celebrations", lang) },
+      { label: t.corporate, href: localizedHref("corporate", lang) },
+    ],
+  },
+  {
+    title: t.studio,
+    links: [
+      { label: t.about, href: localizedHref("about", lang) },
+      { label: t.faq, href: localizedHref("faq", lang) },
+      { label: t.quote, href: localizedHref("contact", lang), track: true },
+    ],
+  },
+];
+---
+
+<footer class="bg-matte-black text-ivory">
+  <div class="mx-auto max-w-7xl px-5 py-16 sm:px-8">
+    <div class="grid grid-cols-1 gap-12 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1fr]">
+      <div>
+        <a href={homeHref}>
+          <img
+            src="/images/logo/omds-logo-white.png"
+            alt="Oh! My Desserts &amp; Snacks"
+            class="h-14 w-auto"
+            width="560"
+            height="360"
+          />
+        </a>
+        <p class="mt-5 max-w-xs font-display text-lg italic text-ivory/70">
+          {t.tagline}
+        </p>
+        <p class="mt-1 text-sm tracking-wide text-gold">{t.location}</p>
+        <div class="mt-5 flex items-center gap-3">
+          <a
+            href={socialLinks.instagram}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={t.instagram}
+            data-track-social="instagram"
+            class="flex h-9 w-9 items-center justify-center rounded-full border border-ivory/20 text-ivory/70 transition-colors duration-200 hover:border-gold hover:text-gold"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" class="h-4 w-4" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="5" />
+              <circle cx="12" cy="12" r="4" />
+              <circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none" />
+            </svg>
+          </a>
+          <a
+            href={socialLinks.facebook}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={t.facebook}
+            data-track-social="facebook"
+            class="flex h-9 w-9 items-center justify-center rounded-full border border-ivory/20 text-ivory/70 transition-colors duration-200 hover:border-gold hover:text-gold"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" class="h-4 w-4" aria-hidden="true">
+              <path d="M14 8.5h2V5.6c-.35-.05-1.55-.15-2.95-.15-2.93 0-4.05 1.79-4.05 4.63v2.32H6v3.2h3v7.4h3.3v-7.4h2.85l.45-3.2h-3.3V10.4c0-1 .3-1.9 1.7-1.9Z" fill="currentColor" stroke="none" />
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      {
+        columns.map((col) => (
+          <div>
+            <h3 class="font-body text-sm font-semibold tracking-widest text-gold uppercase">
+              {col.title}
+            </h3>
+            <ul class="mt-4 space-y-3">
+              {col.links.map((link) => (
+                <li>
+                  <a
+                    href={link.href}
+                    data-track-quote={"track" in link && link.track ? true : undefined}
+                    class="text-sm text-ivory/75 transition-colors duration-200 hover:text-ivory"
+                  >
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+
+    <div
+      class="mt-14 flex flex-col gap-4 border-t border-ivory/10 pt-8 text-sm text-ivory/50 sm:flex-row sm:items-center sm:justify-between"
+    >
+      <p>&copy; {new Date().getFullYear()} Oh! My Desserts &amp; Snacks. {t.rights}</p>
+      <div class="flex flex-wrap items-center gap-x-6 gap-y-2">
+        <a href={privacyHref} class="transition-colors duration-200 hover:text-ivory">
+          {t.privacy}
+        </a>
+        <a href={termsHref} class="transition-colors duration-200 hover:text-ivory">
+          {t.terms}
+        </a>
+        <p>{t.closing}</p>
+      </div>
+    </div>
+  </div>
+</footer>

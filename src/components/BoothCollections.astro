@@ -1,0 +1,102 @@
+---
+import { img, photos } from "../lib/images";
+import { localizedHref, type Locale } from "../lib/i18n";
+
+interface Props {
+  lang?: Locale;
+}
+
+const { lang = "en" } = Astro.props;
+
+const copy = {
+  en: {
+    eyebrow: "Booth Collections",
+    heading: "White · Black · Wood",
+    intro: "The same identity, three environments. Choose the styling that fits your event.",
+    cta: "See the Full Collection & Umbrella Colors",
+    booths: [
+      { name: "White", positioning: "Classic · Romantic", copy: "Warm ivory booth, natural or light wood counter, soft fringe or boho umbrella." },
+      { name: "Black", positioning: "Modern · Sophisticated", copy: "Matte black booth with warm wood details and gold branding — built for evening events." },
+      { name: "Wood", positioning: "Boho · Organic", copy: "Natural warm wood, textured fringe umbrella and botanical styling." },
+    ],
+  },
+  es: {
+    eyebrow: "Colección de Barras",
+    heading: "Blanca · Negra · Madera",
+    intro: "La misma identidad, tres ambientes. Elige el estilo que mejor se adapte a tu evento.",
+    cta: "Ver la Colección Completa y los Colores de Sombrilla",
+    booths: [
+      { name: "Blanca", positioning: "Clásica · Romántica", copy: "Barra color marfil cálido con cubierta de madera natural o clara, y sombrilla de flecos o estilo boho." },
+      { name: "Negra", positioning: "Moderna · Sofisticada", copy: "Barra negro mate con detalles de madera cálida y acabados dorados — ideal para eventos nocturnos." },
+      { name: "Madera", positioning: "Boho · Orgánica", copy: "Madera natural cálida, sombrilla con flecos texturizados y estilo botánico." },
+    ],
+  },
+};
+
+const t = copy[lang];
+const images = [photos.boothWhite, photos.boothBlack, photos.boothWood];
+const booths = t.booths.map((b, i) => ({ ...b, image: images[i] }));
+const boothsHref = localizedHref("booths", lang);
+---
+
+<section id="booths" class="bg-espresso text-ivory">
+  <div class="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-28">
+    <div class="mx-auto max-w-2xl text-center">
+      <span class="text-sm font-semibold tracking-[0.25em] text-gold uppercase">
+        {t.eyebrow}
+      </span>
+      <h2 class="mt-4 font-display text-4xl font-medium text-ivory sm:text-5xl">
+        {t.heading}
+      </h2>
+      <p class="mt-4 text-ivory/70">
+        {t.intro}
+      </p>
+    </div>
+
+    <div class="mt-14 grid grid-cols-1 gap-8 md:grid-cols-3">
+      {
+        booths.map((b) => (
+          <div class="group relative h-[24rem] overflow-hidden rounded-2xl">
+            <img
+              src={img(b.image, 900)}
+              alt=""
+              aria-hidden="true"
+              class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+              loading="lazy"
+              width="900"
+              height="1200"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-matte-black via-matte-black/40 to-transparent" />
+            <div class="relative flex h-full flex-col justify-end p-6">
+              <span class="text-xs font-semibold tracking-[0.2em] text-gold uppercase">
+                {b.positioning}
+              </span>
+              <h3 class="mt-2 font-display text-2xl font-medium text-ivory">{b.name}</h3>
+              <p class="mt-2 text-sm text-ivory/80">{b.copy}</p>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+
+    <div class="mt-10 text-center">
+      <a
+        href={boothsHref}
+        class="inline-flex items-center gap-2 text-sm font-semibold tracking-wide text-gold transition-colors duration-200 hover:text-ivory"
+      >
+        {t.cta}
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          class="h-4 w-4"
+          aria-hidden="true"
+        >
+          <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </a>
+    </div>
+  </div>
+</section>

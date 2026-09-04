@@ -1,0 +1,140 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import PageHero from "../components/PageHero.astro";
+import FAQ from "../components/FAQ.astro";
+import QuoteCTA from "../components/QuoteCTA.astro";
+import { photos } from "../lib/images";
+
+const categories = [
+  {
+    id: "faq-general",
+    eyebrow: "General",
+    heading: "About Oh! My Desserts & Snacks.",
+    faqs: [
+      {
+        q: "What is Oh! My Desserts & Snacks?",
+        a: "We create live dessert and snack experiences for weddings, celebrations and corporate events in Cancún and the Riviera Maya. Everything is prepared, styled and served fresh, right at your event — not staged behind a table.",
+      },
+      {
+        q: "Where are you located, and do you travel to our venue?",
+        a: "We're based in Cancún and serve events throughout Cancún and the Riviera Maya. Share your venue location when you request a quote and we'll confirm availability and any travel details.",
+      },
+      {
+        q: "How is this different from traditional catering?",
+        a: "Every experience is made live in front of your guests — from rolled ice cream to fresh churros — so it becomes part of the entertainment, not just a line on the catering menu.",
+      },
+    ],
+  },
+  {
+    id: "faq-booking",
+    eyebrow: "Booking & Planning",
+    heading: "Planning your experience.",
+    faqs: [
+      {
+        q: "How far in advance should we book?",
+        a: "We recommend booking as soon as your date and venue are confirmed — especially during peak wedding season in Cancún and the Riviera Maya, when popular dates and booth styles go first.",
+      },
+      {
+        q: "How do we get a formal quote?",
+        a: "Fill out the quote form below (or on any experience page) with your event date, guest count and the experiences you're interested in, and our team will follow up with pricing and availability.",
+      },
+      {
+        q: "Can we customize the menu for our event?",
+        a: "Yes — most events mix and match from our dessert and snack menus. Let us know what you're drawn to when you request a quote and we'll help you build the right combination.",
+      },
+      {
+        q: "Do you coordinate directly with our wedding planner or venue?",
+        a: "Yes — we're happy to coordinate timing, load-in and setup logistics directly with your planner or venue coordinator, so it's one less thing for you to manage.",
+      },
+    ],
+  },
+  {
+    id: "faq-menu",
+    eyebrow: "Menu & Booths",
+    heading: "Desserts, snacks & styling.",
+    faqs: [
+      {
+        q: "Can we have both a dessert station and a snack station?",
+        a: "Absolutely. A common pairing is a dessert experience during cocktail hour or reception, followed by a savory snack experience — like our Premium Ramen Bar — for late-night service.",
+      },
+      {
+        q: "Which booth style should we choose?",
+        a: "White suits classic and romantic events, Black fits modern and sophisticated evenings, and Wood works beautifully for boho and organic styling. We're happy to help you choose based on your venue and colors.",
+      },
+      {
+        q: "Do you accommodate dietary preferences or allergies?",
+        a: "Let us know about any dietary preferences or allergies when you request your quote, and we'll work with you on what's possible for your menu.",
+      },
+    ],
+  },
+  {
+    id: "faq-logistics",
+    eyebrow: "Logistics",
+    heading: "Setup & on the day.",
+    faqs: [
+      {
+        q: "What do you need from our venue?",
+        a: "We coordinate space, power and timing requirements directly with you or your venue ahead of the event, so everything is ready before your guests arrive.",
+      },
+      {
+        q: "How long does setup take?",
+        a: "Setup time depends on the experience and booth style you choose. We'll confirm timing with you and your venue as part of planning, so it fits smoothly into your event schedule.",
+      },
+      {
+        q: "Do you serve late-night events?",
+        a: "Yes — our Premium Ramen Bar and several dessert experiences are popular for late-night service, keeping guests fueled well into the celebration.",
+      },
+    ],
+  },
+];
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: categories.flatMap((cat) =>
+    cat.faqs.map((faq) => ({
+      "@type": "Question",
+      name: faq.q,
+      acceptedAnswer: { "@type": "Answer", text: faq.a },
+    })),
+  ),
+};
+---
+
+<BaseLayout
+  image={photos.dessertCard}
+  alternateHref="/es/preguntas-frecuentes"
+  title="FAQ — Oh! My Desserts & Snacks | Cancún & Riviera Maya"
+  description="Answers to common questions about booking, menus, booth styles and logistics for Oh! My Desserts & Snacks live dessert and snack experiences in Cancún & the Riviera Maya."
+>
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(faqSchema).replace(/</g, "\\u003c")} />
+  <Header />
+
+  <main id="main">
+    <PageHero
+      eyebrow="FAQ"
+      title="Questions, answered."
+      copy="Everything you need to know about booking, menus, booth styling and what to expect on the day — and if it's not here, just ask."
+      image={photos.dessertCard}
+      imageAlt="A selection of live dessert and snack experiences beautifully presented"
+    />
+
+    {
+      categories.map((cat, i) => (
+        <FAQ
+          id={cat.id}
+          eyebrow={cat.eyebrow}
+          heading={cat.heading}
+          faqs={cat.faqs}
+          bgClass={i % 2 === 0 ? "bg-ivory" : "bg-sand/40"}
+          emitSchema={false}
+        />
+      ))
+    }
+
+    <QuoteCTA />
+  </main>
+
+  <Footer />
+</BaseLayout>

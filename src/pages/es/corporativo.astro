@@ -1,0 +1,175 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Header from "../../components/Header.astro";
+import Footer from "../../components/Footer.astro";
+import PageHero from "../../components/PageHero.astro";
+import ExperienceIntro from "../../components/ExperienceIntro.astro";
+import BoothCollections from "../../components/BoothCollections.astro";
+import ProcessSteps from "../../components/ProcessSteps.astro";
+import TestimonialSlider from "../../components/TestimonialSlider.astro";
+import FAQ from "../../components/FAQ.astro";
+import QuoteCTA from "../../components/QuoteCTA.astro";
+import { img, photos } from "../../lib/images";
+
+const corporatePillars = [
+  {
+    title: "Hecho en Vivo",
+    copy: "Una barra en vivo les da a los invitados algo alrededor de qué reunirse — un momento natural de conexión en cualquier evento.",
+    icon: "sparkle" as const,
+  },
+  {
+    title: "Bellamente Presentado",
+    copy: "Blanca, Negra o Madera, con un estilo que complementa tu marca, lugar o la estética de tu resort.",
+    icon: "arch" as const,
+  },
+  {
+    title: "Fácil de Coordinar",
+    copy: "Un solo punto de contacto para planeación y montaje — coordinado directamente con tu equipo o el lugar del evento.",
+    icon: "heart" as const,
+  },
+  {
+    title: "Elevado, No Ordinario",
+    copy: "Una experiencia premium que se distingue de una mesa de catering estándar.",
+    icon: "star" as const,
+  },
+];
+
+const galleryStrip = [
+  { image: photos.audienceCorporate, alt: "Carrito de gelato en vivo montado para un evento corporativo y de hospitalidad" },
+  { image: photos.boothBlack, alt: "Barra negro mate con estilo para un evento nocturno moderno" },
+  { image: photos.dessertGelatoSorbet, alt: "Gelato y sorbete servidos en conos y vasos" },
+  { image: photos.menuPremiumRamen, alt: "Ramen premium servido como experiencia de medianoche" },
+  { image: photos.dessertRolledIceCream, alt: "Rolled ice cream preparado en vivo y terminado con toppings" },
+  { image: photos.regionalEsquites, alt: "Esquites servidos con presentación premium para eventos" },
+];
+
+const corporateFaqs = [
+  {
+    q: "¿Qué tipo de eventos atienden?",
+    a: "Reuniones corporativas, activaciones de marca, alianzas con resorts y hospitalidad, y eventos privados — cualquier lugar donde una experiencia de postres o snacks en vivo eleve lo que los invitados recuerdan.",
+  },
+  {
+    q: "¿El estilo puede complementar nuestra marca o lugar?",
+    a: "Sí — elige entre nuestras colecciones de barras Blanca, Negra o Madera, y cuéntanos los colores de tu marca o la estética de tu lugar al solicitar tu cotización para ayudarte a personalizar la experiencia.",
+  },
+  {
+    q: "¿Trabajan con resorts y socios de hospitalidad de forma continua?",
+    a: "Sí — trabajamos con resorts y socios de hospitalidad en Cancún y la Riviera Maya, tanto en eventos únicos como en alianzas continuas. Contáctanos y platicamos qué funciona mejor para ti.",
+  },
+  {
+    q: "¿Pueden ofrecer servicio de medianoche o en múltiples sesiones?",
+    a: "Sí — varias de nuestras experiencias, como la Barra de Ramen Premium, están pensadas para el servicio de medianoche, y con gusto platicamos sobre necesidades de eventos de varias sesiones o varios días.",
+  },
+];
+---
+
+<BaseLayout
+  image={photos.audienceCorporate}
+  lang="es"
+  alternateHref="/corporate"
+  title="Corporativo y Hospitalidad — Oh! My Desserts & Snacks | Cancún y Riviera Maya"
+  description="Experiencias de postres y snacks en vivo, elevadas, para resorts, marcas y eventos corporativos en Cancún y la Riviera Maya — hechas frescas, con estilo."
+>
+  <Header lang="es" />
+
+  <main id="main">
+    <PageHero
+      eyebrow="Corporativo y Hospitalidad"
+      title="Experiencias elevadas para marcas, resorts y eventos."
+      copy="Experiencias de postres y snacks en vivo para reuniones corporativas, activaciones de marca y socios de hospitalidad en Cancún y la Riviera Maya — hechas frescas, con estilo."
+      image={photos.audienceCorporate}
+      imageAlt="Carrito de gelato en vivo montado para un evento corporativo y de hospitalidad"
+    />
+
+    <!-- INTRO -->
+    <section class="bg-ivory">
+      <div class="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-5 py-20 sm:px-8 sm:py-28 lg:grid-cols-2 lg:gap-16">
+        <div class="aspect-[4/5] overflow-hidden rounded-2xl">
+          <img
+            src={img(photos.audienceCorporate, 1000)}
+            alt="Experiencia de postres en vivo con estilo para un evento corporativo"
+            class="h-full w-full object-cover"
+            loading="lazy"
+            width="1000"
+            height="1250"
+          />
+        </div>
+
+        <div>
+          <span class="text-sm font-semibold tracking-[0.25em] text-gold uppercase">
+            Más que Catering
+          </span>
+          <h2 class="mt-4 font-display text-4xl font-medium text-espresso sm:text-5xl">
+            Una experiencia que tus invitados recordarán.
+          </h2>
+          <p class="mt-6 max-w-xl text-lg leading-relaxed text-espresso/75">
+            Ya sea una activación de resort, una reunión corporativa o una alianza continua de
+            hospitalidad, diseñamos experiencias de postres y snacks en vivo que se distinguen de
+            una mesa de catering estándar — preparadas, presentadas y servidas justo en tu lugar.
+          </p>
+          <a
+            href="#quote"
+            class="mt-8 inline-flex items-center gap-2 rounded-full bg-espresso px-8 py-4 text-sm font-semibold tracking-wide text-ivory transition-colors duration-200 hover:bg-gold"
+          >
+            Comienza a Planear tu Evento
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <ExperienceIntro
+      sectionId="why-corporate"
+      eyebrow="Por Qué Nuestros Socios Nos Eligen"
+      heading="Diseñado alrededor de tu evento."
+      pillars={corporatePillars}
+    />
+
+    <BoothCollections lang="es" />
+
+    <ProcessSteps lang="es" />
+
+    <!-- CORPORATE MOMENTS -->
+    <section class="bg-ivory">
+      <div class="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-28">
+        <div class="mx-auto max-w-2xl text-center">
+          <span class="text-sm font-semibold tracking-[0.25em] text-gold uppercase">
+            Momentos Corporativos y de Hospitalidad
+          </span>
+          <h2 class="mt-4 font-display text-4xl font-medium text-espresso sm:text-5xl">
+            Un vistazo a la experiencia.
+          </h2>
+        </div>
+
+        <div class="mt-14 grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-3">
+          {
+            galleryStrip.map((item) => (
+              <div class="group aspect-[4/3] overflow-hidden rounded-2xl">
+                <img
+                  src={img(item.image, 700)}
+                  alt={item.alt}
+                  class="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                  loading="lazy"
+                  width="700"
+                  height="525"
+                />
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <TestimonialSlider lang="es" />
+
+    <FAQ
+      id="faq-corporativo"
+      eyebrow="Preguntas Frecuentes Corporativas"
+      heading="Planeando tu evento."
+      faqs={corporateFaqs}
+    />
+
+    <QuoteCTA lang="es" />
+  </main>
+
+  <Footer lang="es" />
+</BaseLayout>

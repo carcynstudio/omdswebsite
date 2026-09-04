@@ -1,0 +1,129 @@
+---
+import { img, photos } from "../lib/images";
+import { localizedHref, type Locale } from "../lib/i18n";
+
+interface Props {
+  lang?: Locale;
+}
+
+const { lang = "en" } = Astro.props;
+
+const copy = {
+  en: {
+    eyebrow: "Live Dessert & Snack Experiences",
+    heading: "Desserts & Snacks",
+    intro: "Freshly made. Beautifully served. Choose one category or mix both for your celebration.",
+    exploreLabel: "Explore",
+    categories: [
+      {
+        name: "Desserts",
+        tagline: "Mini churros, gelato, sorbet, cannoli and more — prepared and finished live for your guests.",
+        alt: "Live dessert station featuring mini churros, gelato, sorbet, cannoli, pancakes and waffles",
+      },
+      {
+        name: "Snacks",
+        tagline: "Fresh popcorn, esquites, premium ramen, marquesitas and more — prepared and served fresh at your event.",
+        alt: "Premium live snack experience featuring freshly prepared snacks at an event",
+      },
+    ],
+  },
+  es: {
+    eyebrow: "Experiencias de Postres y Snacks en Vivo",
+    heading: "Postres y Snacks",
+    intro: "Hechos al momento. Servidos con estilo. Elige una categoría o combina ambas para tu celebración.",
+    exploreLabel: "Explorar",
+    categories: [
+      {
+        name: "Postres",
+        tagline: "Mini churros, gelato, sorbetes, cannolis y más — preparados y terminados en vivo para tus invitados.",
+        alt: "Barra de postres en vivo con mini churros, gelato, sorbete, cannolis, pancakes y waffles",
+      },
+      {
+        name: "Snacks",
+        tagline: "Palomitas frescas, esquites, ramen premium, marquesitas y más — preparadas y servidas frescas en tu evento.",
+        alt: "Experiencia premium de snacks en vivo, preparados frescos en un evento",
+      },
+    ],
+  },
+};
+
+const t = copy[lang];
+const hrefs = [localizedHref("desserts", lang), localizedHref("snacks", lang)];
+const categories = t.categories.map((cat, i) => ({
+  ...cat,
+  image: i === 0 ? photos.dessertCard : photos.snackCard,
+  href: hrefs[i],
+}));
+---
+
+<section id="experiences" class="bg-sand/40">
+  <div class="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-28">
+    <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+      <div>
+        <span class="text-sm font-semibold tracking-[0.25em] text-gold uppercase">
+          {t.eyebrow}
+        </span>
+
+        <h2 class="mt-4 font-display text-4xl font-medium text-espresso sm:text-5xl">
+          {t.heading}
+        </h2>
+      </div>
+
+      <p class="max-w-md text-espresso/70">
+        {t.intro}
+      </p>
+    </div>
+
+    <div class="mt-14 grid grid-cols-1 gap-8 md:grid-cols-2">
+      {
+        categories.map((cat) => (
+          <a
+            href={cat.href}
+            class="group relative block h-[26rem] overflow-hidden rounded-2xl bg-espresso"
+          >
+            <img
+              src={img(cat.image, 1200)}
+              alt={cat.alt}
+              class="absolute inset-0 h-full w-full object-cover opacity-90 transition-transform duration-700 ease-out group-hover:scale-105"
+              loading="lazy"
+              width="1200"
+              height="900"
+            />
+
+            <div class="absolute inset-0 bg-gradient-to-t from-espresso via-espresso/30 to-transparent" />
+
+            <div class="relative flex h-full flex-col justify-end p-8">
+              <h3 class="font-display text-3xl font-medium text-ivory">
+                {cat.name}
+              </h3>
+
+              <p class="mt-2 max-w-sm text-sm leading-relaxed text-ivory/80">
+                {cat.tagline}
+              </p>
+
+              <span class="mt-5 inline-flex items-center gap-2 text-sm font-semibold tracking-wide text-gold">
+                {t.exploreLabel} {cat.name}
+
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  class="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M5 12h14M13 6l6 6-6 6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </span>
+            </div>
+          </a>
+        ))
+      }
+    </div>
+  </div>
+</section>

@@ -1,0 +1,174 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import PageHero from "../components/PageHero.astro";
+import ExperienceIntro from "../components/ExperienceIntro.astro";
+import BoothCollections from "../components/BoothCollections.astro";
+import ProcessSteps from "../components/ProcessSteps.astro";
+import TestimonialSlider from "../components/TestimonialSlider.astro";
+import FAQ from "../components/FAQ.astro";
+import QuoteCTA from "../components/QuoteCTA.astro";
+import { img, photos } from "../lib/images";
+
+const corporatePillars = [
+  {
+    title: "Made Live",
+    copy: "A live station gives guests something to gather around — a natural moment of engagement at any event.",
+    icon: "sparkle" as const,
+  },
+  {
+    title: "Beautifully Styled",
+    copy: "White, Black or Wood, styled to complement your brand, venue or resort aesthetic.",
+    icon: "arch" as const,
+  },
+  {
+    title: "Effortless to Coordinate",
+    copy: "One point of contact for planning and setup — coordinated directly with your team or venue.",
+    icon: "heart" as const,
+  },
+  {
+    title: "Elevated, Not Ordinary",
+    copy: "A premium experience that stands apart from a standard catering table.",
+    icon: "star" as const,
+  },
+];
+
+const galleryStrip = [
+  { image: photos.audienceCorporate, alt: "A live gelato cart set up for a corporate and hospitality event" },
+  { image: photos.boothBlack, alt: "A matte black booth styled for a modern evening event" },
+  { image: photos.dessertGelatoSorbet, alt: "Gelato and sorbet scooped and served in cones and cups" },
+  { image: photos.menuPremiumRamen, alt: "Premium ramen served as a late-night experience" },
+  { image: photos.dessertRolledIceCream, alt: "Rolled ice cream prepared live and finished with toppings" },
+  { image: photos.regionalEsquites, alt: "Esquites served with premium event presentation" },
+];
+
+const corporateFaqs = [
+  {
+    q: "What kinds of events do you support?",
+    a: "Corporate gatherings, brand activations, resort and hospitality partnerships, and private events — anywhere a live dessert or snack experience would elevate what guests remember.",
+  },
+  {
+    q: "Can the styling complement our brand or venue?",
+    a: "Yes — choose from our White, Black or Wood booth collections, and let us know your brand colors or venue aesthetic when you request a quote so we can help you style the experience to fit.",
+  },
+  {
+    q: "Do you work with resorts and hospitality partners on an ongoing basis?",
+    a: "Yes — we work with resorts and hospitality partners in Cancún and the Riviera Maya on both one-time events and ongoing partnerships. Reach out and we'll talk through what fits.",
+  },
+  {
+    q: "Can you accommodate late-night or multi-session service?",
+    a: "Yes — several of our experiences, like the Premium Ramen Bar, are built for late-night service, and we're happy to discuss multi-session or multi-day event needs.",
+  },
+];
+---
+
+<BaseLayout
+  image={photos.audienceCorporate}
+  alternateHref="/es/corporativo"
+  title="Corporate & Hospitality — Oh! My Desserts & Snacks | Cancún & Riviera Maya"
+  description="Elevated live dessert and snack experiences for resorts, brands and corporate events in Cancún and the Riviera Maya — freshly made, beautifully styled."
+>
+  <Header />
+
+  <main id="main">
+    <PageHero
+      eyebrow="Corporate & Hospitality"
+      title="Elevated experiences for brands, resorts and events."
+      copy="Live dessert and snack experiences for corporate gatherings, brand activations and hospitality partners in Cancún and the Riviera Maya — freshly made, beautifully styled."
+      image={photos.audienceCorporate}
+      imageAlt="A live gelato cart set up for a corporate and hospitality event"
+    />
+
+    <!-- INTRO -->
+    <section class="bg-ivory">
+      <div class="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-5 py-20 sm:px-8 sm:py-28 lg:grid-cols-2 lg:gap-16">
+        <div class="aspect-[4/5] overflow-hidden rounded-2xl">
+          <img
+            src={img(photos.audienceCorporate, 1000)}
+            alt="A live dessert experience styled for a corporate event"
+            class="h-full w-full object-cover"
+            loading="lazy"
+            width="1000"
+            height="1250"
+          />
+        </div>
+
+        <div>
+          <span class="text-sm font-semibold tracking-[0.25em] text-gold uppercase">
+            More Than Catering
+          </span>
+          <h2 class="mt-4 font-display text-4xl font-medium text-espresso sm:text-5xl">
+            An experience your guests remember.
+          </h2>
+          <p class="mt-6 max-w-xl text-lg leading-relaxed text-espresso/75">
+            Whether it's a resort activation, a corporate gathering or an ongoing hospitality
+            partnership, we design live dessert and snack experiences that stand apart from a
+            standard catering table — prepared, styled and served right at your venue.
+          </p>
+          <a
+            href="#quote"
+            class="mt-8 inline-flex items-center gap-2 rounded-full bg-espresso px-8 py-4 text-sm font-semibold tracking-wide text-ivory transition-colors duration-200 hover:bg-gold"
+          >
+            Start Planning Your Event
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <ExperienceIntro
+      sectionId="why-corporate"
+      eyebrow="Why Partners Choose Oh! My"
+      heading="Designed around your event."
+      pillars={corporatePillars}
+    />
+
+    <BoothCollections />
+
+    <ProcessSteps />
+
+    <!-- CORPORATE MOMENTS -->
+    <section class="bg-ivory">
+      <div class="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-28">
+        <div class="mx-auto max-w-2xl text-center">
+          <span class="text-sm font-semibold tracking-[0.25em] text-gold uppercase">
+            Corporate &amp; Hospitality Moments
+          </span>
+          <h2 class="mt-4 font-display text-4xl font-medium text-espresso sm:text-5xl">
+            A glimpse of the experience.
+          </h2>
+        </div>
+
+        <div class="mt-14 grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-3">
+          {
+            galleryStrip.map((item) => (
+              <div class="group aspect-[4/3] overflow-hidden rounded-2xl">
+                <img
+                  src={img(item.image, 700)}
+                  alt={item.alt}
+                  class="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                  loading="lazy"
+                  width="700"
+                  height="525"
+                />
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <TestimonialSlider />
+
+    <FAQ
+      id="faq-corporate"
+      eyebrow="Corporate FAQ"
+      heading="Planning your event."
+      faqs={corporateFaqs}
+    />
+
+    <QuoteCTA />
+  </main>
+
+  <Footer />
+</BaseLayout>

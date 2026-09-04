@@ -1,0 +1,177 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Header from "../../components/Header.astro";
+import Footer from "../../components/Footer.astro";
+import PageHero from "../../components/PageHero.astro";
+import ExperienceIntro from "../../components/ExperienceIntro.astro";
+import BoothCollections from "../../components/BoothCollections.astro";
+import ProcessSteps from "../../components/ProcessSteps.astro";
+import TestimonialSlider from "../../components/TestimonialSlider.astro";
+import FAQ from "../../components/FAQ.astro";
+import QuoteCTA from "../../components/QuoteCTA.astro";
+import { img, photos } from "../../lib/images";
+import { weddingTestimonials, celebrationTestimonials } from "../../lib/testimonials";
+
+const celebrationPillars = [
+  {
+    title: "Hecho en Vivo",
+    copy: "Una barra en vivo se convierte en parte del entretenimiento — algo alrededor de lo cual se reúnen los invitados, no solo una mesa de comida.",
+    icon: "sparkle" as const,
+  },
+  {
+    title: "Bellamente Presentado",
+    copy: "Blanca, Negra o Madera, con un estilo que complementa tu tema, colores y lugar.",
+    icon: "arch" as const,
+  },
+  {
+    title: "Para Cualquier Ocasión Especial",
+    copy: "Cumpleaños, aniversarios, quinceañeras y reuniones sociales — un solo punto de contacto, coordinado para ti.",
+    icon: "heart" as const,
+  },
+  {
+    title: "Verdaderamente Inolvidable",
+    copy: "Más que postres y snacks — una experiencia de la que tus invitados seguirán hablando.",
+    icon: "star" as const,
+  },
+];
+
+const galleryStrip = [
+  { image: photos.audienceCelebrations, alt: "Barra de madera con estilo para una celebración en una hacienda" },
+  { image: photos.dessertChocolateFountain, alt: "Fuente de chocolate rodeada de fruta y pastelillos para sumergir" },
+  { image: photos.dessertSmores, alt: "Barra interactiva de s'mores con chocolate y malvaviscos" },
+  { image: photos.dessertGelatoSorbet, alt: "Gelato y sorbete servidos en conos y vasos" },
+  { image: photos.galleryMarquesitas, alt: "Marquesita al estilo yucateco con queso de bola y chocolate" },
+  { image: photos.dessertMiniDonuts, alt: "Mini donas terminadas con glaseado de chocolate y toppings" },
+];
+
+const celebrationFaqs = [
+  {
+    q: "¿Qué tipo de celebraciones atienden?",
+    a: "Cumpleaños, aniversarios, quinceañeras, graduaciones y otras reuniones sociales — cualquier lugar donde una experiencia de postres o snacks en vivo haga la celebración más memorable.",
+  },
+  {
+    q: "¿Con cuánta anticipación debemos reservar?",
+    a: "Tan pronto como confirmes tu fecha y lugar, especialmente durante temporada alta en Cancún y la Riviera Maya, cuando las fechas y estilos de barra más populares se reservan primero.",
+  },
+  {
+    q: "¿Podemos combinar el estilo con nuestro tema o colores?",
+    a: "Sí — elige entre nuestras colecciones de barras Blanca, Negra o Madera, y cuéntanos tus colores y tema al solicitar tu cotización para ayudarte a personalizar la experiencia.",
+  },
+  {
+    q: "¿Podemos combinar una experiencia de postres con una experiencia de snacks?",
+    a: "Claro que sí. Muchas celebraciones combinan una barra de postres con una experiencia de snacks salados, como palomitas frescas o esquites, para que los invitados disfruten durante todo el evento.",
+  },
+];
+---
+
+<BaseLayout
+  image={photos.audienceCelebrations}
+  lang="es"
+  alternateHref="/celebrations"
+  title="Celebraciones — Oh! My Desserts & Snacks | Cancún y Riviera Maya"
+  description="Experiencias de postres y snacks en vivo para cumpleaños, aniversarios y celebraciones sociales en Cancún y la Riviera Maya — hechas frescas, con estilo."
+>
+  <Header lang="es" />
+
+  <main id="main">
+    <PageHero
+      eyebrow="Celebraciones"
+      title="Cada celebración, un poco más “Oh! My.”"
+      copy="Experiencias de postres y snacks en vivo para cumpleaños, aniversarios y celebraciones sociales en Cancún y la Riviera Maya — hechas frescas, con estilo, y pensadas para el momento."
+      image={photos.audienceCelebrations}
+      imageAlt="Barra de madera bellamente decorada para una celebración en una hacienda"
+    />
+
+    <!-- INTRO -->
+    <section class="bg-ivory">
+      <div class="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-5 py-20 sm:px-8 sm:py-28 lg:grid-cols-2 lg:gap-16">
+        <div class="aspect-[4/5] overflow-hidden rounded-2xl">
+          <img
+            src={img(photos.audienceCelebrations, 1000)}
+            alt="Experiencia de postres en vivo con estilo para una celebración"
+            class="h-full w-full object-cover"
+            loading="lazy"
+            width="1000"
+            height="1250"
+          />
+        </div>
+
+        <div>
+          <span class="text-sm font-semibold tracking-[0.25em] text-gold uppercase">
+            Más que un Postre
+          </span>
+          <h2 class="mt-4 font-display text-4xl font-medium text-espresso sm:text-5xl">
+            Una experiencia digna de celebrarse.
+          </h2>
+          <p class="mt-6 max-w-xl text-lg leading-relaxed text-espresso/75">
+            Ya sea un cumpleaños especial, un aniversario o una reunión con las personas más
+            importantes para ti, diseñamos experiencias de postres y snacks en vivo que se
+            vuelven parte de la celebración misma — preparadas, presentadas y servidas justo en
+            tu evento.
+          </p>
+          <a
+            href="#quote"
+            class="mt-8 inline-flex items-center gap-2 rounded-full bg-espresso px-8 py-4 text-sm font-semibold tracking-wide text-ivory transition-colors duration-200 hover:bg-gold"
+          >
+            Comienza a Planear tu Celebración
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <ExperienceIntro
+      sectionId="why-celebrations"
+      eyebrow="Por Qué Nos Eligen"
+      heading="Diseñado alrededor de tu celebración."
+      pillars={celebrationPillars}
+    />
+
+    <BoothCollections lang="es" />
+
+    <ProcessSteps lang="es" />
+
+    <!-- CELEBRATION MOMENTS -->
+    <section class="bg-ivory">
+      <div class="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-28">
+        <div class="mx-auto max-w-2xl text-center">
+          <span class="text-sm font-semibold tracking-[0.25em] text-gold uppercase">
+            Momentos de Celebración
+          </span>
+          <h2 class="mt-4 font-display text-4xl font-medium text-espresso sm:text-5xl">
+            Un vistazo a la celebración.
+          </h2>
+        </div>
+
+        <div class="mt-14 grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-3">
+          {
+            galleryStrip.map((item) => (
+              <div class="group aspect-[4/3] overflow-hidden rounded-2xl">
+                <img
+                  src={img(item.image, 700)}
+                  alt={item.alt}
+                  class="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                  loading="lazy"
+                  width="700"
+                  height="525"
+                />
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <TestimonialSlider lang="es" testimonials={[...celebrationTestimonials, ...weddingTestimonials]} />
+
+    <FAQ
+      id="faq-celebraciones"
+      eyebrow="Preguntas Frecuentes de Celebraciones"
+      heading="Planeando tu celebración."
+      faqs={celebrationFaqs}
+    />
+
+    <QuoteCTA lang="es" />
+  </main>
+
+  <Footer lang="es" />
+</BaseLayout>

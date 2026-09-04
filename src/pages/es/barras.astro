@@ -1,0 +1,116 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Header from "../../components/Header.astro";
+import Footer from "../../components/Footer.astro";
+import PageHero from "../../components/PageHero.astro";
+import MenuItemSection from "../../components/MenuItemSection.astro";
+import PlaceholderImage from "../../components/PlaceholderImage.astro";
+import QuoteCTA from "../../components/QuoteCTA.astro";
+import { photos } from "../../lib/images";
+
+const booths = [
+  {
+    name: "Blanca",
+    tagline: "Clásica · Romántica",
+    copy: "Una barra color marfil cálido con cubierta de madera natural o clara, terminada con una sombrilla de flecos suaves y acabados dorados — ideal para celebraciones clásicas y románticas.",
+    cues: ["Barra color marfil cálido", "Cubierta de madera clara", "Sombrilla de flecos suaves", "Acabados dorados"],
+    image: photos.boothWhite,
+    imageAlt: "Colección de barra Blanca con estilo para un evento clásico y romántico",
+  },
+  {
+    name: "Negra",
+    tagline: "Moderna · Sofisticada",
+    copy: "Una barra negro mate con detalles de madera cálida y acabados dorados — diseñada para eventos nocturnos modernos y sofisticados.",
+    cues: ["Barra negro mate", "Detalles de madera cálida", "Acabados dorados", "Eventos nocturnos y al atardecer"],
+    image: photos.boothBlack,
+    imageAlt: "Colección de barra Negra con estilo para un evento nocturno moderno y sofisticado",
+  },
+  {
+    name: "Madera",
+    tagline: "Boho · Orgánica",
+    copy: "Madera natural cálida con una sombrilla de flecos texturizados y estilo botánico — perfecta para celebraciones boho y orgánicas.",
+    cues: ["Madera natural cálida", "Sombrilla de flecos texturizados", "Estilo botánico", "Ambiente neutro y cálido"],
+    image: photos.boothWood,
+    imageAlt: "Colección de barra Madera con estilo para un evento boho y orgánico",
+  },
+];
+
+const umbrellas = [
+  { name: "Marfil", image: photos.umbrellaIvory },
+  { name: "Arena", image: photos.umbrellaSand },
+  { name: "Rosa Empolvado", image: photos.umbrellaDustyRose },
+  { name: "Terracota", image: photos.umbrellaTerracotta },
+  { name: "Salvia", image: photos.umbrellaSage },
+  { name: "Azul Marino", image: photos.umbrellaNavy },
+  { name: "Negro", image: photos.umbrellaBlack },
+];
+---
+
+<BaseLayout
+  image={photos.boothBlack}
+  lang="es"
+  alternateHref="/booths"
+  title="Colección de Barras — Oh! My Desserts & Snacks | Cancún y Riviera Maya"
+  description="Colecciones de barra Blanca, Negra y Madera, con una colección completa de colores de sombrilla para combinar con la paleta de tu evento — Oh! My Desserts & Snacks en Cancún y la Riviera Maya."
+>
+  <Header lang="es" />
+
+  <main id="main">
+    <PageHero
+      eyebrow="Colección de Barras"
+      title="Blanca · Negra · Madera"
+      copy="La misma identidad, tres ambientes. Elige el estilo que mejor se adapte a tu evento, y hazlo tuyo con un color de sombrilla de nuestra colección."
+      image={photos.boothBlack}
+      imageAlt="Barra de Oh! My Desserts & Snacks con estilo para un evento nocturno"
+    />
+
+    <!-- BARRAS -->
+    <section class="bg-ivory">
+      <div class="mx-auto max-w-6xl divide-y divide-taupe/20 px-5 sm:px-8">
+        {
+          booths.map((booth, index) => (
+            <div class="py-16 sm:py-20">
+              <MenuItemSection {...booth} index={index} />
+            </div>
+          ))
+        }
+      </div>
+    </section>
+
+    <!-- COLECCIÓN DE SOMBRILLAS -->
+    <section class="bg-sand/40">
+      <div class="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-28">
+        <div class="mx-auto max-w-2xl text-center">
+          <span class="text-sm font-semibold tracking-[0.25em] text-gold uppercase">
+            Colección de Sombrillas
+          </span>
+          <h2 class="mt-4 font-display text-4xl font-medium text-espresso sm:text-5xl">
+            Combina, mezcla y hazla tuya.
+          </h2>
+          <p class="mt-5 text-base leading-relaxed text-espresso/70 sm:text-lg">
+            Completa cualquier barra con un color de sombrilla que combine con la paleta de tu evento.
+          </p>
+        </div>
+
+        <div class="mt-14 grid grid-cols-2 gap-6 sm:grid-cols-4 lg:grid-cols-7">
+          {
+            umbrellas.map((u) => (
+              <div class="text-center">
+                <PlaceholderImage
+                  src={u.image}
+                  alt={`Sombrilla ${u.name} de la colección de sombrillas de Oh! My Desserts & Snacks`}
+                  class="aspect-square rounded-2xl"
+                />
+                <p class="mt-3 text-sm font-medium tracking-wide text-espresso/80">{u.name}</p>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <QuoteCTA lang="es" />
+  </main>
+
+  <Footer lang="es" />
+</BaseLayout>

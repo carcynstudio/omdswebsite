@@ -1,0 +1,68 @@
+---
+import { img, photos } from "../lib/images";
+import type { Locale } from "../lib/i18n";
+
+interface Props {
+  lang?: Locale;
+}
+
+const { lang = "en" } = Astro.props;
+
+const copy = {
+  en: {
+    eyebrow: "Rooted in the Region",
+    heading: "Local flavor, elevated.",
+    body1: "Signature Mexican classics, made live and beautifully presented for your guests.",
+    body2: "From traditional churros and Yucatán-style marquesitas to freshly prepared Mexican favorites, we bring the flavors of the region into an elevated event experience.",
+    alt: "Elegant Mexican desserts and snacks experience surrounded by tropical greenery in Cancún",
+  },
+  es: {
+    eyebrow: "Con Raíces en la Región",
+    heading: "Sabor local, elevado.",
+    body1: "Clásicos mexicanos por excelencia, hechos en vivo y presentados con estilo para tus invitados.",
+    body2: "Desde churros tradicionales y marquesitas al estilo yucateco hasta favoritos mexicanos recién preparados, llevamos los sabores de la región a una experiencia de evento elevada.",
+    alt: "Experiencia elegante de postres y snacks mexicanos rodeada de vegetación tropical en Cancún",
+  },
+};
+
+const t = copy[lang];
+---
+
+<section class="bg-sand/40">
+  <div class="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-28">
+    <div class="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
+
+      <!-- Editorial Image -->
+      <div class="overflow-hidden rounded-2xl">
+        <img
+          src={img(photos.regionalFeature, 1400)}
+          alt={t.alt}
+          class="h-auto w-full object-cover"
+          loading="lazy"
+          width="1400"
+          height="1050"
+        />
+      </div>
+
+      <!-- Editorial Copy -->
+      <div class="max-w-xl">
+        <span class="text-sm font-semibold tracking-[0.25em] text-gold uppercase">
+          {t.eyebrow}
+        </span>
+
+        <h2 class="mt-4 font-display text-4xl font-medium text-espresso sm:text-5xl">
+          {t.heading}
+        </h2>
+
+        <p class="mt-6 text-base leading-relaxed text-espresso/70 sm:text-lg">
+          {t.body1}
+        </p>
+
+        <p class="mt-5 text-base leading-relaxed text-espresso/70">
+          {t.body2}
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>

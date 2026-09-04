@@ -1,0 +1,154 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import PageHero from "../components/PageHero.astro";
+import MenuItemSection from "../components/MenuItemSection.astro";
+import QuoteCTA from "../components/QuoteCTA.astro";
+import { photos } from "../lib/images";
+
+const desserts = [
+  {
+    name: "Mini Churros",
+    tagline: "Crisp, golden and perfectly bite-sized.",
+    copy: "Traditional Mexican mini churros, about 4 cm long, served warm and finished with cinnamon sugar. Enjoy them simply as a classic, or make them more indulgent with our topping bar, filled churros, or a gelato pairing.",
+    cues: ["Cinnamon & sugar", "Toppings Bar Option", "Filled Option", "Paired with Gelato Option"],
+    image: photos.dessertMiniChurros,
+    imageAlt: "Bite-sized mini churros served on an elegant plate",
+  },
+  {
+    name: "Mini Pancakes",
+    tagline: "Tiny pancakes. Endless possibilities.",
+    copy: "Warm mini pancakes served with maple syrup and our topping bar, or elevated with fresh fruit and gelato for a more indulgent presentation.",
+    cues: ["Maple Syrup & Topping Bar", "Seasonal Fresh Fruit & Gelato Option"],
+    image: photos.dessertMiniPancakes,
+    imageAlt: "Stack of warm mini pancakes elegantly served with fruit and toppings",
+  },
+  {
+    name: "Mini Waffles",
+    tagline: "Freshly made, beautifully topped.",
+    copy: "Warm mini waffles served with maple syrup and our topping bar, or elevated with fresh fruit and gelato for a more indulgent presentation.",
+    cues: ["Maple Syrup & Topping Bar", "Seasonal Fresh Fruit & Gelato Option"],
+    image: photos.dessertMiniWaffles,
+    imageAlt: "Golden mini waffles elegantly plated with fresh fruit and toppings",
+  },
+  {
+    name: "Mini Donuts",
+    tagline: "Little donuts. Big cravings.",
+    copy: "Our warm mini donuts are freshly prepared and tossed in cinnamon & sugar for a simple, irresistible finish. Each serving includes four mini donuts paired with creamy gelato and access to our signature topping bar for an elevated dessert experience.",
+    cues: ["Cinnamon & Sugar Finish", "Gelato & Topping Bar Included"],
+    image: photos.dessertMiniDonuts,
+    imageAlt: "Fresh mini donuts elegantly served with chocolate glaze and colorful toppings",
+  },
+  {
+    name: "Gelato & Sorbet",
+    tagline: "A scoop of something special.",
+    copy: "Choose from a wide variety of gelato and sorbet flavors, with two flavor choices included as standard. Each guest receives two scoops, served in a cup or crisp waffle cone. Additional flavor selections can be added for larger guest counts.",
+    cues: ["Variety of Flavors", "Gelato", "Sorbet", "Cups & Waffle Cones"],
+    image: photos.dessertGelatoSorbet,
+    imageAlt: "Scoops of colorful gelato and sorbet served in elegant cones and cups",
+  },
+  {
+    name: "Rolled Ice Cream",
+    tagline: "Made right before your eyes.",
+    copy: "Prepared live on a freezing plate and transformed into delicate rolls before your guests. Finished with your choice of toppings for a dessert that's as fun to watch as it is to eat.",
+    cues: ["Live preparation", "Fresh rolls", "Custom toppings"],
+    image: photos.dessertRolledIceCream,
+    imageAlt: "Fresh rolled ice cream prepared and served with toppings",
+  },
+  {
+    name: "Popsicles",
+    tagline: "Mexican fruit paletas, bright and refreshing.",
+    copy: "Our Mexican-style fruit paletas bring a colorful, refreshing touch to warm-weather celebrations. Available in a variety of vibrant fruit flavors and served individually for an easy, elegant treat.",
+    cues: ["Fresh fruit flavors", "Refreshing", "Colorful", "Beach-ready"],
+    image: photos.dessertPopsicles,
+    imageAlt: "Colorful Mexican fruit paletas served over ice",
+  },
+  {
+    name: "Freshly Stuffed Cannoli",
+    tagline: "Crisp shells. Freshly filled.",
+    copy: "Classic cannoli filled fresh for service so the shells stay beautifully crisp, then finished with elegant touches for your guests.",
+    cues: ["Freshly filled", "Crisp shell", "Classic Italian dessert"],
+    image: photos.dessertCannoli,
+    imageAlt: "Freshly stuffed cannoli elegantly arranged on a dessert plate",
+  },
+  {
+    name: "Mexican Conchas",
+    tagline: "A Mexican classic, beautifully reimagined.",
+    copy: "Soft, sweet Mexican conchas presented as an elevated dessert experience, with options for fresh fillings and finishing touches.",
+    cues: ["Mexican classic", "Fresh fillings", "Sweet bread"],
+    image: photos.dessertConchas,
+    imageAlt: "Fresh Mexican conchas elegantly presented as individual desserts",
+  },
+  {
+    name: "S'mores Bar",
+    tagline: "Roast it. Build it. Enjoy it.",
+    copy: "An interactive dessert experience where guests roast, assemble and enjoy their own s'mores with classic ingredients and delicious finishing touches.",
+    cues: ["Interactive", "Roast & assemble", "Guest favorite"],
+    image: photos.dessertSmores,
+    imageAlt: "Elegant s'mores dessert setup with chocolate, marshmallows and graham crackers",
+  },
+  {
+    name: "Chocolate Fountain",
+    tagline: "A little luxury worth dipping into.",
+    copy: "Flowing chocolate served with an assortment of fruits, marshmallows, cookies and pastries for dipping — a dramatic centerpiece and a guest favorite.",
+    cues: ["Fruit", "Marshmallows", "Cookies", "Pastries"],
+    image: photos.dessertChocolateFountain,
+    imageAlt: "Elegant chocolate fountain surrounded by fruit, marshmallows and pastries",
+  },
+];
+---
+
+<BaseLayout
+  image={photos.dessertHero}
+  alternateHref="/es/postres"
+  title="Dessert Experiences — Oh! My Desserts & Snacks | Cancún & Riviera Maya"
+  description="Mini churros, pancakes, waffles, gelato, Mexican fruit paletas, cannoli and more — beautifully served dessert experiences for weddings and events in Cancún & the Riviera Maya."
+>
+  <Header />
+
+  <main id="main">
+    <PageHero
+      eyebrow="Dessert Experiences"
+      title="Desserts, made live."
+      copy="From bite-sized mini churros to rolled ice cream and Mexican fruit paletas, our dessert experiences are designed to be enjoyed, shared and remembered."
+      image={photos.dessertHero}
+      imageAlt="Elegant selection of desserts including mini churros, pancakes, waffles, donuts, gelato and cannoli"
+    />
+
+    <section class="bg-ivory">
+      <div class="mx-auto max-w-6xl divide-y divide-taupe/20 px-5 sm:px-8">
+        {
+          desserts.map((item, index) => (
+            <div class="py-16 sm:py-20">
+              <MenuItemSection {...item} index={index} />
+            </div>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="bg-espresso text-ivory">
+      <div class="mx-auto max-w-7xl px-5 py-16 text-center sm:px-8">
+        <span class="text-sm font-semibold tracking-[0.25em] text-gold uppercase">
+          Craving Something Savory?
+        </span>
+
+        <h2 class="mt-4 font-display text-3xl font-medium text-ivory sm:text-4xl">
+          Explore our snack experiences.
+        </h2>
+
+        <a
+          href="/snacks"
+          class="mt-8 inline-flex items-center gap-2 rounded-full bg-gold px-8 py-4 text-sm font-semibold tracking-wide text-ivory transition-colors duration-200 hover:bg-ivory hover:text-espresso"
+        >
+          Explore Snacks
+        </a>
+      </div>
+    </section>
+
+    <QuoteCTA />
+  </main>
+
+  <Footer />
+</BaseLayout>

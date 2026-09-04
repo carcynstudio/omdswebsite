@@ -1,0 +1,108 @@
+---
+interface Pillar {
+  title: string;
+  copy: string;
+  icon: "sparkle" | "arch" | "heart" | "star";
+}
+
+interface Props {
+  sectionId?: string;
+  eyebrow?: string;
+  heading?: string;
+  pillars?: Pillar[];
+}
+
+const defaultPillars: Pillar[] = [
+  {
+    title: "Made Live",
+    copy: "Every experience is prepared in front of your guests — not staged behind a table.",
+    icon: "sparkle",
+  },
+  {
+    title: "Beautifully Styled",
+    copy: "White, black or natural wood booths, styled to complement the mood of your event.",
+    icon: "arch",
+  },
+  {
+    title: "Made for the Moment",
+    copy: "Menus designed around your event — from destination weddings and celebrations to corporate gatherings and late-night bites.",
+    icon: "heart",
+  },
+  {
+    title: "Memorable",
+    copy: "More than dessert and snacks — an experience your guests will talk about long after the last bite.",
+    icon: "star",
+  },
+];
+
+const {
+  sectionId = "difference",
+  eyebrow = "The Oh! My Difference",
+  heading = "We turn dessert & snacks into an experience.",
+  pillars = defaultPillars,
+} = Astro.props;
+
+const icons: Record<string, string> = {
+  sparkle:
+    '<path d="M12 3v4M12 17v4M5 12H3M21 12h-2M6.5 6.5 5 5M19 19l-1.5-1.5M6.5 17.5 5 19M19 5l-1.5 1.5" stroke-linecap="round"/><circle cx="12" cy="12" r="3.2"/>',
+
+  arch:
+    '<path d="M4 20V11a8 8 0 0 1 16 0v9" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 20h16" stroke-linecap="round"/>',
+
+  heart:
+    '<path d="M12 20.5s-7.5-4.6-9.6-9A5.2 5.2 0 0 1 12 6.4 5.2 5.2 0 0 1 21.6 11.5c-2.1 4.4-9.6 9-9.6 9Z" stroke-linejoin="round"/>',
+
+  star:
+    '<path d="m12 3 2.6 5.7 6.2.6-4.7 4.2 1.4 6.1L12 16.9l-5.5 2.7 1.4-6.1-4.7-4.2 6.2-.6L12 3Z" stroke-linejoin="round"/>',
+};
+---
+
+<section
+  id={sectionId}
+  class="border-b border-taupe/20 bg-ivory"
+>
+  <div class="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-28">
+    <div class="mx-auto max-w-2xl text-center">
+      <span class="text-sm font-semibold tracking-[0.25em] text-gold uppercase">
+        {eyebrow}
+      </span>
+
+      <h2
+        class="mt-4 font-display text-4xl font-medium leading-tight text-espresso sm:text-5xl"
+      >
+        {heading}
+      </h2>
+    </div>
+
+    <div class="mt-16 grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        pillars.map((pillar) => (
+          <div class="text-center">
+            <span
+              class="mx-auto flex h-16 w-16 items-center justify-center rounded-full border border-gold/40 text-gold"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.4"
+                class="h-7 w-7"
+                aria-hidden="true"
+                set:html={icons[pillar.icon]}
+              />
+            </span>
+
+            <h3 class="mt-5 font-display text-xl font-semibold text-espresso">
+              {pillar.title}
+            </h3>
+
+            <p class="mx-auto mt-2 max-w-xs text-sm leading-relaxed text-espresso/70">
+              {pillar.copy}
+            </p>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

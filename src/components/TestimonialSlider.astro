@@ -1,0 +1,226 @@
+---
+import type { Locale } from "../lib/i18n";
+import { weddingTestimonials, type Testimonial } from "../lib/testimonials";
+
+interface Props {
+  lang?: Locale;
+  testimonials?: Testimonial[];
+}
+
+const { lang = "en", testimonials = weddingTestimonials } = Astro.props;
+
+const copy = {
+  en: {
+    eyebrow: "Guest Stories",
+    heading: "Real reviews, real celebrations.",
+    prev: "Previous testimonial",
+    next: "Next testimonial",
+    goTo: (n: number) => `Go to testimonial ${n}`,
+    carouselLabel: "Guest testimonials",
+    slideLabel: (n: number, total: number) => `${n} of ${total}`,
+  },
+  es: {
+    eyebrow: "Opiniones de Nuestros Invitados",
+    heading: "Reseñas reales, celebraciones reales.",
+    prev: "Reseña anterior",
+    next: "Siguiente reseña",
+    goTo: (n: number) => `Ir a la reseña ${n}`,
+    carouselLabel: "Reseñas de invitados",
+    slideLabel: (n: number, total: number) => `${n} de ${total}`,
+  },
+};
+
+const t = copy[lang];
+---
+
+<section id="testimonials" class="bg-sand/40">
+  <div class="mx-auto max-w-4xl px-5 py-20 text-center sm:px-8 sm:py-28">
+
+    <!-- Section Header -->
+    <div class="mx-auto max-w-3xl">
+      <span class="text-sm font-semibold tracking-[0.25em] text-gold uppercase">
+        {t.eyebrow}
+      </span>
+
+      <h2 class="mt-4 font-display text-4xl font-medium text-espresso sm:text-5xl">
+        {t.heading}
+      </h2>
+    </div>
+
+    <!-- Testimonial Slider -->
+    <div
+      class="relative mt-14"
+      data-testimonial-root
+      role="region"
+      aria-roledescription="carousel"
+      aria-label={t.carouselLabel}
+    >
+
+      <div class="overflow-hidden">
+        <div
+          class="flex transition-transform duration-500 ease-out"
+          data-testimonial-track
+        >
+          {
+            testimonials.map((tst, i) => (
+              <div
+                class="w-full shrink-0 px-2"
+                role="group"
+                aria-roledescription="slide"
+                aria-label={t.slideLabel(i + 1, testimonials.length)}
+                aria-hidden={i === 0 ? "false" : "true"}
+              >
+                <blockquote>
+
+                  <!-- Quote -->
+                  <div class="mx-auto min-h-[18rem] sm:min-h-[17rem]">
+                    <p class="font-display text-2xl leading-snug text-espresso italic sm:text-3xl">
+                      &ldquo;{tst.quote}&rdquo;
+                    </p>
+                  </div>
+
+                  <!-- Reviewer -->
+                  <footer class="mt-6">
+                    <p class="font-semibold text-espresso">
+                      {tst.name}
+                    </p>
+
+                    <p class="mt-1 text-sm text-espresso/60">
+                      {tst.role}
+                    </p>
+                  </footer>
+
+                </blockquote>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+
+      <!-- Slider Controls -->
+      <div class="mt-10 flex items-center justify-center gap-6">
+
+        <!-- Previous -->
+        <button
+          type="button"
+          data-testimonial-prev
+          aria-label={t.prev}
+          class="flex h-11 w-11 items-center justify-center rounded-full border border-taupe/40 text-espresso transition-all duration-200 hover:border-gold hover:text-gold focus:outline-none focus:ring-2 focus:ring-gold/40"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            class="h-5 w-5"
+            aria-hidden="true"
+          >
+            <path
+              d="M15 6l-6 6 6 6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </button>
+
+        <!-- Dots -->
+        <div
+          class="flex items-center gap-2"
+          data-testimonial-dots
+          role="tablist"
+          aria-label={t.eyebrow}
+        >
+          {
+            testimonials.map((_, i) => (
+              <button
+                type="button"
+                class={`h-2.5 w-2.5 rounded-full transition-all duration-300 ${
+                  i === 0
+                    ? "bg-gold"
+                    : "bg-taupe/40 hover:bg-gold/60"
+                }`}
+                aria-label={t.goTo(i + 1)}
+                aria-current={i === 0 ? "true" : "false"}
+                data-testimonial-dot={i}
+              />
+            ))
+          }
+        </div>
+
+        <!-- Next -->
+        <button
+          type="button"
+          data-testimonial-next
+          aria-label={t.next}
+          class="flex h-11 w-11 items-center justify-center rounded-full border border-taupe/40 text-espresso transition-all duration-200 hover:border-gold hover:text-gold focus:outline-none focus:ring-2 focus:ring-gold/40"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            class="h-5 w-5"
+            aria-hidden="true"
+          >
+            <path
+              d="M9 6l6 6-6 6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </button>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const root = document.querySelector<HTMLElement>("[data-testimonial-root]");
+  const track = root?.querySelector<HTMLElement>("[data-testimonial-track]");
+  const slides = root?.querySelectorAll<HTMLElement>('[role="group"]');
+  const dots = root?.querySelectorAll<HTMLButtonElement>("[data-testimonial-dot]");
+  const prevBtn = root?.querySelector<HTMLButtonElement>("[data-testimonial-prev]");
+  const nextBtn = root?.querySelector<HTMLButtonElement>("[data-testimonial-next]");
+
+  if (root && track && slides && dots) {
+    let index = 0;
+    const total = slides.length;
+
+    const render = () => {
+      track.style.transform = `translateX(-${index * 100}%)`;
+
+      slides.forEach((slide, i) => {
+        slide.setAttribute("aria-hidden", String(i !== index));
+      });
+
+      dots.forEach((dot, i) => {
+        const active = i === index;
+
+        dot.classList.toggle("bg-gold", active);
+        dot.classList.toggle("bg-taupe/40", !active);
+
+        dot.setAttribute("aria-current", String(active));
+      });
+    };
+
+    prevBtn?.addEventListener("click", () => {
+      index = (index - 1 + total) % total;
+      render();
+    });
+
+    nextBtn?.addEventListener("click", () => {
+      index = (index + 1) % total;
+      render();
+    });
+
+    dots.forEach((dot, i) => {
+      dot.addEventListener("click", () => {
+        index = i;
+        render();
+      });
+    });
+  }
+</script>

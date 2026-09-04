@@ -1,0 +1,94 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Header from "../../components/Header.astro";
+import Footer from "../../components/Footer.astro";
+import Hero from "../../components/Hero.astro";
+import ExperienceIntro from "../../components/ExperienceIntro.astro";
+import ExperienceGrid from "../../components/ExperienceGrid.astro";
+import AudienceFeature from "../../components/AudienceFeature.astro";
+import AudienceCards from "../../components/AudienceCards.astro";
+import BoothCollections from "../../components/BoothCollections.astro";
+import ProcessGallery from "../../components/ProcessGallery.astro";
+import RegionalFeature from "../../components/RegionalFeature.astro";
+import GalleryPreview from "../../components/GalleryPreview.astro";
+import ProcessSteps from "../../components/ProcessSteps.astro";
+import TestimonialSlider from "../../components/TestimonialSlider.astro";
+import FAQ from "../../components/FAQ.astro";
+import QuoteCTA from "../../components/QuoteCTA.astro";
+
+const weddingPillars = [
+  {
+    title: "Hecho en Vivo",
+    copy: "Cada experiencia se prepara frente a tus invitados — no se presenta detrás de una mesa.",
+    icon: "sparkle" as const,
+  },
+  {
+    title: "Bellamente Presentado",
+    copy: "Barras en blanco, negro o madera natural, con un estilo que complementa el ambiente de tu evento.",
+    icon: "arch" as const,
+  },
+  {
+    title: "Hecho para el Momento",
+    copy: "Menús diseñados alrededor de tu evento — desde bodas de destino y celebraciones hasta eventos corporativos y antojos de medianoche.",
+    icon: "heart" as const,
+  },
+  {
+    title: "Inolvidable",
+    copy: "Más que postres y snacks — una experiencia de la que tus invitados hablarán mucho después del último bocado.",
+    icon: "star" as const,
+  },
+];
+
+const faqs = [
+  {
+    q: "¿Con cuánta anticipación debemos reservar?",
+    a: "Recomendamos reservar tu experiencia de postres o snacks en vivo tan pronto como confirmes tu fecha y lugar, especialmente para bodas durante temporada alta en Cancún y la Riviera Maya.",
+  },
+  {
+    q: "¿Podemos combinar postres y snacks en un mismo evento?",
+    a: "Sí — la mayoría de los eventos combinan una experiencia de postres con una experiencia de snacks salados, como mini churros junto con una barra de ramen premium para el servicio de medianoche.",
+  },
+  {
+    q: "¿Viajan fuera de Cancún y la Riviera Maya?",
+    a: "Nuestra base está en Cancún y la Riviera Maya. Cuéntanos la ubicación de tu evento y confirmaremos disponibilidad y opciones de traslado.",
+  },
+  {
+    q: "¿Qué estilo de barra debemos elegir?",
+    a: "Blanca es ideal para bodas clásicas y románticas, Negra para eventos modernos y sofisticados, y Madera luce hermosa en estilos boho y orgánicos. Con gusto te ayudamos a elegir el estilo que mejor se adapte a tu celebración.",
+  },
+  {
+    q: "¿Cómo obtengo una cotización formal?",
+    a: "Llena el formulario de cotización con la fecha de tu evento, número de invitados y las experiencias que te interesan, y nuestro equipo te contactará con precios y disponibilidad.",
+  },
+];
+---
+
+<BaseLayout
+  lang="es"
+  alternateHref="/"
+  title="Oh! My Desserts & Snacks — Experiencias de Postres y Snacks en Vivo | Cancún y Riviera Maya"
+  description="Experiencias premium de postres y snacks en vivo para bodas, celebraciones y eventos corporativos en Cancún y la Riviera Maya. Hecho al Momento. Servido Fresco."
+>
+  <Header lang="es" />
+  <main id="main">
+    <Hero lang="es" />
+    <ExperienceIntro
+      sectionId="difference"
+      eyebrow="La Diferencia Oh! My"
+      heading="Convertimos postres y snacks en una experiencia."
+      pillars={weddingPillars}
+    />
+    <ExperienceGrid lang="es" />
+    <AudienceFeature lang="es" />
+    <AudienceCards lang="es" />
+    <BoothCollections lang="es" />
+    <ProcessGallery lang="es" />
+    <RegionalFeature lang="es" />
+    <GalleryPreview lang="es" />
+    <ProcessSteps lang="es" />
+    <TestimonialSlider lang="es" />
+    <FAQ eyebrow="Preguntas Frecuentes" heading="Resolvemos tus dudas." faqs={faqs} />
+    <QuoteCTA lang="es" />
+  </main>
+  <Footer lang="es" />
+</BaseLayout>

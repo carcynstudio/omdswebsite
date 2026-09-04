@@ -1,0 +1,175 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import PageHero from "../components/PageHero.astro";
+import ExperienceIntro from "../components/ExperienceIntro.astro";
+import BoothCollections from "../components/BoothCollections.astro";
+import ProcessSteps from "../components/ProcessSteps.astro";
+import TestimonialSlider from "../components/TestimonialSlider.astro";
+import FAQ from "../components/FAQ.astro";
+import QuoteCTA from "../components/QuoteCTA.astro";
+import { img, photos } from "../lib/images";
+import { weddingTestimonials, celebrationTestimonials } from "../lib/testimonials";
+
+const celebrationPillars = [
+  {
+    title: "Made Live",
+    copy: "A live station becomes part of the entertainment — something guests gather around, not just a table of food.",
+    icon: "sparkle" as const,
+  },
+  {
+    title: "Beautifully Styled",
+    copy: "White, Black or Wood, styled to complement your theme, colors and venue.",
+    icon: "arch" as const,
+  },
+  {
+    title: "For Any Milestone",
+    copy: "Birthdays, anniversaries, quinceañeras and social gatherings — one point of contact, coordinated for you.",
+    icon: "heart" as const,
+  },
+  {
+    title: "Genuinely Memorable",
+    copy: "More than dessert and snacks — an experience your guests will still be talking about.",
+    icon: "star" as const,
+  },
+];
+
+const galleryStrip = [
+  { image: photos.audienceCelebrations, alt: "A wood booth styled for a celebration at a hacienda" },
+  { image: photos.dessertChocolateFountain, alt: "Chocolate fountain surrounded by fruit and pastries for dipping" },
+  { image: photos.dessertSmores, alt: "Interactive s'mores bar with chocolate and marshmallows" },
+  { image: photos.dessertGelatoSorbet, alt: "Gelato and sorbet scooped and served in cones and cups" },
+  { image: photos.galleryMarquesitas, alt: "Yucatán-style marquesita with queso de bola and chocolate" },
+  { image: photos.dessertMiniDonuts, alt: "Mini donuts finished with chocolate glaze and toppings" },
+];
+
+const celebrationFaqs = [
+  {
+    q: "What kinds of celebrations do you cater to?",
+    a: "Birthdays, anniversaries, quinceañeras, graduations and other social gatherings — anywhere a live dessert or snack experience would make the celebration more memorable.",
+  },
+  {
+    q: "How far in advance should we book?",
+    a: "As soon as your date and venue are confirmed, especially during peak season in Cancún and the Riviera Maya, when popular dates and booth styles go first.",
+  },
+  {
+    q: "Can we match the styling to our theme or colors?",
+    a: "Yes — choose from our White, Black or Wood booth collections, and let us know your colors and theme when you request a quote so we can help you style the experience to fit.",
+  },
+  {
+    q: "Can we combine a dessert experience with a snack experience?",
+    a: "Absolutely. Many celebrations pair a dessert station with a savory snack experience, like fresh popcorn or esquites, for guests to enjoy throughout the event.",
+  },
+];
+---
+
+<BaseLayout
+  image={photos.audienceCelebrations}
+  alternateHref="/es/celebraciones"
+  title="Celebrations — Oh! My Desserts & Snacks | Cancún & Riviera Maya"
+  description="Live dessert and snack experiences for birthdays, anniversaries and social celebrations in Cancún and the Riviera Maya — freshly made, beautifully styled."
+>
+  <Header />
+
+  <main id="main">
+    <PageHero
+      eyebrow="Celebrations"
+      title="Every celebration, made a little more “Oh! My.”"
+      copy="Live dessert and snack experiences for birthdays, anniversaries and social celebrations in Cancún and the Riviera Maya — freshly made, beautifully styled, and made for the moment."
+      image={photos.audienceCelebrations}
+      imageAlt="A wood booth beautifully styled for a celebration at a hacienda"
+    />
+
+    <!-- INTRO -->
+    <section class="bg-ivory">
+      <div class="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-5 py-20 sm:px-8 sm:py-28 lg:grid-cols-2 lg:gap-16">
+        <div class="aspect-[4/5] overflow-hidden rounded-2xl">
+          <img
+            src={img(photos.audienceCelebrations, 1000)}
+            alt="A live dessert experience styled for a celebration"
+            class="h-full w-full object-cover"
+            loading="lazy"
+            width="1000"
+            height="1250"
+          />
+        </div>
+
+        <div>
+          <span class="text-sm font-semibold tracking-[0.25em] text-gold uppercase">
+            More Than Dessert
+          </span>
+          <h2 class="mt-4 font-display text-4xl font-medium text-espresso sm:text-5xl">
+            An experience worth celebrating.
+          </h2>
+          <p class="mt-6 max-w-xl text-lg leading-relaxed text-espresso/75">
+            Whether it's a milestone birthday, an anniversary or a gathering of the people who
+            matter most, we design live dessert and snack experiences that become part of the
+            celebration itself — prepared, styled and served right at your venue.
+          </p>
+          <a
+            href="#quote"
+            class="mt-8 inline-flex items-center gap-2 rounded-full bg-espresso px-8 py-4 text-sm font-semibold tracking-wide text-ivory transition-colors duration-200 hover:bg-gold"
+          >
+            Start Planning Your Celebration
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <ExperienceIntro
+      sectionId="why-celebrations"
+      eyebrow="Why Hosts Choose Oh! My"
+      heading="Designed around your celebration."
+      pillars={celebrationPillars}
+    />
+
+    <BoothCollections />
+
+    <ProcessSteps />
+
+    <!-- CELEBRATION MOMENTS -->
+    <section class="bg-ivory">
+      <div class="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-28">
+        <div class="mx-auto max-w-2xl text-center">
+          <span class="text-sm font-semibold tracking-[0.25em] text-gold uppercase">
+            Celebration Moments
+          </span>
+          <h2 class="mt-4 font-display text-4xl font-medium text-espresso sm:text-5xl">
+            A glimpse of the celebration.
+          </h2>
+        </div>
+
+        <div class="mt-14 grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-3">
+          {
+            galleryStrip.map((item) => (
+              <div class="group aspect-[4/3] overflow-hidden rounded-2xl">
+                <img
+                  src={img(item.image, 700)}
+                  alt={item.alt}
+                  class="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                  loading="lazy"
+                  width="700"
+                  height="525"
+                />
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <TestimonialSlider testimonials={[...celebrationTestimonials, ...weddingTestimonials]} />
+
+    <FAQ
+      id="faq-celebrations"
+      eyebrow="Celebrations FAQ"
+      heading="Planning your celebration."
+      faqs={celebrationFaqs}
+    />
+
+    <QuoteCTA />
+  </main>
+
+  <Footer />
+</BaseLayout>

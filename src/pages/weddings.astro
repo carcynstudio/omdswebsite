@@ -1,0 +1,184 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import PageHero from "../components/PageHero.astro";
+import ExperienceIntro from "../components/ExperienceIntro.astro";
+import BoothCollections from "../components/BoothCollections.astro";
+import ProcessSteps from "../components/ProcessSteps.astro";
+import TestimonialSlider from "../components/TestimonialSlider.astro";
+import FAQ from "../components/FAQ.astro";
+import QuoteCTA from "../components/QuoteCTA.astro";
+import { img, photos } from "../lib/images";
+
+const weddingPillars = [
+  {
+    title: "Made Live",
+    copy: "A live experience becomes entertainment for cocktail hour — not just another catering line.",
+    icon: "sparkle" as const,
+  },
+  {
+    title: "Beautifully Styled",
+    copy: "White, Black or Wood — chosen to match your ceremony and reception aesthetic.",
+    icon: "arch" as const,
+  },
+  {
+    title: "Effortless to Add",
+    copy: "One point of contact, coordinated directly with your planner or venue — no extra stress on your day.",
+    icon: "heart" as const,
+  },
+  {
+    title: "Genuinely Memorable",
+    copy: "The moment guests still bring up months later — made for a destination wedding in Cancún or the Riviera Maya.",
+    icon: "star" as const,
+  },
+];
+
+const galleryStrip = [
+  { image: photos.galleryChurros, alt: "Mini churros served fresh with toppings" },
+  { image: photos.galleryRolledIceCream, alt: "Rolled ice cream prepared live and served with toppings" },
+  { image: photos.galleryGelato, alt: "Gelato served in an elegant cone" },
+  { image: photos.galleryCannolis, alt: "Freshly filled cannoli" },
+  { image: photos.galleryMarquesitas, alt: "Yucatán-style marquesita" },
+  { image: photos.audienceWeddings, alt: "A wedding dessert station styled for the reception" },
+];
+
+const weddingFaqs = [
+  {
+    q: "How far in advance should we book our wedding date?",
+    a: "As soon as your date and venue are confirmed. Peak season in Cancún and the Riviera Maya books up quickly, and popular dates and booth styles go first.",
+  },
+  {
+    q: "Do you coordinate directly with our wedding planner or venue?",
+    a: "Yes — we're happy to coordinate timing, load-in and setup logistics directly with your planner or venue coordinator so it's one less thing for you to manage.",
+  },
+  {
+    q: "Can we have a dessert station and a late-night snack station?",
+    a: "Absolutely. A common pairing is a dessert station during cocktail hour or reception, followed by a savory snack station like our Premium Ramen Bar for late-night service.",
+  },
+  {
+    q: "Which booth style fits our wedding aesthetic?",
+    a: "White suits classic and romantic weddings, Black fits modern and sophisticated evening events, and Wood works beautifully for boho and organic styling. We're happy to help you choose based on your venue and colors.",
+  },
+  {
+    q: "Do you travel to our venue?",
+    a: "Our home base is Cancún and the Riviera Maya. Share your venue location when you request a quote and we'll confirm availability and any travel details.",
+  },
+];
+---
+
+<BaseLayout
+  image={photos.weddingFeature}
+  alternateHref="/es/bodas"
+  title="Destination Weddings — Oh! My Desserts & Snacks | Cancún & Riviera Maya"
+  description="Live dessert and snack experiences for destination weddings in Cancún and the Riviera Maya — freshly made, beautifully styled, and designed to become part of your celebration."
+>
+  <Header />
+
+  <main id="main">
+    <PageHero
+      eyebrow="Destination Weddings"
+      title="Your wedding, made unforgettable in every bite."
+      copy="Live dessert and snack experiences for destination weddings in Cancún and the Riviera Maya — freshly made, beautifully styled, and designed to become part of the celebration itself."
+      image={photos.weddingFeature}
+      imageAlt="Newlyweds at a beautifully styled wedding dessert station"
+    />
+
+    <!-- INTRO -->
+    <section class="bg-ivory">
+      <div class="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-5 py-20 sm:px-8 sm:py-28 lg:grid-cols-2 lg:gap-16">
+        <div class="relative">
+          <div class="aspect-[4/5] overflow-hidden rounded-2xl">
+            <img
+              src={img(photos.weddingFeature, 1000)}
+              alt="Live dessert experience styled for a destination wedding reception"
+              class="h-full w-full object-cover"
+              loading="lazy"
+              width="1000"
+              height="1250"
+            />
+          </div>
+          <div class="absolute -right-6 -bottom-6 hidden max-w-[13rem] rounded-2xl bg-espresso p-6 text-ivory shadow-xl sm:block">
+            <p class="font-display text-3xl text-gold italic">&ldquo;Oh! My&rdquo;</p>
+            <p class="mt-2 text-sm text-ivory/80">is more than dessert. It&rsquo;s an experience.</p>
+          </div>
+        </div>
+
+        <div>
+          <span class="text-sm font-semibold tracking-[0.25em] text-gold uppercase">
+            More Than Dessert
+          </span>
+          <h2 class="mt-4 font-display text-4xl font-medium text-espresso sm:text-5xl">
+            It becomes part of the celebration.
+          </h2>
+          <p class="mt-6 max-w-xl text-lg leading-relaxed text-espresso/75">
+            From welcome treats during cocktail hour to a late-night bite before the send-off,
+            we design live dessert and snack experiences for weddings in Cancún and the Riviera
+            Maya — prepared, styled and served right at your venue, so it becomes a moment your
+            guests remember, not just a line on the catering menu.
+          </p>
+          <a
+            href="#quote"
+            class="mt-8 inline-flex items-center gap-2 rounded-full bg-espresso px-8 py-4 text-sm font-semibold tracking-wide text-ivory transition-colors duration-200 hover:bg-gold"
+          >
+            Start Planning Your Wedding
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <ExperienceIntro
+      sectionId="why-weddings"
+      eyebrow="Why Couples Choose Oh! My"
+      heading="Designed around your wedding day."
+      pillars={weddingPillars}
+    />
+
+    <BoothCollections />
+
+    <ProcessSteps />
+
+    <!-- WEDDING MOMENTS -->
+    <section class="bg-ivory">
+      <div class="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-28">
+        <div class="mx-auto max-w-2xl text-center">
+          <span class="text-sm font-semibold tracking-[0.25em] text-gold uppercase">
+            Wedding Moments
+          </span>
+          <h2 class="mt-4 font-display text-4xl font-medium text-espresso sm:text-5xl">
+            A glimpse of the celebration.
+          </h2>
+        </div>
+
+        <div class="mt-14 grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-3">
+          {
+            galleryStrip.map((item) => (
+              <div class="group aspect-[4/3] overflow-hidden rounded-2xl">
+                <img
+                  src={img(item.image, 700)}
+                  alt={item.alt}
+                  class="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                  loading="lazy"
+                  width="700"
+                  height="525"
+                />
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <TestimonialSlider />
+
+    <FAQ
+      eyebrow="Wedding FAQ"
+      heading="Planning your wedding station."
+      faqs={weddingFaqs}
+    />
+
+    <QuoteCTA />
+  </main>
+
+  <Footer />
+</BaseLayout>

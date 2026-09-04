@@ -1,0 +1,67 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Header from "../../components/Header.astro";
+import Footer from "../../components/Footer.astro";
+import PageHero from "../../components/PageHero.astro";
+import QuoteCTA from "../../components/QuoteCTA.astro";
+import { photos } from "../../lib/images";
+
+const steps = [
+  {
+    title: "Envía tu solicitud",
+    copy: "Comparte la fecha de tu evento, número de invitados y las experiencias que te interesan.",
+  },
+  {
+    title: "Te contactamos",
+    copy: "Nuestro equipo te contacta con precios, disponibilidad y para resolver cualquier duda.",
+  },
+  {
+    title: "Lo hacemos realidad",
+    copy: "Una vez confirmado, nos encargamos del montaje y servicio — todo recién hecho en tu evento.",
+  },
+];
+---
+
+<BaseLayout
+  image={photos.processExperience}
+  lang="es"
+  alternateHref="/contact"
+  title="Cotiza tu Evento — Oh! My Desserts & Snacks | Cancún y Riviera Maya"
+  description="Solicita una cotización para experiencias de postres y snacks en vivo en Cancún y la Riviera Maya. Cuéntanos sobre tu evento y te contactaremos con precios y disponibilidad."
+>
+  <Header lang="es" />
+
+  <main id="main">
+    <PageHero
+      eyebrow="Cotiza tu Evento"
+      title="Comencemos a planear tu evento."
+      copy="Cuéntanos sobre tu celebración y te contactaremos con precios, disponibilidad y los siguientes pasos — sin compromiso, solo un punto de partida."
+      image={photos.processExperience}
+      imageAlt="Experiencia en vivo de Oh! My Desserts & Snacks en un evento elegante"
+    />
+
+    <section class="bg-ivory">
+      <div class="mx-auto max-w-5xl px-5 py-16 sm:px-8 sm:py-20">
+        <div class="grid grid-cols-1 gap-10 sm:grid-cols-3">
+          {
+            steps.map((step, i) => (
+              <div class="text-center">
+                <span class="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-gold font-display text-lg font-semibold text-espresso">
+                  {i + 1}
+                </span>
+                <h3 class="mt-5 font-display text-xl font-semibold text-espresso">{step.title}</h3>
+                <p class="mx-auto mt-2 max-w-xs text-sm leading-relaxed text-espresso/70">
+                  {step.copy}
+                </p>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <QuoteCTA lang="es" />
+  </main>
+
+  <Footer lang="es" />
+</BaseLayout>

@@ -1,0 +1,81 @@
+---
+import { img } from "../lib/images";
+
+interface Props {
+  eyebrow: string;
+  title: string;
+  copy: string;
+  image: string;
+  imageAlt: string;
+  textPosition?: "left" | "right";
+}
+
+const {
+  eyebrow,
+  title,
+  copy,
+  image,
+  imageAlt,
+  textPosition = "left",
+} = Astro.props;
+
+const textPositionClasses =
+  textPosition === "right"
+    ? "justify-end text-right"
+    : "justify-start text-left";
+
+const contentWidthClasses =
+  textPosition === "right"
+    ? "ml-auto"
+    : "mr-auto";
+---
+
+<section class="relative isolate overflow-hidden">
+  <div class="relative min-h-[480px] sm:min-h-[540px] lg:min-h-[580px]">
+    <!-- Hero image -->
+    <img
+      src={img(image, 1800)}
+      alt={imageAlt}
+      class="absolute inset-0 h-full w-full object-cover"
+      width="1800"
+      height="700"
+    />
+
+    <!-- Dark cinematic overlay -->
+    <div
+      class="absolute inset-0 bg-gradient-to-r from-black/70 via-black/40 to-black/55"
+      aria-hidden="true"
+    ></div>
+
+    <!-- Additional bottom fade -->
+    <div
+      class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/10"
+      aria-hidden="true"
+    ></div>
+
+    <!-- Hero content -->
+    <div
+      class={`relative z-10 mx-auto flex min-h-[480px] max-w-7xl items-center px-5 py-20 sm:min-h-[540px] sm:px-8 lg:min-h-[580px] ${textPositionClasses}`}
+    >
+      <div class={`max-w-2xl ${contentWidthClasses}`}>
+        <span
+          class="text-sm font-semibold tracking-[0.25em] text-gold uppercase"
+        >
+          {eyebrow}
+        </span>
+
+        <h1
+          class="mt-5 font-display text-5xl font-medium leading-[1.05] text-ivory sm:text-6xl lg:text-7xl"
+        >
+          {title}
+        </h1>
+
+        <p
+          class="mt-6 max-w-xl text-base leading-relaxed text-ivory/90 sm:text-lg lg:text-xl"
+        >
+          {copy}
+        </p>
+      </div>
+    </div>
+  </div>
+</section>

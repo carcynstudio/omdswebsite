@@ -1,0 +1,144 @@
+---
+// BORRADOR — Términos y Condiciones proporcionados directamente por el
+// cliente desde su plantilla de contrato del portal de clientes, pendiente
+// de aprobación legal final. Publicado tal cual por solicitud del cliente;
+// reemplazar con la versión aprobada una vez que legal lo confirme. El
+// español es la versión autoritativa (idioma original); la página en
+// inglés es una traducción de cortesía.
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Header from "../../components/Header.astro";
+import Footer from "../../components/Footer.astro";
+
+const lastUpdated = "4 de septiembre de 2026";
+
+const sections = [
+  {
+    title: "1. Identificación del Proveedor y Cumplimiento Legal",
+    items: [
+      "Los presentes términos y condiciones rigen los servicios de catering de postres y snacks en vivo proporcionados por Oh! My Desserts & Snacks (nombre comercial), operado legalmente por Carlos Alejandro Denaro, bajo el régimen fiscal de Personas Físicas con Actividades Empresariales y Profesionales.",
+      "RFC: DECA810302F65",
+      "Domicilio Fiscal: Privada Palmilla, Gran Santa Fe III, SMZ 324, MZ 2, Lote 30, Cancún, Quintana Roo, México",
+      "Contacto: info@ohmydessertsmx.com | +52 (998) 221-7621",
+      "Nuestras prácticas comerciales cumplen estrictamente con la Ley Federal de Protección al Consumidor regulada por la PROFECO.",
+    ],
+  },
+  {
+    title: "2. Partes y Servicios",
+    items: [
+      "Al contratar nuestros servicios a través de nuestra plataforma, usted (“el Cliente”) acepta retener a Oh! My Desserts & Snacks para la fecha, hora y ubicación del evento especificadas en su cotización aprobada y resumen del portal.",
+    ],
+  },
+  {
+    title: "3. Precios y Lógica de Divisas",
+    items: [
+      "Todos los precios de los paquetes se cotizan principalmente en Pesos Mexicanos (MXN), mostrando valores de referencia en Dólares Estadounidenses (USD) solo por conveniencia.",
+      "Los pagos procesados mediante factura digital a través del portal del cliente utilizan el tipo de cambio FIX oficial publicado por el Banco de México en la fecha exacta de la transacción. Debido a las fluctuaciones del mercado, el equivalente final en USD puede variar.",
+      "Facturación Electrónica SAT: Si requiere factura fiscal, el Cliente debe solicitarla dentro del mismo mes calendario en que se ejecute el pago y proporcionar una Constancia de Situación Fiscal válida, conforme a las directrices del SAT.",
+    ],
+  },
+  {
+    title: "4. Anticipo y Calendario de Pagos",
+    items: [
+      "Anticipo: Se requiere un pago inicial a cuenta del precio total (en adelante, el “Anticipo”) del cuarenta por ciento (40%) inmediatamente al ejecutar el contrato para asegurar la fecha de su evento.",
+      "Esquemas de Pago: Puede optar por pagar en su totalidad dentro de los 3 días posteriores a la reserva o utilizar el esquema de dos pagos (40% de anticipo y el 60% restante venciendo automáticamente 15 días antes del evento). Las reservaciones realizadas a menos de 15 días del evento requieren el 100% de pago inmediato.",
+    ],
+  },
+  {
+    title: "5. Conteo de Invitados y Ajustes",
+    items: [
+      "El conteo final de invitados debe fijarse a través del portal a más tardar quince (15) días antes del evento. De lo contrario, se aplicará el conteo estimado original y usted asumirá la responsabilidad por desabasto de alimentos.",
+      "Las reducciones en el conteo de invitados no pueden exceder el diez por ciento (10%) de la estimación original. Cualquier asistente no registrado que consuma alimentos será facturado posterior al evento a razón de $100.00 MXN por persona.",
+    ],
+  },
+  {
+    title: "6. Cancelaciones, Cambios de Fecha y Pena Convencional",
+    items: [
+      "Cancelaciones del Cliente y Pena Convencional: En caso de cancelación por parte del Cliente, las partes acuerdan que los montos retenidos del Anticipo o pagos parciales funcionarán como una pena convencional por incumplimiento:",
+      "Cancelación con más de 30 días de anticipación: Se retiene únicamente el 40% del Anticipo; el resto se reembolsa.",
+      "Cancelación entre 15 y 30 días de anticipación: Se retiene el 70% del precio total.",
+      "Cancelación con menos de 15 días de anticipación: Se retiene el 100% del precio total debido al carácter perecedero de los insumos.",
+      "Cambios de Fecha: Están sujetos a disponibilidad operativa y ajustes de tarifas de temporada. Si no podemos acomodar la nueva fecha, se tratará como una cancelación del cliente.",
+    ],
+  },
+  {
+    title: "7. Logística del Evento, Sobrantes y Tiempo Extra",
+    items: [
+      "Sobrantes: Nos reservamos el derecho de desechar, donar o retener de forma segura cualquier alimento sobrante una vez concluido el tiempo de servicio contratado, debido a normativas locales de salubridad.",
+      "Tiempo Extra: Si el evento se extiende más allá del horario acordado por causas ajenas a nosotros, el tiempo extra se facturará a $1,000.00 MXN por hora en incrementos de 15 minutos.",
+    ],
+  },
+  {
+    title: "8. Fuerza Mayor y Limitación de Responsabilidad",
+    items: [
+      "No somos responsables por fallas en el servicio causadas por casos fortuitos o fuerza mayor, clima extremo (incluyendo huracanes en Quintana Roo, tormentas tropicales o inundaciones), fallas de energía o cierres gubernamentales. En tales supuestos de fuerza mayor debidamente comprobados, se coordinará la reprogramación o el reembolso procedente conforme a la ley.",
+      "Fuera de casos de fuerza mayor, nuestra responsabilidad máxima se limita estrictamente a los montos monetarios pagados con éxito por el Cliente a través de la plataforma.",
+    ],
+  },
+  {
+    title: "9. Ámbito de la Plataforma y Dominios de Acceso",
+    items: [
+      "Estos términos aplican al sitio web público, el Portal del Cliente (portal.ohmydessertsmx.com) y la plataforma CRM (webapp.ohmydessertsmx.com). Los usuarios son estrictamente responsables de proteger sus credenciales de acceso y de no realizar un uso no autorizado de las plataformas.",
+    ],
+  },
+  {
+    title: "10. Ley Aplicable y Firmas Electrónicas",
+    items: [
+      "Estos términos se rigen por las leyes del Estado de Quintana Roo y las normativas federales de México, sometiéndose a la jurisdicción de sus tribunales competentes y a la conciliación de la PROFECO.",
+      "De conformidad con el Artículo 89 bis del Código de Comercio, hacer clic en “Acepto” o ejecutar una firma digital en nuestro portal constituye una firma electrónica con la misma validez legal que una firma autógrafa.",
+    ],
+  },
+];
+---
+
+<BaseLayout
+  lang="es"
+  alternateHref="/terms-of-service"
+  title="Términos y Condiciones — Oh! My Desserts & Snacks"
+  description="Términos y condiciones que rigen las reservas y eventos con Oh! My Desserts & Snacks (OMDS)."
+>
+  <Header lang="es" />
+
+  <main id="main">
+    <section class="bg-ivory">
+      <div class="mx-auto max-w-3xl px-5 py-20 sm:px-8 sm:py-28">
+        <span class="text-sm font-semibold tracking-[0.25em] text-gold uppercase">
+          Legal
+        </span>
+        <h1 class="mt-4 font-display text-4xl font-medium text-espresso sm:text-5xl">
+          Términos y Condiciones
+        </h1>
+        <p class="mt-4 text-sm text-espresso/60">Última actualización: {lastUpdated}</p>
+        <p class="mt-2 text-sm text-espresso/60 italic">
+          Esta es la versión autoritativa (idioma original). La{" "}
+          <a href="/terms-of-service" class="text-gold underline">versión en inglés</a>{" "}
+          es una traducción de cortesía.
+        </p>
+
+        <div class="mt-10 rounded-xl border border-taupe/30 bg-sand/30 p-5 text-sm text-espresso/80">
+          Estos son los términos actualmente utilizados dentro del contrato del Portal de
+          Clientes de OMDS, publicados aquí por transparencia mientras se realiza una revisión
+          legal final. Rigen cualquier Evento reservado a través de OMDS. Si algo no queda claro,
+          contáctanos antes de reservar en{" "}
+          <a href="mailto:info@ohmydessertsmx.com" class="text-gold underline">
+            info@ohmydessertsmx.com
+          </a>.
+        </div>
+
+        <div class="mt-10 space-y-10 text-base leading-relaxed text-espresso/85">
+          {
+            sections.map((section) => (
+              <div>
+                <h2 class="font-display text-2xl font-medium text-espresso">{section.title}</h2>
+                <ol class="mt-3 list-decimal space-y-2 pl-6">
+                  {section.items.map((item) => <li>{item}</li>)}
+                </ol>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer lang="es" />
+</BaseLayout>

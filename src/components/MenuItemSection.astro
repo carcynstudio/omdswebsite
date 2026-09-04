@@ -1,0 +1,72 @@
+---
+import { img } from "../lib/images";
+
+interface Props {
+  name: string;
+  tagline: string;
+  copy: string;
+  cues: string[];
+  image?: string;
+  imageAlt?: string;
+  index: number;
+}
+
+const { name, tagline, copy, cues, image, imageAlt, index } = Astro.props;
+const imageFirst = index % 2 === 0;
+---
+
+<div
+  class:list={[
+    "grid grid-cols-1 items-center gap-10 lg:gap-16",
+    image ? "lg:grid-cols-2" : "lg:grid-cols-1",
+  ]}
+>
+  {
+    image && (
+      <div class={imageFirst ? "lg:order-1" : "lg:order-2"}>
+        <div class="aspect-[4/3] overflow-hidden rounded-2xl">
+          <img
+            src={img(image, 1000)}
+            alt={imageAlt ?? ""}
+            class="h-full w-full object-cover"
+            loading="lazy"
+            width="1000"
+            height="750"
+          />
+        </div>
+      </div>
+    )
+  }
+
+  <div
+    class:list={[
+      image
+        ? imageFirst
+          ? "lg:order-2"
+          : "lg:order-1"
+        : "max-w-3xl",
+    ]}
+  >
+    <h2 class="font-display text-3xl font-medium text-espresso sm:text-4xl">
+      {name}
+    </h2>
+
+    <p class="mt-3 font-display text-xl text-gold italic">
+      {tagline}
+    </p>
+
+    <p class="mt-5 max-w-lg text-base leading-relaxed text-espresso/75 sm:text-lg">
+      {copy}
+    </p>
+
+    <ul class="mt-6 flex flex-wrap gap-2">
+      {
+        cues.map((cue) => (
+          <li class="rounded-full border border-taupe/40 px-4 py-1.5 text-xs font-medium tracking-wide text-espresso/70 uppercase">
+            {cue}
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</div>

@@ -1,0 +1,155 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Header from "../../components/Header.astro";
+import Footer from "../../components/Footer.astro";
+import PageHero from "../../components/PageHero.astro";
+import MenuItemSection from "../../components/MenuItemSection.astro";
+import QuoteCTA from "../../components/QuoteCTA.astro";
+import { photos } from "../../lib/images";
+
+const desserts = [
+  {
+    name: "Mini Churros",
+    tagline: "Crujientes, dorados y del tamaño perfecto.",
+    copy: "Mini churros tradicionales mexicanos, de aproximadamente 4 cm, servidos calientes y terminados con azúcar y canela. Disfrútalos como el clásico de siempre, o hazlos más indulgentes con nuestra barra de toppings, churros rellenos, o acompañados de gelato.",
+    cues: ["Azúcar y canela", "Barra de toppings opcional", "Opción rellena", "Con gelato opcional"],
+    image: photos.dessertMiniChurros,
+    imageAlt: "Mini churros servidos en un plato elegante",
+  },
+  {
+    name: "Mini Pancakes",
+    tagline: "Mini pancakes. Posibilidades infinitas.",
+    copy: "Mini pancakes calientes servidos con miel de maple y nuestra barra de toppings, o elevados con fruta fresca y gelato para una presentación más indulgente.",
+    cues: ["Miel de maple y barra de toppings", "Fruta fresca de temporada y gelato opcional"],
+    image: photos.dessertMiniPancakes,
+    imageAlt: "Torre de mini pancakes servida elegantemente con fruta y toppings",
+  },
+  {
+    name: "Mini Waffles",
+    tagline: "Recién hechos, bellamente decorados.",
+    copy: "Mini waffles calientes servidos con miel de maple y nuestra barra de toppings, o elevados con fruta fresca y gelato para una presentación más indulgente.",
+    cues: ["Miel de maple y barra de toppings", "Fruta fresca de temporada y gelato opcional"],
+    image: photos.dessertMiniWaffles,
+    imageAlt: "Mini waffles dorados servidos con fruta fresca y toppings",
+  },
+  {
+    name: "Mini Donuts",
+    tagline: "Pequeñas donas. Grandes antojos.",
+    copy: "Nuestras mini donas calientes se preparan al momento y se revuelcan en azúcar y canela para un final simple e irresistible. Cada porción incluye cuatro mini donas acompañadas de gelato cremoso y acceso a nuestra barra de toppings para una experiencia de postre elevada.",
+    cues: ["Terminado en azúcar y canela", "Incluye gelato y barra de toppings"],
+    image: photos.dessertMiniDonuts,
+    imageAlt: "Mini donas frescas servidas con glaseado de chocolate y toppings de colores",
+  },
+  {
+    name: "Gelato & Sorbet",
+    tagline: "Una bola de algo especial.",
+    copy: "Elige entre una amplia variedad de sabores de gelato y sorbete, con dos sabores incluidos como estándar. Cada invitado recibe dos bolas, servidas en vaso o en un crujiente cono de waffle. Se pueden agregar sabores adicionales para grupos más grandes.",
+    cues: ["Variedad de sabores", "Gelato", "Sorbete", "Vaso o cono de waffle"],
+    image: photos.dessertGelatoSorbet,
+    imageAlt: "Bolas de gelato y sorbete de colores servidas en conos y vasos elegantes",
+  },
+  {
+    name: "Rolled Ice Cream",
+    tagline: "Hecho justo frente a tus ojos.",
+    copy: "Preparado en vivo sobre una plancha congelante y transformado en delicados rollos frente a tus invitados. Terminado con el topping que elijas, para un postre tan divertido de ver como de comer.",
+    cues: ["Preparación en vivo", "Rollos frescos", "Toppings personalizados"],
+    image: photos.dessertRolledIceCream,
+    imageAlt: "Rolled ice cream recién preparado y servido con toppings",
+  },
+  {
+    name: "Popsicles",
+    tagline: "Paletas de fruta mexicanas, vibrantes y refrescantes.",
+    copy: "Nuestras paletas de fruta al estilo mexicano aportan un toque colorido y refrescante a celebraciones de clima cálido. Disponibles en una variedad de sabores frutales vibrantes y servidas individualmente para un antojo fácil y elegante.",
+    cues: ["Sabores de fruta fresca", "Refrescantes", "Coloridas", "Ideales para la playa"],
+    image: photos.dessertPopsicles,
+    imageAlt: "Coloridas paletas de fruta mexicanas servidas sobre hielo",
+  },
+  {
+    name: "Freshly Stuffed Cannoli",
+    tagline: "Conchas crujientes. Rellenas al momento.",
+    copy: "Cannolis clásicos rellenos justo antes de servir para que la concha se mantenga perfectamente crujiente, terminados con detalles elegantes para tus invitados.",
+    cues: ["Rellenos al momento", "Concha crujiente", "Clásico postre italiano"],
+    image: photos.dessertCannoli,
+    imageAlt: "Cannolis recién rellenos, elegantemente presentados en un plato de postre",
+  },
+  {
+    name: "Mexican Conchas",
+    tagline: "Un clásico mexicano, reinventado con estilo.",
+    copy: "Conchas mexicanas suaves y dulces, presentadas como una experiencia de postre elevada, con opciones de relleno fresco y detalles finales.",
+    cues: ["Clásico mexicano", "Rellenos frescos", "Pan dulce"],
+    image: photos.dessertConchas,
+    imageAlt: "Conchas mexicanas frescas presentadas como postres individuales",
+  },
+  {
+    name: "S'mores Bar",
+    tagline: "Ásalo. Arma tu s'more. Disfrútalo.",
+    copy: "Una experiencia de postre interactiva donde los invitados asan, arman y disfrutan sus propios s'mores con ingredientes clásicos y deliciosos detalles finales.",
+    cues: ["Interactivo", "Asa y arma", "Favorito de los invitados"],
+    image: photos.dessertSmores,
+    imageAlt: "Elegante barra de s'mores con chocolate, malvaviscos y galletas graham",
+  },
+  {
+    name: "Chocolate Fountain",
+    tagline: "Un pequeño lujo que vale la pena probar.",
+    copy: "Chocolate fluido servido con una selección de frutas, malvaviscos, galletas y pastelillos para sumergir — un centro de mesa espectacular y un favorito de los invitados.",
+    cues: ["Fruta", "Malvaviscos", "Galletas", "Pastelillos"],
+    image: photos.dessertChocolateFountain,
+    imageAlt: "Elegante fuente de chocolate rodeada de fruta, malvaviscos y pastelillos",
+  },
+];
+---
+
+<BaseLayout
+  image={photos.dessertHero}
+  lang="es"
+  alternateHref="/desserts"
+  title="Experiencias de Postres — Oh! My Desserts & Snacks | Cancún y Riviera Maya"
+  description="Mini churros, pancakes, waffles, gelato, paletas de fruta mexicanas, cannolis y más — experiencias de postres bellamente servidas para bodas y eventos en Cancún y la Riviera Maya."
+>
+  <Header lang="es" />
+
+  <main id="main">
+    <PageHero
+      eyebrow="Experiencias de Postres"
+      title="Postres, hechos en vivo."
+      copy="Desde mini churros hasta rolled ice cream y paletas de fruta mexicanas, nuestras experiencias de postres están diseñadas para disfrutarse, compartirse y recordarse."
+      image={photos.dessertHero}
+      imageAlt="Selección elegante de postres que incluye mini churros, pancakes, waffles, donas, gelato y cannolis"
+    />
+
+    <section class="bg-ivory">
+      <div class="mx-auto max-w-6xl divide-y divide-taupe/20 px-5 sm:px-8">
+        {
+          desserts.map((item, index) => (
+            <div class="py-16 sm:py-20">
+              <MenuItemSection {...item} index={index} />
+            </div>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="bg-espresso text-ivory">
+      <div class="mx-auto max-w-7xl px-5 py-16 text-center sm:px-8">
+        <span class="text-sm font-semibold tracking-[0.25em] text-gold uppercase">
+          ¿Se te antoja algo salado?
+        </span>
+
+        <h2 class="mt-4 font-display text-3xl font-medium text-ivory sm:text-4xl">
+          Explora nuestras experiencias de snacks.
+        </h2>
+
+        <a
+          href="/es/snacks"
+          class="mt-8 inline-flex items-center gap-2 rounded-full bg-gold px-8 py-4 text-sm font-semibold tracking-wide text-ivory transition-colors duration-200 hover:bg-ivory hover:text-espresso"
+        >
+          Explorar Snacks
+        </a>
+      </div>
+    </section>
+
+    <QuoteCTA lang="es" />
+  </main>
+
+  <Footer lang="es" />
+</BaseLayout>

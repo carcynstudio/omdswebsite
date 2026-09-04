@@ -1,0 +1,110 @@
+---
+import { img, photos } from "../lib/images";
+import { localizedHref, type Locale } from "../lib/i18n";
+
+interface Props {
+  lang?: Locale;
+}
+
+const { lang = "en" } = Astro.props;
+
+const copy = {
+  en: {
+    eyebrow: "Gallery",
+    heading: "A taste of what we create.",
+    intro: "Freshly made favorites, beautifully presented for unforgettable events.",
+    cta: "View Full Gallery",
+    items: [
+      { alt: "Fresh mini churros served in a branded cup with chocolate, cajeta and toppings" },
+      { alt: "Chocolate and vanilla gelato served in a cup and small waffle cone with toppings" },
+      { alt: "Freshly filled cannolis with ricotta and espresso cream, finished with premium toppings" },
+      { alt: "Rolled ice cream served in a small branded cup with fresh toppings and custom sauce bottles" },
+      { alt: "Fresh Yucatán-style marquesita with queso de bola, chocolate and strawberries" },
+    ],
+  },
+  es: {
+    eyebrow: "Galería",
+    heading: "Una probadita de lo que creamos.",
+    intro: "Favoritos hechos al momento, presentados con estilo para eventos inolvidables.",
+    cta: "Ver Galería Completa",
+    items: [
+      { alt: "Mini churros frescos servidos en un vaso de marca con chocolate, cajeta y toppings" },
+      { alt: "Gelato de chocolate y vainilla servido en vaso y mini cono de waffle con toppings" },
+      { alt: "Cannolis recién rellenos con ricotta y crema de espresso, terminados con toppings premium" },
+      { alt: "Rolled ice cream servido en un vaso de marca con toppings frescos y botellas de salsa personalizadas" },
+      { alt: "Marquesita fresca al estilo yucateco con queso de bola, chocolate y fresas" },
+    ],
+  },
+};
+
+const t = copy[lang];
+const images = [photos.galleryChurros, photos.galleryGelato, photos.galleryCannolis, photos.galleryRolledIceCream, photos.galleryMarquesitas];
+const items = t.items.map((item, i) => ({ ...item, image: images[i] }));
+const galleryHref = localizedHref("gallery", lang);
+---
+
+<section id="gallery" class="bg-ivory">
+  <div class="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-28">
+
+    <!-- Section Header -->
+    <div class="mx-auto max-w-2xl text-center">
+      <span class="text-sm font-semibold tracking-[0.25em] text-gold uppercase">
+        {t.eyebrow}
+      </span>
+
+      <h2 class="mt-4 font-display text-4xl font-medium text-espresso sm:text-5xl">
+        {t.heading}
+      </h2>
+
+      <p class="mt-5 text-base leading-relaxed text-espresso/70 sm:text-lg">
+        {t.intro}
+      </p>
+    </div>
+
+    <!-- Gallery -->
+    <div class="mt-14 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-12 lg:gap-6">
+
+      {
+        items.map((item, index) => (
+          <div
+            class={`group overflow-hidden rounded-2xl ${
+              index === 0
+                ? "sm:col-span-2 lg:col-span-7 lg:row-span-2"
+                : "lg:col-span-5"
+            }`}
+          >
+            <div
+              class={`overflow-hidden ${
+                index === 0
+                  ? "aspect-[4/3] lg:h-full lg:min-h-[600px]"
+                  : "aspect-[16/10]"
+              }`}
+            >
+              <img
+                src={img(item.image, index === 0 ? 1400 : 900)}
+                alt={item.alt}
+                class="h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
+                loading={index === 0 ? "eager" : "lazy"}
+                width={index === 0 ? "1400" : "900"}
+                height={index === 0 ? "933" : "563"}
+              />
+            </div>
+          </div>
+        ))
+      }
+
+    </div>
+
+    <!-- Gallery CTA -->
+    <div class="mt-12 text-center">
+      <a
+        href={galleryHref}
+        class="inline-flex items-center rounded-full border border-espresso px-7 py-3 text-sm font-medium tracking-wide text-espresso transition-colors duration-200 hover:bg-espresso hover:text-ivory"
+      >
+        {t.cta}
+        <span class="ml-2" aria-hidden="true">&rarr;</span>
+      </a>
+    </div>
+
+  </div>
+</section>

@@ -1,0 +1,156 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Header from "../../components/Header.astro";
+import Footer from "../../components/Footer.astro";
+import PageHero from "../../components/PageHero.astro";
+import QuoteCTA from "../../components/QuoteCTA.astro";
+import Lightbox from "../../components/Lightbox.astro";
+import { img, photos } from "../../lib/images";
+
+const filters = ["Todo", "Postres", "Snacks", "Bodas y Eventos", "Barras"] as const;
+
+const items = [
+  // Postres
+  { image: photos.dessertMiniChurros, alt: "Mini churros servidos calientes con azúcar, canela y toppings", category: "Postres" },
+  { image: photos.dessertGelatoSorbet, alt: "Gelato y sorbete servidos en conos y vasos", category: "Postres" },
+  { image: photos.dessertRolledIceCream, alt: "Rolled ice cream preparado en vivo y terminado con toppings", category: "Postres" },
+  { image: photos.dessertMiniPancakes, alt: "Mini pancakes servidos con fruta y toppings", category: "Postres" },
+  { image: photos.dessertMiniWaffles, alt: "Mini waffles servidos elegantemente con fruta fresca", category: "Postres" },
+  { image: photos.dessertMiniDonuts, alt: "Mini donas terminadas con glaseado de chocolate y toppings", category: "Postres" },
+  { image: photos.dessertCannoli, alt: "Cannolis recién rellenos, presentados en un plato de postre", category: "Postres" },
+  { image: photos.dessertPopsicles, alt: "Coloridas paletas de fruta mexicanas servidas sobre hielo", category: "Postres" },
+  { image: photos.dessertConchas, alt: "Conchas mexicanas frescas presentadas como un postre elevado", category: "Postres" },
+  { image: photos.dessertSmores, alt: "Barra de s'mores con chocolate, malvaviscos y galletas graham", category: "Postres" },
+  { image: photos.dessertChocolateFountain, alt: "Fuente de chocolate rodeada de fruta y pastelillos para sumergir", category: "Postres" },
+  { image: photos.dessertCard, alt: "Barra de postres en vivo con churros, gelato, cannolis y waffles", category: "Postres" },
+
+  // Snacks
+  { image: photos.regionalEsquites, alt: "Esquites servidos con presentación premium para eventos", category: "Snacks" },
+  { image: photos.menuFreshPopcorn, alt: "Palomitas frescas servidas calientes en un evento", category: "Snacks" },
+  { image: photos.menuPremiumRamen, alt: "Ramen premium servido como experiencia de snack de medianoche", category: "Snacks" },
+  { image: photos.menuMarquesitas, alt: "Marquesita al estilo yucateco con queso de bola y chocolate", category: "Snacks" },
+  { image: photos.snackCard, alt: "Barra de snacks en vivo con snacks recién preparados", category: "Snacks" },
+
+  // Bodas y Eventos
+  { image: photos.weddingFeature, alt: "Recién casados en una barra de postres de boda bellamente decorada", category: "Bodas y Eventos" },
+  { image: photos.heroWeddingExperience, alt: "Catering de postres y snacks en vivo montado para una boda", category: "Bodas y Eventos" },
+  { image: photos.audienceWeddings, alt: "Barra de postres de boda con estilo negro para una recepción nocturna", category: "Bodas y Eventos" },
+  { image: photos.audienceCelebrations, alt: "Barra de madera con estilo para una celebración de quinceañera en una hacienda", category: "Bodas y Eventos" },
+  { image: photos.audienceCorporate, alt: "Carrito de gelato en vivo para un evento corporativo y de hospitalidad", category: "Bodas y Eventos" },
+  { image: photos.regionalFeature, alt: "Experiencia de postres elegante rodeada de vegetación tropical", category: "Bodas y Eventos" },
+  { image: photos.processExperience, alt: "Experiencia en vivo de Oh! My Desserts & Snacks en un evento elegante", category: "Bodas y Eventos" },
+
+  // Barras
+  { image: photos.boothWhite, alt: "Colección de barra Blanca con estilo para un evento clásico y romántico", category: "Barras" },
+  { image: photos.boothBlack, alt: "Colección de barra Negra con estilo para un evento moderno y sofisticado", category: "Barras" },
+  { image: photos.boothWood, alt: "Colección de barra Madera con estilo para un evento boho y orgánico", category: "Barras" },
+];
+---
+
+<BaseLayout
+  image={photos.dessertCard}
+  lang="es"
+  alternateHref="/gallery"
+  title="Galería — Oh! My Desserts & Snacks | Cancún y Riviera Maya"
+  description="Explora nuestra galería de experiencias de postres y snacks en vivo — postres, snacks, bodas, eventos y estilos de barra de Oh! My Desserts & Snacks en Cancún y la Riviera Maya."
+>
+  <Header lang="es" />
+
+  <main id="main">
+    <PageHero
+      eyebrow="Galería"
+      title="Una probadita de lo que creamos."
+      copy="Favoritos hechos al momento, presentados con estilo — un vistazo a nuestros postres, snacks, estilos de barra y eventos pasados."
+      image={photos.dessertCard}
+      imageAlt="Una selección de experiencias de postres y snacks en vivo, bellamente presentadas"
+    />
+
+    <section class="bg-ivory">
+      <div class="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-20">
+        <div class="flex flex-wrap justify-center gap-3" role="group" aria-label="Filtrar galería por categoría">
+          {
+            filters.map((f, i) => (
+              <button
+                type="button"
+                class={`rounded-full border px-5 py-2 text-sm font-medium tracking-wide transition-colors duration-200 ${
+                  i === 0
+                    ? "border-espresso bg-espresso text-ivory"
+                    : "border-taupe/40 text-espresso/70 hover:border-gold hover:text-gold"
+                }`}
+                data-gallery-filter={f}
+                aria-pressed={i === 0}
+              >
+                {f}
+              </button>
+            ))
+          }
+        </div>
+
+        <div class="mt-12 grid grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-5 lg:grid-cols-4">
+          {
+            items.map((item, index) => (
+              <button
+                type="button"
+                class="group aspect-[4/3] overflow-hidden rounded-xl text-left"
+                data-gallery-item
+                data-category={item.category}
+                aria-label={`Ver foto: ${item.alt}`}
+              >
+                <img
+                  src={img(item.image, 700)}
+                  data-full={img(item.image, 1600)}
+                  alt={item.alt}
+                  class="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                  loading={index < 4 ? "eager" : "lazy"}
+                  width="700"
+                  height="525"
+                />
+              </button>
+            ))
+          }
+        </div>
+
+        <p class="mt-10 text-center text-sm text-espresso/50" data-gallery-empty hidden>
+          Aún no hay fotos en esta categoría — vuelve pronto.
+        </p>
+      </div>
+    </section>
+
+    <QuoteCTA lang="es" />
+  </main>
+
+  <Footer lang="es" />
+</BaseLayout>
+
+<Lightbox lang="es" />
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>("[data-gallery-filter]");
+  const items = document.querySelectorAll<HTMLElement>("[data-gallery-item]");
+  const empty = document.querySelector<HTMLElement>("[data-gallery-empty]");
+
+  buttons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const filter = btn.dataset.galleryFilter;
+
+      buttons.forEach((b) => {
+        const active = b === btn;
+        b.setAttribute("aria-pressed", String(active));
+        b.classList.toggle("bg-espresso", active);
+        b.classList.toggle("text-ivory", active);
+        b.classList.toggle("border-espresso", active);
+        b.classList.toggle("text-espresso/70", !active);
+        b.classList.toggle("border-taupe/40", !active);
+      });
+
+      let visibleCount = 0;
+      items.forEach((item) => {
+        const show = filter === "Todo" || item.dataset.category === filter;
+        item.classList.toggle("hidden", !show);
+        if (show) visibleCount++;
+      });
+
+      empty?.toggleAttribute("hidden", visibleCount !== 0);
+    });
+  });
+</script>
