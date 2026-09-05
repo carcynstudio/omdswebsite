@@ -1,0 +1,144 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Header from "../../components/Header.astro";
+import Footer from "../../components/Footer.astro";
+import PageHero from "../../components/PageHero.astro";
+import QuoteCTA from "../../components/QuoteCTA.astro";
+import { img, photos } from "../../lib/images";
+import { getBlogPosts, postSlug } from "../../lib/blog";
+
+const posts = await getBlogPosts("en");
+
+const categoryLabels = { event: "Event Recap", guide: "Guide & Tips" } as const;
+const filters = ["All", "Event Recap", "Guide & Tips"] as const;
+
+const dateFormatter = new Intl.DateTimeFormat("en-US", { month: "long", day: "numeric", year: "numeric" });
+---
+
+<BaseLayout
+  image={photos.processExperience}
+  alternateHref="/es/blog"
+  title="Blog — Oh! My Desserts & Snacks | Cancún & Riviera Maya"
+  description="Event recaps, planning guides and behind-the-scenes stories from Oh! My Desserts & Snacks in Cancún and the Riviera Maya."
+>
+  <Header />
+
+  <main id="main">
+    <PageHero
+      eyebrow="Blog"
+      title="Stories from the celebration."
+      copy="Recent events, planning guides and everything in between — a look at what we're up to in Cancún and the Riviera Maya."
+      image={photos.processExperience}
+      imageAlt="Oh! My Desserts & Snacks live experience at an elegant event"
+    />
+
+    <section class="bg-ivory">
+      <div class="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-20">
+        <div class="flex flex-wrap justify-center gap-3" role="group" aria-label="Filter posts by category">
+          {
+            filters.map((f, i) => (
+              <button
+                type="button"
+                class={`rounded-full border px-5 py-2 text-sm font-medium tracking-wide transition-colors duration-200 ${
+                  i === 0
+                    ? "border-espresso bg-espresso text-ivory"
+                    : "border-taupe/40 text-espresso/70 hover:border-gold hover:text-gold"
+                }`}
+                data-blog-filter={f}
+                aria-pressed={i === 0}
+              >
+                {f}
+              </button>
+            ))
+          }
+        </div>
+
+        {
+          posts.length === 0 ? (
+            <p class="mt-14 text-center text-sm text-espresso/50">
+              No posts yet — check back soon.
+            </p>
+          ) : (
+            <div class="mt-12 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
+              {
+                posts.map((post) => (
+                  <a
+                    href={`/blog/${postSlug(post)}`}
+                    data-blog-item
+                    data-category={categoryLabels[post.data.category]}
+                    class="group block overflow-hidden rounded-2xl bg-ivory shadow-sm ring-1 ring-taupe/20 transition-shadow duration-200 hover:shadow-md"
+                  >
+                    <div class="aspect-[4/3] overflow-hidden">
+                      <img
+                        src={img(post.data.coverImage, 700)}
+                        alt={post.data.coverImageAlt}
+                        class="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                        loading="lazy"
+                        width="700"
+                        height="525"
+                      />
+                    </div>
+                    <div class="p-6">
+                      <div class="flex items-center gap-3 text-xs font-semibold tracking-[0.15em] text-gold uppercase">
+                        <span>{categoryLabels[post.data.category]}</span>
+                        <span class="text-espresso/30" aria-hidden="true">&middot;</span>
+                        <time datetime={post.data.date.toISOString()}>
+                          {dateFormatter.format(post.data.date)}
+                        </time>
+                      </div>
+                      <h2 class="mt-3 font-display text-xl font-semibold text-espresso">
+                        {post.data.title}
+                      </h2>
+                      <p class="mt-2 text-sm leading-relaxed text-espresso/70">
+                        {post.data.excerpt}
+                      </p>
+                    </div>
+                  </a>
+                ))
+              }
+            </div>
+          )
+        }
+
+        <p class="mt-10 hidden text-center text-sm text-espresso/50" data-blog-empty>
+          No posts in this category yet — check back soon.
+        </p>
+      </div>
+    </section>
+
+    <QuoteCTA />
+  </main>
+
+  <Footer />
+</BaseLayout>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>("[data-blog-filter]");
+  const items = document.querySelectorAll<HTMLElement>("[data-blog-item]");
+  const empty = document.querySelector<HTMLElement>("[data-blog-empty]");
+
+  buttons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const filter = btn.dataset.blogFilter;
+
+      buttons.forEach((b) => {
+        const active = b === btn;
+        b.setAttribute("aria-pressed", String(active));
+        b.classList.toggle("bg-espresso", active);
+        b.classList.toggle("text-ivory", active);
+        b.classList.toggle("border-espresso", active);
+        b.classList.toggle("text-espresso/70", !active);
+        b.classList.toggle("border-taupe/40", !active);
+      });
+
+      let visibleCount = 0;
+      items.forEach((item) => {
+        const show = filter === "All" || item.dataset.category === filter;
+        item.classList.toggle("hidden", !show);
+        if (show) visibleCount++;
+      });
+
+      empty?.classList.toggle("hidden", visibleCount !== 0);
+    });
+  });
+</script>

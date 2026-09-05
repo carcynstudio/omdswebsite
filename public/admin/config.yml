@@ -1,0 +1,52 @@
+backend:
+  name: github
+  repo: carcynstudio/omdswebsite
+  branch: main
+
+media_folder: "public/images/blog"
+public_folder: "/images/blog"
+
+publish_mode: simple
+
+collections:
+  - name: "blog_en"
+    label: "Blog Posts (English)"
+    folder: "src/content/blog/en"
+    create: true
+    slug: "{{slug}}"
+    extension: "md"
+    format: "frontmatter"
+    fields:
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "Category", name: "category", widget: "select", options: [
+            { label: "Event Recap", value: "event" },
+            { label: "Guide & Tips", value: "guide" },
+          ] }
+      - { label: "Date", name: "date", widget: "datetime" }
+      - { label: "Excerpt", name: "excerpt", widget: "text", hint: "1-2 sentences shown on the blog list page and in search/social previews." }
+      - { label: "Cover Image", name: "coverImage", widget: "image" }
+      - { label: "Cover Image Alt Text", name: "coverImageAlt", widget: "string", hint: "Describe the image for screen readers and SEO — not just \"photo\"." }
+      - { label: "Translation Key", name: "translationKey", widget: "string", hint: "Must exactly match the Translation Key of this post's Spanish version, so the language switcher can find it. Use a short, stable slug like \"summer-wedding-tips\" — it never needs to change once set." }
+      - { label: "Draft", name: "draft", widget: "boolean", default: true, hint: "Keep this ON while writing. Turn OFF only when the post (and its Spanish counterpart) are ready to go live." }
+      - { label: "Body", name: "body", widget: "markdown" }
+
+  - name: "blog_es"
+    label: "Blog Posts (Español)"
+    folder: "src/content/blog/es"
+    create: true
+    slug: "{{slug}}"
+    extension: "md"
+    format: "frontmatter"
+    fields:
+      - { label: "Título", name: "title", widget: "string" }
+      - { label: "Categoría", name: "category", widget: "select", options: [
+            { label: "Recapitulación de Evento", value: "event" },
+            { label: "Guías y Tips", value: "guide" },
+          ] }
+      - { label: "Fecha", name: "date", widget: "datetime" }
+      - { label: "Extracto", name: "excerpt", widget: "text", hint: "1-2 oraciones que se muestran en la lista del blog y en vistas previas de búsqueda/redes sociales." }
+      - { label: "Imagen de Portada", name: "coverImage", widget: "image" }
+      - { label: "Texto Alternativo de la Imagen", name: "coverImageAlt", widget: "string", hint: "Describe la imagen para lectores de pantalla y SEO — no solo \"foto\"." }
+      - { label: "Clave de Traducción", name: "translationKey", widget: "string", hint: "Debe coincidir exactamente con la Clave de Traducción de la versión en inglés de esta publicación, para que el selector de idioma pueda encontrarla. Usa un slug corto y estable como \"tips-boda-verano\" — nunca necesita cambiar una vez definido." }
+      - { label: "Borrador", name: "draft", widget: "boolean", default: true, hint: "Manténlo ACTIVADO mientras escribes. Desactívalo solo cuando la publicación (y su versión en inglés) estén listas para publicarse." }
+      - { label: "Contenido", name: "body", widget: "markdown" }

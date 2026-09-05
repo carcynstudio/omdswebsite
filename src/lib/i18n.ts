@@ -27,6 +27,7 @@ export const routes = {
   contact: { en: "/contact", es: "/es/contacto" },
   privacy: { en: "/privacy-notice", es: "/es/aviso-de-privacidad" },
   terms: { en: "/terms-of-service", es: "/es/terminos-y-condiciones" },
+  blog: { en: "/blog", es: "/es/blog" },
 } as const satisfies Record<string, RouteEntry>;
 
 export type RouteKey = keyof typeof routes;
@@ -58,6 +59,7 @@ export const builtEs = new Set<RouteKey>([
   "faq",
   "privacy",
   "terms",
+  "blog",
 ]);
 
 /** The correct href for a nav item in the given language, respecting builtEs. */

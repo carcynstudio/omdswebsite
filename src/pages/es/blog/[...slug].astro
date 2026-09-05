@@ -1,0 +1,99 @@
+---
+import { render } from "astro:content";
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import Header from "../../../components/Header.astro";
+import Footer from "../../../components/Footer.astro";
+import QuoteCTA from "../../../components/QuoteCTA.astro";
+import { img } from "../../../lib/images";
+import { getBlogPosts, postSlug, findTranslation } from "../../../lib/blog";
+
+export async function getStaticPaths() {
+  const posts = await getBlogPosts("es");
+  return posts.map((post) => ({
+    params: { slug: postSlug(post) },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const translation = await findTranslation(post, "en");
+
+const categoryLabels = { event: "Recapitulación de Evento", guide: "Guías y Tips" } as const;
+const dateFormatter = new Intl.DateTimeFormat("es-MX", { month: "long", day: "numeric", year: "numeric" });
+
+const postSchema = {
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  headline: post.data.title,
+  description: post.data.excerpt,
+  image: post.data.coverImage,
+  datePublished: post.data.date.toISOString(),
+  author: { "@type": "Organization", name: "Oh! My Desserts & Snacks" },
+};
+---
+
+<BaseLayout
+  lang="es"
+  image={post.data.coverImage}
+  alternateHref={translation ? `/blog/${postSlug(translation)}` : "/blog"}
+  title={`${post.data.title} — Oh! My Desserts & Snacks`}
+  description={post.data.excerpt}
+>
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(postSchema).replace(/</g, "\\u003c")} />
+  <Header lang="es" />
+
+  <main id="main">
+    <article class="bg-ivory">
+      <div class="relative isolate overflow-hidden">
+        <div class="relative min-h-[380px] sm:min-h-[440px]">
+          <img
+            src={img(post.data.coverImage, 1800)}
+            alt={post.data.coverImageAlt}
+            class="absolute inset-0 h-full w-full object-cover"
+            width="1800"
+            height="700"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-matte-black via-matte-black/50 to-matte-black/20" aria-hidden="true" />
+          <div class="relative z-10 mx-auto flex min-h-[380px] max-w-3xl items-end px-5 py-14 sm:min-h-[440px] sm:px-8">
+            <div>
+              <div class="flex items-center gap-3 text-xs font-semibold tracking-[0.2em] text-gold uppercase">
+                <span>{categoryLabels[post.data.category]}</span>
+                <span class="text-ivory/40" aria-hidden="true">&middot;</span>
+                <time datetime={post.data.date.toISOString()} class="text-ivory/70">
+                  {dateFormatter.format(post.data.date)}
+                </time>
+              </div>
+              <h1 class="mt-4 font-display text-4xl font-medium text-ivory sm:text-5xl">
+                {post.data.title}
+              </h1>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mx-auto max-w-3xl px-5 py-16 sm:px-8 sm:py-20">
+        {
+          post.data.draft && (
+            <div class="mb-10 rounded-xl border border-gold/40 bg-gold/10 px-5 py-4 text-sm text-espresso/80">
+              Esta publicación está marcada como borrador — solo es visible porque la estás viendo directamente en desarrollo o vista previa. No aparecerá en el blog público ni en producción, a menos que se elimine "draft".
+            </div>
+          )
+        }
+        <div class="prose prose-lg max-w-none text-espresso/85 prose-headings:font-display prose-headings:text-espresso prose-a:text-gold">
+          <Content />
+        </div>
+
+        <div class="mt-14 border-t border-taupe/25 pt-8">
+          <a href="/es/blog" class="text-sm font-medium text-gold underline hover:text-espresso">
+            &larr; Volver a todas las publicaciones
+          </a>
+        </div>
+      </div>
+    </article>
+
+    <QuoteCTA lang="es" />
+  </main>
+
+  <Footer lang="es" />
+</BaseLayout>

@@ -7,7 +7,7 @@ interface Props {
 
 const { lang = "en" } = Astro.props;
 
-const navKeys: RouteKey[] = ["desserts", "snacks", "weddings", "gallery", "about"];
+const navKeys: RouteKey[] = ["desserts", "snacks", "weddings", "gallery", "blog", "about"];
 
 const labels: Record<
   Locale,
@@ -23,6 +23,7 @@ const labels: Record<
     corporate: "Corporate & Hospitality",
     booths: "Booth Collections",
     gallery: "Gallery",
+    blog: "Blog",
     about: "About",
     faq: "FAQ",
     contact: "Contact",
@@ -43,6 +44,7 @@ const labels: Record<
     corporate: "Corporativo y Hospitalidad",
     booths: "Colección de Barras",
     gallery: "Galería",
+    blog: "Blog",
     about: "Nosotros",
     faq: "Preguntas Frecuentes",
     contact: "Contacto",
