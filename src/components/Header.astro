@@ -117,7 +117,7 @@ const altHref = altLangPath(Astro.url.pathname, lang);
       <div class="flex items-center gap-1 text-sm font-medium tracking-wide">
         <a
           href={lang === "en" ? Astro.url.pathname + Astro.url.search : altHref}
-          class={lang === "en" ? "text-espresso" : "text-espresso/40 hover:text-gold"}
+          class={lang === "en" ? "text-espresso" : "text-espresso/70 hover:text-gold"}
           aria-current={lang === "en" ? "true" : undefined}
           data-track-lang="en"
         >
@@ -126,7 +126,7 @@ const altHref = altLangPath(Astro.url.pathname, lang);
         <span class="text-espresso/30" aria-hidden="true">/</span>
         <a
           href={lang === "es" ? Astro.url.pathname + Astro.url.search : altHref}
-          class={lang === "es" ? "text-espresso" : "text-espresso/40 hover:text-gold"}
+          class={lang === "es" ? "text-espresso" : "text-espresso/70 hover:text-gold"}
           aria-current={lang === "es" ? "true" : undefined}
           data-track-lang="es"
         >
@@ -212,7 +212,7 @@ const altHref = altLangPath(Astro.url.pathname, lang);
       <div class="mt-3 flex items-center gap-2 px-3 text-sm">
         <a
           href={lang === "en" ? Astro.url.pathname + Astro.url.search : altHref}
-          class={lang === "en" ? "font-semibold text-espresso" : "text-espresso/50"}
+          class={lang === "en" ? "font-semibold text-espresso" : "text-espresso/70"}
           data-track-lang="en"
         >
           EN
@@ -220,7 +220,7 @@ const altHref = altLangPath(Astro.url.pathname, lang);
         <span class="text-espresso/30" aria-hidden="true">/</span>
         <a
           href={lang === "es" ? Astro.url.pathname + Astro.url.search : altHref}
-          class={lang === "es" ? "font-semibold text-espresso" : "text-espresso/50"}
+          class={lang === "es" ? "font-semibold text-espresso" : "text-espresso/70"}
           data-track-lang="es"
         >
           ES

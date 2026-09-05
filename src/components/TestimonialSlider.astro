@@ -128,22 +128,27 @@ const t = copy[lang];
         <div
           class="flex items-center gap-2"
           data-testimonial-dots
-          role="tablist"
+          role="group"
           aria-label={t.eyebrow}
         >
           {
             testimonials.map((_, i) => (
               <button
                 type="button"
-                class={`h-2.5 w-2.5 rounded-full transition-all duration-300 ${
-                  i === 0
-                    ? "bg-gold"
-                    : "bg-taupe/40 hover:bg-gold/60"
-                }`}
+                class="group flex h-11 w-11 items-center justify-center"
                 aria-label={t.goTo(i + 1)}
                 aria-current={i === 0 ? "true" : "false"}
                 data-testimonial-dot={i}
-              />
+              >
+                <span
+                  class={`block h-2.5 w-2.5 rounded-full transition-all duration-300 ${
+                    i === 0
+                      ? "bg-gold"
+                      : "bg-taupe/40 group-hover:bg-gold/60"
+                  }`}
+                  data-testimonial-dot-visual
+                />
+              </button>
             ))
           }
         </div>
@@ -198,9 +203,10 @@ const t = copy[lang];
 
       dots.forEach((dot, i) => {
         const active = i === index;
+        const visual = dot.querySelector<HTMLElement>("[data-testimonial-dot-visual]");
 
-        dot.classList.toggle("bg-gold", active);
-        dot.classList.toggle("bg-taupe/40", !active);
+        visual?.classList.toggle("bg-gold", active);
+        visual?.classList.toggle("bg-taupe/40", !active);
 
         dot.setAttribute("aria-current", String(active));
       });
