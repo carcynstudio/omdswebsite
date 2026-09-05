@@ -126,6 +126,9 @@ export const photos = {
   boothWood:
     "/images/booths/booth-collection-wood-cancun-riviera-maya.webp",
 
+  boothCollectionAll:
+    "/images/booths/booth-collection-black-white-wood-cancun-riviera-maya.webp",
+
   // ─────────────────────────────────────────────
   // THE EXPERIENCE / PROCESS
   // ─────────────────────────────────────────────
