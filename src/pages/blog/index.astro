@@ -9,8 +9,13 @@ import { getBlogPosts, postSlug } from "../../lib/blog";
 
 const posts = await getBlogPosts("en");
 
-const categoryLabels = { event: "Event Recap", guide: "Guide & Tips" } as const;
-const filters = ["All", "Event Recap", "Guide & Tips"] as const;
+const categoryLabels = {
+  event: "Event Recap",
+  guide: "Guide & Tips",
+  story: "Our Story",
+  announcement: "Announcements",
+} as const;
+const filters = ["All", "Event Recap", "Guide & Tips", "Our Story", "Announcements"] as const;
 
 const dateFormatter = new Intl.DateTimeFormat("en-US", { month: "long", day: "numeric", year: "numeric" });
 ---

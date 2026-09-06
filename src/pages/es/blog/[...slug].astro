@@ -19,7 +19,12 @@ const { post } = Astro.props;
 const { Content } = await render(post);
 const translation = await findTranslation(post, "en");
 
-const categoryLabels = { event: "Recapitulación de Evento", guide: "Guías y Tips" } as const;
+const categoryLabels = {
+  event: "Recapitulación de Evento",
+  guide: "Guías y Tips",
+  story: "Nuestra Historia",
+  announcement: "Anuncios",
+} as const;
 const dateFormatter = new Intl.DateTimeFormat("es-MX", { month: "long", day: "numeric", year: "numeric" });
 
 const postSchema = {
@@ -29,7 +34,9 @@ const postSchema = {
   description: post.data.excerpt,
   image: post.data.coverImage,
   datePublished: post.data.date.toISOString(),
-  author: { "@type": "Organization", name: "Oh! My Desserts & Snacks" },
+  author: post.data.author
+    ? { "@type": "Person", name: post.data.author }
+    : { "@type": "Organization", name: "Oh! My Desserts & Snacks" },
 };
 ---
 
@@ -37,7 +44,7 @@ const postSchema = {
   lang="es"
   image={post.data.coverImage}
   alternateHref={translation ? `/blog/${postSlug(translation)}` : "/blog"}
-  title={`${post.data.title} — Oh! My Desserts & Snacks`}
+  title={`${post.data.seoTitle ?? post.data.title} — Oh! My Desserts & Snacks`}
   description={post.data.excerpt}
 >
   <script is:inline type="application/ld+json" set:html={JSON.stringify(postSchema).replace(/</g, "\\u003c")} />
@@ -67,6 +74,11 @@ const postSchema = {
               <h1 class="mt-4 font-display text-4xl font-medium text-ivory sm:text-5xl">
                 {post.data.title}
               </h1>
+              {
+                post.data.author && (
+                  <p class="mt-3 text-sm text-ivory/70">Por {post.data.author}</p>
+                )
+              }
             </div>
           </div>
         </div>
